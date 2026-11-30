@@ -1232,50 +1232,162 @@ function MainApp({
               })}
             </div>
 
-            {/* Priority 2026 UAE Tax & Audit Quick-Access Links */}
-            <div className="rounded-2xl bg-gradient-to-r from-[#F8FAFC] via-white to-[#F8FAFC] border border-[#E2E8F0] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-[#0D1B2A] shadow-xs">
-              <div className="space-y-1">
-                <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#856422]">
-                  2026 FTA Priority Guides &amp; Execution Desks
-                </span>
-                <p className="text-sm text-[#475569]">
-                  Jump directly to our 2026 VAT compliance checklist, 4–5 day statutory dividends audit timeline, or DIFC &amp; DTEC 0% QFZP hub.
-                </p>
+            {/* Core UAE Tax & Audit Services Internal Link Hub */}
+            <div
+              aria-label="Core UAE Tax and Audit Services"
+              className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 sm:p-8 space-y-6 text-[#0D1B2A] shadow-xs"
+            >
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div className="space-y-1.5 max-w-2xl">
+                  <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#856422]">
+                    FTA-Registered Specialist Desks · Dubai &amp; Sharjah
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#0D1B2A] tracking-tight">
+                    Core UAE Tax &amp; Audit Services
+                  </h3>
+                  <p className="text-sm text-[#475569] leading-relaxed">
+                    Go straight to our flagship statutory audit, Free Zone 0% QFZP, 5% VAT, 9% Corporate Tax, fixed-fee package, and free 2026 tax calculator hubs.
+                  </p>
+                </div>
               </div>
-              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                <a
-                  href="/services/vat-compliance"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigateTo("/services/vat-compliance");
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-[#CBD5E1] hover:border-[#1B4332] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors shadow-xs"
-                >
-                  <span>UAE VAT Compliance &amp; Form 201</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#1B4332]" />
-                </a>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 <a
                   href="/dividends-audit"
                   onClick={(e) => {
                     e.preventDefault();
                     navigateTo("/dividends-audit");
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-[#CBD5E1] hover:border-[#1B4332] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors shadow-xs"
+                  className="group rounded-xl bg-white border border-[#E2E8F0] hover:border-[#1B4332] p-4 flex items-center justify-between gap-3 transition-all shadow-xs"
                 >
-                  <span>Statutory Dividends Audit</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#1B4332]" />
+                  <div>
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#856422]">
+                      5-Business-Day Turnaround
+                    </span>
+                    <span className="text-sm font-bold text-[#0D1B2A] group-hover:text-[#1B4332] transition-colors">
+                      Dubai Statutory Dividends Audit
+                    </span>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0 transition-transform group-hover:translate-x-0.5" />
                 </a>
+
                 <a
                   href="/tax-planning-difc"
                   onClick={(e) => {
                     e.preventDefault();
                     navigateTo("/tax-planning-difc");
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-[#CBD5E1] hover:border-[#1B4332] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors shadow-xs"
+                  className="group rounded-xl bg-white border border-[#E2E8F0] hover:border-[#1B4332] p-4 flex items-center justify-between gap-3 transition-all shadow-xs"
                 >
-                  <span>DIFC &amp; DTEC 0% QFZP</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#1B4332]" />
+                  <div>
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#856422]">
+                      0% QFZP &amp; 5% De Minimis
+                    </span>
+                    <span className="text-sm font-bold text-[#0D1B2A] group-hover:text-[#1B4332] transition-colors">
+                      DIFC Accounting &amp; 0% Free Zone Tax
+                    </span>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0 transition-transform group-hover:translate-x-0.5" />
                 </a>
+
+                <a
+                  href="/services/vat-compliance"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo("/services/vat-compliance");
+                  }}
+                  className="group rounded-xl bg-white border border-[#E2E8F0] hover:border-[#1B4332] p-4 flex items-center justify-between gap-3 transition-all shadow-xs"
+                >
+                  <div>
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#856422]">
+                      Form 201 &amp; 2027 E-Invoicing
+                    </span>
+                    <span className="text-sm font-bold text-[#0D1B2A] group-hover:text-[#1B4332] transition-colors">
+                      UAE 5% VAT Compliance &amp; Form 201 Filing
+                    </span>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0 transition-transform group-hover:translate-x-0.5" />
+                </a>
+
+                <a
+                  href="/services/corporate-tax-advisory"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo("/services/corporate-tax-advisory");
+                  }}
+                  className="group rounded-xl bg-white border border-[#E2E8F0] hover:border-[#1B4332] p-4 flex items-center justify-between gap-3 transition-all shadow-xs"
+                >
+                  <div>
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#856422]">
+                      EmaraTax &amp; 0% SBR Filing
+                    </span>
+                    <span className="text-sm font-bold text-[#0D1B2A] group-hover:text-[#1B4332] transition-colors">
+                      UAE 9% Corporate Tax Advisory
+                    </span>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0 transition-transform group-hover:translate-x-0.5" />
+                </a>
+
+                <a
+                  href="/pricing"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo("/pricing");
+                  }}
+                  className="group rounded-xl bg-white border border-[#E2E8F0] hover:border-[#1B4332] p-4 flex items-center justify-between gap-3 transition-all shadow-xs"
+                >
+                  <div>
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#856422]">
+                      Zero Hidden Fees
+                    </span>
+                    <span className="text-sm font-bold text-[#0D1B2A] group-hover:text-[#1B4332] transition-colors">
+                      Fixed-Fee UAE Accounting Packages from AED 400/mo
+                    </span>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0 transition-transform group-hover:translate-x-0.5" />
+                </a>
+
+                <div className="rounded-xl bg-white border border-[#E2E8F0] hover:border-[#1B4332] p-4 flex flex-col justify-between gap-2 transition-all shadow-xs">
+                  <div>
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#856422]">
+                      Interactive FTA Tools
+                    </span>
+                    <a
+                      href="/uae-tax-planner"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateTo("/uae-tax-planner");
+                      }}
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0D1B2A] hover:text-[#1B4332] transition-colors"
+                    >
+                      <span>Free 2026 UAE Corporate Tax &amp; VAT Calculators</span>
+                      <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0" />
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-3 text-xs font-medium text-[#475569] pt-1 border-t border-slate-100">
+                    <a
+                      href="/uae-tax-planner"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateTo("/uae-tax-planner");
+                      }}
+                      className="text-[#1B4332] hover:underline"
+                    >
+                      Corporate Tax Planner
+                    </a>
+                    <span aria-hidden="true" className="text-slate-300">·</span>
+                    <a
+                      href="/uae-vat-calculator"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateTo("/uae-vat-calculator");
+                      }}
+                      className="text-[#1B4332] hover:underline"
+                    >
+                      5% VAT Form 201 Calculator
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

@@ -95,7 +95,7 @@ function splitDeliverableTitle(inclusion: string): { title: string; description:
 const VAT_COMPLIANCE_CANONICAL_PATH = "/services/vat-compliance";
 const VAT_COMPLIANCE_PAGE_URL = `https://diasuae.ae${VAT_COMPLIANCE_CANONICAL_PATH}`;
 const VAT_COMPLIANCE_META_DESC =
-  "5% UAE VAT registration, quarterly Form 201 filing, input VAT recovery & FTA audit defense in Dubai & SHAMS. Monthly VAT & accounting from AED 400/mo.";
+  "FTA-registered UAE 5% VAT registration, quarterly Form 201 returns, Dec 31 refund claims & 2027 Peppol E-Invoicing readiness. Packages from AED 600/mo.";
 const VAT_COMPLIANCE_FAQS_NAME = "Questions About VAT Registration and Returns";
 
 /**
@@ -159,10 +159,10 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
       keywords =
         "accounting services uae, accounting consulting dubai, accounting service in uae, accounting solutions in uae, bookkeeping dubai, chartered accountants dubai, outsourced accounting uae";
     } else if (currentService.id === "vat-compliance" || serviceId?.includes("vat")) {
-      title = "UAE VAT Compliance, Form 201 Filing & FTA Audit Support | From AED 400/Mo";
+      title = "UAE 5% VAT Compliance, Form 201 & E-Invoicing | DiasUAE";
       desc = VAT_COMPLIANCE_META_DESC;
       keywords =
-        "uae vat compliance, vat form 201 filing dubai, fta decision 13 input tax recovery, vat audit support uae, vat registration threshold aed 375000, fta voluntary disclosure 211";
+        "uae 5% vat compliance, vat form 201 filing dubai, uae 2027 peppol e-invoicing readiness, dec 31 vat refund claims, fta decision 13 input tax recovery, vat registration threshold aed 375000";
     } else if (
       currentService.id === "business-incorporation" ||
       serviceId?.includes("incorporation")
@@ -390,7 +390,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
   const heroH1 = useMemo(() => {
     switch (currentService.id) {
       case "vat-compliance":
-        return "UAE 5% VAT Compliance, Form 201 Filing & FTA Audit Support";
+        return "UAE 5% VAT Compliance, Form 201 & 2027 E-Invoicing";
       case "corporate-tax-advisory":
         return "9% UAE Corporate Tax Advisory, Registration & EmaraTax Filing";
       case "accounting-bookkeeping":

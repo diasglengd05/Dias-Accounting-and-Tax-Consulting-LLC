@@ -143,12 +143,12 @@ function resolveRawSsrRouteHead(
   const cleanPath = (rawPath || "/").split("?")[0].split("#")[0].replace(/\/+$/, "") || "/";
 
   if (cleanPath === "/") {
-    const title = "DiasUAE | UAE Tax Agents & IFRS Accounting From AED 400/Mo";
+    const title = "UAE Corporate Tax, 5% VAT & Accounting · From AED 400";
     return {
       routePath: "/",
       title,
       description:
-        "FTA-Registered Tax Agency in Dubai & SHAMS. Monthly IFRS bookkeeping, 5% VAT Form 201 & 9% Corporate Tax packages from AED 400/mo. 2x Clutch 2026 Winner.",
+        "FTA-registered UAE Corporate Tax, 5% VAT & IFRS accounting in Dubai & Sharjah. Fixed monthly packages from AED 400/mo. Talk to Tax Agent Glen Dias today.",
       canonicalUrl: `${SITE_URL}/`,
       keywords:
         "DiasUAE, diasuae.ae, UAE Corporate Tax, UAE VAT Compliance, IFRS Bookkeeping Dubai, FTA Registered Tax Agent, Fixed-Fee Accounting Packages UAE, SHAMS Accounting Firm, DIFC Tax Compliance, Dias Accounting",
@@ -163,10 +163,9 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/pricing") {
-    const title =
-      "UAE Monthly Accounting, VAT & Corporate Tax Packages | From AED 400/Mo — DiasUAE";
+    const title = "UAE Accounting Packages From AED 400/Month | DiasUAE";
     const description =
-      "Fixed-fee UAE monthly accounting, 5% VAT & 9% Corporate Tax packages. Business Starter from AED 400/mo & Corporate Growth for UAE SMEs. Get a quick quote.";
+      "Fixed-fee UAE accounting & tax packages: Business Starter AED 400/mo, Corporate Growth AED 600/mo & Enterprise CFO AED 1,000/mo. Zero hidden fees.";
     return {
       routePath: cleanPath,
       title,
@@ -203,9 +202,9 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/dividends-audit") {
-    const title = "Dividends Audit Dubai & UAE | Fast Statutory Sign-Off (FTA Tax Agents)";
+    const title = "Dividends Audit Dubai: 5-Day Statutory Reports | DiasUAE";
     const description =
-      "Fast 5-day statutory interim & final dividends audits in Dubai, DIFC & UAE Free Zones under IFRS. Protect 0% dividend tax status. Same-day fixed quote.";
+      "Need a Statutory Dividends Audit in Dubai or DIFC? FTA-registered DiasUAE delivers compliant IFRS interim & final dividend audit reports in 5 days.";
     const pageUrl = toCanonicalUrl(cleanPath);
     return {
       routePath: cleanPath,
@@ -213,7 +212,7 @@ function resolveRawSsrRouteHead(
       description,
       canonicalUrl: pageUrl,
       keywords:
-        "dividends audit dubai, dividends audit uae, audit services for dividends uae, dividend distribution certification, commercial companies law dividend audit",
+        "dividends audit dubai, interim and final dividends audit, DIFC statutory dividends audit, UAE mainland dividends audit, dividend distribution certification",
       robots: DEFAULT_ROBOTS,
       ogType: "website",
       ogImage: DEFAULT_OG_IMAGE,
@@ -223,7 +222,7 @@ function resolveRawSsrRouteHead(
         {
           id: "page-service-jsonld",
           data: buildServiceSchema({
-            name: "Statutory Dividend Audit & Distributable Profit Certification",
+            name: "Dividends Audit Dubai — DIFC & UAE Mainland Statutory Dividends Audit",
             description,
             canonicalPath: cleanPath,
           }),
@@ -252,9 +251,9 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/tax-planning-difc") {
-    const title = "DIFC & DTEC Accounting, 0% QFZP Tax & Virtual Bookkeeping | Dias UAE";
+    const title = "Accounting Services DIFC & 0% Free Zone Tax | DiasUAE";
     const description =
-      "FTA-Registered Tax Agents for DIFC & DTEC companies. 0% QFZP compliance, audited IFRS books, 5% VAT & virtual bookkeeping from AED 400/mo. 2x Clutch 2026.";
+      "Specialist DIFC accounting, 0% QFZP Corporate Tax reviews, 5% de minimis tracking & IFRS audit prep in Dubai. Fixed-fee Free Zone advisory by DiasUAE.";
     const pageUrl = toCanonicalUrl(cleanPath);
     return {
       routePath: cleanPath,
@@ -551,11 +550,11 @@ function resolveRawSsrRouteHead(
       keywords =
         "accounting services uae, accounting consulting dubai, accounting service in uae, accounting solutions in uae, bookkeeping dubai, chartered accountants dubai, outsourced accounting uae";
     } else if (currentService.id === "vat-compliance") {
-      title = "UAE VAT Compliance, Form 201 Filing & FTA Audit Support | From AED 400/Mo";
+      title = "UAE 5% VAT Compliance, Form 201 & E-Invoicing | DiasUAE";
       desc =
-        "5% UAE VAT registration, quarterly Form 201 filing, input VAT recovery & FTA audit defense in Dubai & SHAMS. Monthly VAT & accounting from AED 400/mo.";
+        "FTA-registered UAE 5% VAT registration, quarterly Form 201 returns, Dec 31 refund claims & 2027 Peppol E-Invoicing readiness. Packages from AED 600/mo.";
       keywords =
-        "uae vat compliance, vat form 201 filing dubai, fta decision 13 input tax recovery, vat audit support uae, vat registration threshold aed 375000, fta voluntary disclosure 211";
+        "uae 5% vat compliance, vat form 201 filing dubai, uae 2027 peppol e-invoicing readiness, dec 31 vat refund claims, fta decision 13 input tax recovery, vat registration threshold aed 375000";
     } else if (currentService.id === "business-incorporation") {
       title = "UAE Business Incorporation & Setup | Dias Accounting";
       desc =
@@ -980,12 +979,12 @@ function resolveRawSsrRouteHead(
   }
 
   // Safe fallback for any additional route
-  const fallbackTitle = "DiasUAE | UAE Tax Agents & IFRS Accounting From AED 400/Mo";
+  const fallbackTitle = "UAE Corporate Tax, 5% VAT & Accounting · From AED 400";
   return {
     routePath: cleanPath,
     title: fallbackTitle,
     description:
-      "FTA-Registered Tax Agency in Dubai & SHAMS. Monthly IFRS bookkeeping, 5% VAT Form 201 & 9% Corporate Tax packages from AED 400/mo. 2x Clutch 2026 Winner.",
+      "FTA-registered UAE Corporate Tax, 5% VAT & IFRS accounting in Dubai & Sharjah. Fixed monthly packages from AED 400/mo. Talk to Tax Agent Glen Dias today.",
     canonicalUrl: toCanonicalUrl(cleanPath),
     keywords:
       "DiasUAE, UAE Corporate Tax, UAE VAT Compliance, IFRS Bookkeeping Dubai, FTA Registered Tax Agent",

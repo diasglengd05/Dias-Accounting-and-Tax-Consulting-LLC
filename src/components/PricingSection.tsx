@@ -528,7 +528,9 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
   const headingText = isAr
     ? "باقات محاسبية وضريبية ثابتة وواضحة"
-    : "Transparent, Fixed-Fee Pricing";
+    : headingLevel === "h1"
+      ? "UAE Accounting & Tax Packages From AED 400/Month"
+      : "Transparent, Fixed-Fee Pricing";
 
   return (
     <section

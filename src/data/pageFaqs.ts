@@ -13,31 +13,26 @@ import type { FAQSchemaItem } from "../lib/seo";
 
 export const DIVIDENDS_FEATURED_FAQ: FAQSchemaItem = {
   question:
-    "When is a statutory dividends audit required in Dubai, DIFC, or UAE Free Zones?",
+    "When is a Dividends Audit Dubai or DIFC & UAE Mainland Statutory Dividends Audit required?",
   answer:
-    "A statutory dividends audit is required whenever a Dubai Mainland, DIFC, or UAE Free Zone company distributes interim or final dividends, verifying realized distributable profits and 10% legal reserves under UAE Commercial Companies Law, confirming post-payout solvency for UAE banks, and protecting 0% Corporate Tax compliance.",
+    "A Dividends Audit Dubai or DIFC & UAE Mainland Statutory Dividends Audit is required whenever a Dubai Mainland LLC, DIFC entity, or UAE Free Zone company distributes an Interim & Final Dividends Audit payout, certifying realized distributable profits and 10% legal reserves under UAE Commercial Companies Law, confirming post-payout solvency for UAE banks, and protecting 0% Corporate Tax compliance.",
 };
 
 export const DIVIDENDS_ACCORDION_FAQS: FAQSchemaItem[] = [
   {
-    question: "How fast is a statutory dividends audit in Dubai & UAE?",
+    question: "How fast can DiasUAE deliver an Interim & Final Dividends Audit in Dubai and DIFC?",
     answer:
-      "A statutory interim or final dividends audit in Dubai Mainland, DIFC, DTEC, DMCC, IFZA, or SHAMS typically takes 5 working days with DiasUAE (Dias Accounting and Tax Consulting LLC): Day 1 covers ledger and 10% statutory reserve verification, Days 2–3 complete IFRS solvency and working-capital testing, and Days 4–5 deliver the signed statutory audit report and bank clearance certificate.",
-  },
-  {
-    question: "Can a UAE company distribute interim dividends mid-year?",
-    answer:
-      "Yes, provided the company's Memorandum of Association (MOA) authorizes interim distributions, management prepares interim financial statements showing sufficient realized profit, and an auditor verifies that the company maintains adequate working capital and solvency.",
-  },
-  {
-    question: "Are dividends paid by a UAE company subject to personal income tax?",
-    answer:
-      "No. The United Arab Emirates levies 0% personal income tax on individuals and 0% withholding tax on outbound dividend distributions under Article 45 of Decree-Law No. 47. Non-resident shareholders should verify domestic tax treaty treatment in their home jurisdiction.",
+      "DiasUAE (Dias Accounting and Tax Consulting LLC) delivers a complete Interim & Final Dividends Audit in 5 business days across Dubai Mainland, DIFC, DTEC, DMCC, IFZA, and SHAMS: Day 1 covers trial balance and 10% legal reserve verification, Days 2–3 complete IFRS solvency and working-capital testing, and Days 4–5 deliver the signed statutory audit report and bank clearance certificate.",
   },
   {
     question: "What documents do UAE banks require to release dividend wire transfers?",
     answer:
-      "Most UAE Tier-1 corporate banks (including Emirates NBD, FAB, ADCB, and Mashreq) require audited financial statements, a formal AGM or Board Dividend Resolution, a solvency confirmation, and a signed auditor certificate validating distributable reserves.",
+      "Tier-1 UAE corporate banks (including Emirates NBD, FAB, ADCB, and Mashreq) require signed IFRS audited financial statements, a formal Board or AGM Dividend Resolution, a post-distribution solvency confirmation, and a signed statutory auditor certificate validating realized distributable profits.",
+  },
+  {
+    question: "Are dividends paid by a UAE company subject to UAE withholding or Corporate Tax?",
+    answer:
+      "No. Under Article 45 of UAE Federal Decree-Law No. 47, outbound dividend payments attract 0% UAE withholding tax and 0% UAE personal income tax. Properly audited dividends also protect shareholders under Article 23 (Participation Exemption) and prevent FTA reclassification as non-arm's-length remuneration under Article 36.",
   },
 ];
 
@@ -48,39 +43,24 @@ export const ALL_DIVIDEND_SCHEMA_FAQS: FAQSchemaItem[] = [
 
 export const DIFC_DTEC_FAQS: FAQSchemaItem[] = [
   {
-    question: "What are the DIFC tax compliance and 0% QFZP rules in 2026?",
+    question: "What is included in DiasUAE's DIFC accounting services and monthly retainers?",
     answer:
-      "Under UAE Federal Decree-Law No. 47 of 2022 and Cabinet Decision No. 55 of 2023, DIFC and DTEC entities retain 0% Corporate Tax on Qualifying Income in 2026 only when they maintain adequate Free Zone economic substance, keep non-qualifying revenue within the 5% or AED 5,000,000 de minimis cap (whichever is lower), comply with arm's-length Transfer Pricing rules, and prepare mandatory annual audited IFRS financial statements regardless of revenue.",
+      "DiasUAE's DIFC accounting services include monthly IFRS double-entry bookkeeping, multi-currency bank reconciliations, DFSA and DIFC Companies Law financial reporting packs, quarterly 5% UAE VAT Form 201 returns, and annual EmaraTax Corporate Tax filing—available on fixed-fee packages starting from Business Starter (AED 400/mo), Corporate Growth (AED 600/mo), and Enterprise & CFO (AED 1,000/mo) billed annually.",
   },
   {
-    question: "When does a Dubai or DIFC company need a statutory dividends audit?",
+    question: "Are audited IFRS financial statements mandatory to keep 0% QFZP Free Zone tax status?",
     answer:
-      "Under UAE Commercial Companies Law (Federal Decree-Law No. 32 of 2021) and DIFC Companies Law, Dubai Mainland, DIFC, and Free Zone entities require a statutory dividends audit prior to distributing interim or final shareholder dividends to certify realized distributable profits, mandatory legal reserves, and post-distribution solvency for board resolutions and bank wire clearance.",
+      "Yes. Under UAE Federal Decree-Law No. 47 of 2022 and Ministerial Decision No. 82 of 2023, every Qualifying Free Zone Person (QFZP) in DIFC or another UAE Free Zone claiming the 0% Corporate Tax rate must prepare and maintain annual audited IFRS financial statements regardless of annual revenue size, alongside meeting DIFC Companies Law audit filing mandates.",
   },
   {
-    question: "How do DIFC & DTEC entities qualify for 0% Corporate Tax under the QFZP regime?",
+    question: "How does the 5% de minimis rule cause 5-year 0% QFZP disqualification?",
     answer:
-      "Under Federal Decree-Law No. 47 of 2022 and Cabinet Decision No. 55 of 2023, DIFC and DTEC entities qualify for a 0% Corporate Tax rate as a Qualifying Free Zone Person (QFZP) on Qualifying Income only if they: (1) maintain adequate economic substance and qualified personnel inside the Free Zone, (2) derive Qualifying Income from qualifying activities or other Free Zone persons, (3) keep non-qualifying revenue within the de minimis limit (lower of 5% of total revenue or AED 5,000,000), (4) comply with arm's length Transfer Pricing rules, and (5) prepare annual audited IFRS financial statements.",
+      "Under Cabinet Decision No. 55 of 2023, a DIFC or Free Zone company loses its 0% QFZP Corporate Tax status if non-qualifying revenue exceeds the lower of 5% of total annual revenue or AED 5,000,000. Breaching the 5% de minimis cap or skipping mandatory audited IFRS statements triggers automatic disqualification into the 9% Corporate Tax regime for the current period and the next 4 consecutive tax periods.",
   },
   {
-    question: "Are audited IFRS financial statements mandatory for DIFC and DTEC companies?",
+    question: "When does a DIFC company require a statutory dividends audit before payout?",
     answer:
-      "Yes. Maintaining and submitting annual financial statements prepared under International Financial Reporting Standards (IFRS) and audited by a UAE-licensed auditor is mandatory for DFSA-regulated DIFC entities, DTEC Free Zone license renewals, and all Qualifying Free Zone Persons (QFZPs) claiming the 0% Corporate Tax rate regardless of annual revenue.",
-  },
-  {
-    question: "How does UAE dividend audit certification work for DIFC and holding companies?",
-    answer:
-      "Under UAE Federal Decree-Law No. 32 of 2021 (Commercial Companies Law) and DIFC Companies Law, companies distributing dividends must verify realized distributable profits through a statutory Dividend Audit certification before passing board resolutions. Furthermore, under Article 23 of UAE Corporate Tax Law, dividends received from qualifying UAE or foreign shareholdings (at least 5% ownership held for 12 months) are exempt from Corporate Tax under the Participation Exemption.",
-  },
-  {
-    question: "What are the transfer pricing requirements for DIFC businesses?",
-    answer:
-      "Under Article 34 of the UAE Corporate Tax Law, all transactions with Related Parties and Connected Persons must satisfy the Arm's Length Principle. DIFC entities exceeding FTA thresholds must submit an annual Transfer Pricing Disclosure Form on EmaraTax and maintain Local File and Master File documentation.",
-  },
-  {
-    question: "Why should CFOs hire certified corporate tax consultants in DIFC and DTEC?",
-    answer:
-      "DIFC common law entities and DTEC venture-backed companies must coordinate DFSA/DIFC reporting with Federal Tax Authority (FTA) EmaraTax compliance. Certified FTA-registered tax consultants prevent accidental 5-year QFZP disqualifications, audit de minimis ratios quarterly, and ensure seamless IFRS audit readiness.",
+      "Under DIFC Companies Law and UAE Commercial Companies Law, a DIFC holding company, SPV, or operating firm distributing interim or final shareholder dividends must certify realized distributable profits and post-payout solvency through an audited financial report before passing board resolutions or wiring funds through UAE banks. DiasUAE delivers signed DIFC statutory dividends audit reports in 5 business days.",
   },
 ];
 

@@ -28,9 +28,9 @@ export interface SEOConfig {
 
 export const SECTION_SEO_MAP_EN: Record<string, SEOConfig> = {
   home: {
-    title: "DiasUAE | UAE Tax Agents & IFRS Accounting From AED 400/Mo",
+    title: "UAE Corporate Tax, 5% VAT & Accounting · From AED 400",
     description:
-      "FTA-Registered Tax Agency in Dubai & SHAMS. Monthly IFRS bookkeeping, 5% VAT Form 201 & 9% Corporate Tax packages from AED 400/mo. 2x Clutch 2026 Winner.",
+      "FTA-registered UAE Corporate Tax, 5% VAT & IFRS accounting in Dubai & Sharjah. Fixed monthly packages from AED 400/mo. Talk to Tax Agent Glen Dias today.",
     keywords:
       "DiasUAE, diasuae.ae, UAE Corporate Tax, UAE VAT Compliance, IFRS Bookkeeping Dubai, FTA Registered Tax Agent, Fixed-Fee Accounting Packages UAE, SHAMS Accounting Firm, DIFC Tax Compliance, Dias Accounting",
     hash: "#home",
