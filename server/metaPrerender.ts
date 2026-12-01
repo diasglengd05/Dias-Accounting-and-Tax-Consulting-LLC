@@ -521,13 +521,16 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
 
   if (pathname === "/fta-deadlines" || pathname === "/tax-deadlines" || pathname === "/deadline-calculator") {
     return {
-      title: "UAE Corporate Tax & VAT Deadlines 2026 | Dias Accounting",
-      description: "Check exact FTA EmaraTax filing deadlines for UAE Corporate Tax (9-month rule) and VAT 201 returns to prevent AED 10,000 administrative fines.",
-      keywords: "UAE corporate tax deadline 2026, FTA EmaraTax due dates, VAT filing calendar UAE, Cabinet Decision 75 penalty shield",
+      title: "UAE FTA Tax Deadlines 2026–2027: VAT & CT Dates | DiasUAE",
+      description:
+        "Check every 2026–2027 UAE FTA deadline: Dec 31 VAT cutoff, Mar 31 ASP & freelancer CT dates, Sep 30 filing & AED 10K waivers. Updated Dec 2026.",
+      keywords:
+        "UAE FTA tax deadlines 2026 2027, Dec 31 UAE VAT refund cutoff, Mar 31 UAE E-Invoicing ASP deadline, freelancer corporate tax registration 1M, AED 10000 waiver 7 months, Sep 30 corporate tax filing UAE",
       url: `${baseUrl}/fta-deadlines`,
       ogImage: DEFAULT_OG_IMAGE,
       ogType: "website",
       isArabic,
+      h1: "UAE FTA Tax Deadlines 2026–2027: Complete Calendar",
     };
   }
 

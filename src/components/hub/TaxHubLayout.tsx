@@ -18,7 +18,9 @@ export interface TaxHubLayoutProps {
   breadcrumbName: string;
   updatedTag?: string;
   title: string;
+  trustLine?: React.ReactNode;
   overview: string;
+  heroExtra?: React.ReactNode;
   keyFigures: HubKeyFigure[];
   tocItems: TocItem[];
   guidancePrompt?: string;
@@ -40,7 +42,9 @@ export const TaxHubLayout: React.FC<TaxHubLayoutProps> = ({
   breadcrumbName,
   updatedTag = "Last Updated: 2026 UAE Tax Rules",
   title,
+  trustLine,
   overview,
+  heroExtra,
   keyFigures,
   tocItems,
   guidancePrompt,
@@ -104,17 +108,27 @@ export const TaxHubLayout: React.FC<TaxHubLayoutProps> = ({
               <span className="text-[#0D1B2A] font-semibold">{breadcrumbName}</span>
             </nav>
 
-            <div className="max-w-3xl space-y-4">
+            <div className="max-w-4xl space-y-4">
               <span className="inline-block text-xs font-semibold tracking-wider uppercase text-[#856422]">
                 {updatedTag}
               </span>
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#0D1B2A] tracking-tight leading-[1.15]">
+              <h1
+                className="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#070D19] tracking-tight leading-[1.15]"
+                style={{ textWrap: "balance" } as React.CSSProperties}
+              >
                 {title}
               </h1>
-              <p className="text-[#475569] text-base sm:text-lg leading-[1.65] max-w-[65ch]">
+              {trustLine && (
+                <div className="text-xs sm:text-sm font-medium text-[#475569] leading-relaxed">
+                  {trustLine}
+                </div>
+              )}
+              <p className="text-[#475569] text-base sm:text-lg leading-[1.65] max-w-[68ch]">
                 {overview}
               </p>
             </div>
+
+            {heroExtra && <div className="mt-7">{heroExtra}</div>}
 
             {/* 3- or 4-Column Key Thresholds / Quick Facts Strip */}
             {keyFigures.length > 0 && (

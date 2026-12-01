@@ -34,7 +34,11 @@ import { SBR_FAQS } from "../pages/SmallBusinessTaxReliefPage";
 import { COMPANY_SETUP_FAQS } from "../pages/CompanySetupPage";
 import { TAX_PLANNER_FAQS } from "../pages/TaxPlannerPage";
 import { VAT_FAQS } from "../pages/VatPlannerPage";
-import { DEADLINES_FAQS } from "../pages/FtaDeadlinesPage";
+import {
+  FTA_DEADLINES_GRAPH_JSONLD,
+  FTA_DEADLINES_PAGE_DESC,
+  FTA_DEADLINES_PAGE_TITLE,
+} from "../pages/FtaDeadlinesPage";
 import { FAQS_PAGE_JSONLD } from "../pages/FaqsPage";
 
 export interface SsrJsonLdBlock {
@@ -460,9 +464,8 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/fta-deadlines") {
-    const title = "2026 UAE FTA Tax Deadlines & Penalties | Dias Accounting";
-    const description =
-      "Calculate your 9-month UAE Corporate Tax filing deadline and quarterly VAT Form 201 due dates on EmaraTax to avoid Cabinet Decision No. 75 penalties.";
+    const title = FTA_DEADLINES_PAGE_TITLE;
+    const description = FTA_DEADLINES_PAGE_DESC;
     const pageUrl = toCanonicalUrl(cleanPath);
     return {
       routePath: cleanPath,
@@ -470,7 +473,7 @@ function resolveRawSsrRouteHead(
       description,
       canonicalUrl: pageUrl,
       keywords:
-        "UAE corporate tax deadline 2026, FTA EmaraTax due dates, VAT filing calendar UAE, Cabinet Decision 75 penalties",
+        "UAE FTA tax deadlines 2026 2027, Dec 31 UAE VAT refund cutoff, Mar 31 UAE E-Invoicing ASP deadline, freelancer corporate tax registration 1M, AED 10000 waiver 7 months, Sep 30 corporate tax filing UAE",
       robots: DEFAULT_ROBOTS,
       ogType: "website",
       ogImage: DEFAULT_OG_IMAGE,
@@ -478,8 +481,8 @@ function resolveRawSsrRouteHead(
       keepHomepageFaq: false,
       jsonLdScripts: [
         {
-          id: "page-faq-jsonld",
-          data: buildFAQPageSchema(DEADLINES_FAQS, `${pageUrl}#faqs`),
+          id: "page-deadlines-graph-jsonld",
+          data: FTA_DEADLINES_GRAPH_JSONLD,
         },
         {
           id: "page-breadcrumb-jsonld",
