@@ -26,13 +26,13 @@ const FEATURED_PRICING_FAQS: FAQSchemaItem[] = [
     question:
       "What is the best affordable monthly accounting package for a small business in Dubai & UAE?",
     answer:
-      "DiasUAE's Business Starter package (from AED 400/month billed annually at AED 4,000/year, or AED 500/month billed monthly, plus 5% VAT) is built specifically for startups, solo founders, and micro-SMEs under AED 3,000,000 in annual revenue. Managed by FTA-Registered Tax Agent Glen Dias (Dias Accounting and Tax Consulting LLC, SHAMS Licence 2646813.01), it bundles monthly IFRS double-entry bookkeeping, bank and corporate card reconciliation (up to 50 txns/mo), monthly Balance Sheet and Profit & Loss statements, and annual Corporate Tax filing with 0% Small Business Relief election.",
+      "DiasUAE's Business Starter package (AED 4,000/year billed annually, or AED 500/month billed monthly, plus 5% VAT) is built specifically for startups, solo founders, and micro-SMEs under AED 3,000,000 in annual revenue. Managed by FTA-Registered Tax Agent Glen Dias (Dias Accounting and Tax Consulting LLC, SHAMS Licence 2646813.01), it bundles monthly IFRS double-entry bookkeeping, unlimited bank and corporate card reconciliations, monthly Balance Sheet and Profit & Loss statements, and annual Corporate Tax filing with 0% Small Business Relief election.",
   },
   {
     question:
       "What is the difference between DiasUAE's Business Starter and Corporate Growth packages?",
     answer:
-      "Business Starter (AED 400/month billed annually or AED 500/month monthly, plus 5% VAT) covers monthly IFRS double-entry bookkeeping, up to 50 bank and card transactions per month, monthly Balance Sheet and Profit & Loss statements, and annual Corporate Tax filing with 0% Small Business Relief election. Corporate Growth (AED 600/month billed annually at AED 6,000/year, or AED 750/month monthly, plus 5% VAT) is our recommended tier for active UAE SMEs with VAT and 9% Corporate Tax—adding quarterly VAT Form 201 preparation and EmaraTax filing, input VAT recovery checks, 9% statutory Corporate Tax adjustments, UAE E-Invoicing Phase 1 readiness, and priority advisory access with FTA tax specialists.",
+      "Business Starter (AED 4,000/year billed annually or AED 500/month monthly, plus 5% VAT) covers monthly IFRS double-entry bookkeeping, unlimited bank and corporate card reconciliations, monthly Balance Sheet and Profit & Loss statements, and annual Corporate Tax filing with 0% Small Business Relief election. Corporate Growth (AED 6,000/year billed annually or AED 750/month monthly, plus 5% VAT) is our recommended tier for active UAE SMEs with VAT and 9% Corporate Tax—including everything in Business Starter with unlimited transactions plus quarterly VAT Form 201 preparation and EmaraTax filing, input VAT recovery checks, 9% statutory Corporate Tax adjustments, UAE E-Invoicing 2027 readiness, and priority advisory access with FTA tax specialists.",
   },
 ];
 
@@ -40,7 +40,7 @@ const PRICING_FAQS: FAQSchemaItem[] = [
   {
     question: "What is included in Dias Accounting's fixed-fee accounting packages in Dubai?",
     answer:
-      "Our monthly retainers (AED 400 to AED 1,000/month billed annually, or AED 500 to AED 1,250/month billed monthly, plus 5% VAT) cover dedicated Senior Accountant support, monthly IFRS double-entry bookkeeping, bank and corporate card reconciliations, monthly Balance Sheet and Profit & Loss statements, quarterly VAT Form 201 filings on Corporate Growth and Enterprise & CFO tiers, and annual Corporate Tax return filing on EmaraTax. There are zero surprise hourly billing charges.",
+      "Our fixed-fee retainers (AED 4,000/year, AED 6,000/year, and AED 10,000/year billed annually, or AED 500 to AED 1,250/month billed monthly, plus 5% VAT) include unlimited bank and corporate card reconciliations with zero transaction caps or overage fees, dedicated Senior Accountant support, monthly IFRS double-entry bookkeeping, monthly Balance Sheet and Profit & Loss statements, quarterly VAT Form 201 filings on Corporate Growth and Enterprise & CFO tiers, and annual Corporate Tax return filing on EmaraTax.",
   },
   {
     question: "How much does corporate tax filing cost for UAE Mainland and Free Zone companies?",

@@ -88,7 +88,7 @@ const CONTEXT_PRESETS: Record<string, ContextPreset> = {
       {
         icon: "📊",
         label: { en: "Monthly Bookkeeping Quotation", ar: "عرض سعر مسك الدفاتر الشهري" },
-        query: { en: "Provide a customized monthly bookkeeping quote for our transaction volume", ar: "تقديم عرض سعر مخصص لمسك الدفاتر بناءً على حجم معاملاتنا" },
+        query: { en: "Provide a fixed-fee monthly bookkeeping quote for our UAE company (unlimited transactions)", ar: "تقديم عرض سعر ثابت لمسك الدفاتر لشركتنا في الإمارات (معاملات غير محدودة)" },
       },
       {
         icon: "📑",
@@ -189,14 +189,14 @@ const CONTEXT_PRESETS: Record<string, ContextPreset> = {
       ar: "باقات وأسعار الخدمات",
     },
     defaultMessage: {
-      en: "Hi Glen, I'm reviewing your monthly accounting and tax packages and would like to confirm the best plan for our transaction volume.",
-      ar: "مرحباً أستاذ غلين، اطلعت على باقات المحاسبة والضرائب وأود تحديد الباقة الأنسب لحجم فواتير ومعاملات شركتنا.",
+      en: "Hi Glen, I'm reviewing your fixed-fee accounting and tax packages and would like to confirm the best plan for our UAE company and filing requirements.",
+      ar: "مرحباً أستاذ غلين، اطلعت على باقات المحاسبة والضرائب الثابتة وأود تحديد الباقة الأنسب لشركتنا ومتطلبات الإقرارات الضريبية.",
     },
     quickOptions: [
       {
         icon: "🏷️",
-        label: { en: "Request Custom Tier Pricing", ar: "طلب تسعير مخصص للباقة" },
-        query: { en: "Get a customized quote for our specific monthly invoice volume", ar: "الحصول على عرض تسعير مخصص لعدد فواتيرنا ومعاملاتنا الشهرية" },
+        label: { en: "Confirm Best Fixed-Fee Plan", ar: "تحديد الباقة الثابتة الأنسب" },
+        query: { en: "Help us confirm the right fixed-fee plan for our VAT and Corporate Tax filing scope", ar: "ساعدنا في اختيار الباقة الثابتة الأنسب لنطاق ضريبة القيمة المضافة وضريبة الشركات لدينا" },
       },
       {
         icon: "⚡",

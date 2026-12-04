@@ -484,8 +484,8 @@ export const translations: Record<Language, Translations> = {
         },
         {
           title: "Transparent, Fixed-Fee Pricing",
-          description: "Zero surprise invoices. Predictable, transparent monthly packages tailored to your transaction volume.",
-          bullets: ["Predictable monthly fees", "Zero hidden costs"],
+          description: "Zero surprise invoices. Predictable, fixed-fee packages with unlimited transactions.",
+          bullets: ["Predictable fixed fees", "Unlimited transactions"],
         },
         {
           title: "End-to-End Corporate Solutions",
@@ -504,7 +504,7 @@ export const translations: Record<Language, Translations> = {
       popularBadge: "Most Popular",
       getStartedBtn: "Choose This Plan",
       customAdvisoryTitle: "Need Custom Enterprise or Backlog Reconstruction?",
-      customAdvisoryDesc: "Have multi-entity requirements, high-volume transactions, or overdue tax returns from previous years? Get a custom audit proposal within 2 hours.",
+      customAdvisoryDesc: "Have multi-entity requirements, complex statutory audits, or overdue tax returns from previous years? Get a custom audit proposal within 2 hours.",
       customAdvisoryBtn: "Request Custom Proposal",
       tiers: [
         {
@@ -518,7 +518,7 @@ export const translations: Record<Language, Translations> = {
           period: "month",
           description: "Essential accounting, bookkeeping, and basic compliance for growing startups and small companies.",
           features: [
-            "Monthly ledger reconciliation",
+            "Unlimited bank & corporate card reconciliations",
             "Standard Profit & Loss & Balance Sheet reports",
             "Dedicated Associate Accountant support",
             "Basic Corporate Tax registration support",
@@ -1012,8 +1012,8 @@ export const translations: Record<Language, Translations> = {
         },
         {
           title: "أسعار ثابتة وشفافة بدون مفاجآت",
-          description: "لا توجد فواتير غير متوقعة. باقات شهرية واضحة ومحددة تناسب حجم معاملات شركتك.",
-          bullets: ["رسوم شهرية واضحة", "بدون تكاليف خفية"],
+          description: "لا توجد فواتير غير متوقعة. باقات ثابتة وواضحة تشمل معاملات غير محدودة.",
+          bullets: ["رسوم ثابتة واضحة", "معاملات غير محدودة"],
         },
         {
           title: "حلول مؤسسية متكاملة من مكان واحد",
@@ -1032,7 +1032,7 @@ export const translations: Record<Language, Translations> = {
       popularBadge: "الأكثر طلباً",
       getStartedBtn: "اختر هذه الباقة",
       customAdvisoryTitle: "هل تحتاج لمعالجة قيود متراكمة (Backlog) أو باقة خاصة؟",
-      customAdvisoryDesc: "هل لديك عدة شركات، أو حجم معاملات ضخم، أو حسابات متأخرة لسنوات سابقة؟ احصل على عرض تدقيق مخصص خلال ساعتين فقط.",
+      customAdvisoryDesc: "هل لديك عدة شركات، أو متطلبات تدقيق قانوني متقدمة، أو حسابات متأخرة لسنوات سابقة؟ احصل على عرض تدقيق مخصص خلال ساعتين فقط.",
       customAdvisoryBtn: "طلب عرض مخصص للشركات",
       tiers: [
         {
@@ -1046,7 +1046,7 @@ export const translations: Record<Language, Translations> = {
           period: "شهر",
           description: "خدمات المحاسبة الأساسية ومسك الدفاتر والامتثال الأولي للشركات الناشئة والصغيرة.",
           features: [
-            "مطابقة دورية لدفاتر الأستاذ والحسابات",
+            "مطابقة بنكية وبطاقات شركات غير محدودة",
             "تقارير الأرباح والخسائر والميزانية العمومية القياسية",
             "دعم مباشر من محاسب مساعد مخصص",
             "دعم التسجيل الأساسي لضريبة الشركات في إماراتاكس",

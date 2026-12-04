@@ -179,7 +179,7 @@ export const FAQS_PAGE_ITEMS: StructuredFaq[] = [
     id: "pr-1",
     category: "Pricing",
     question: "How do your fixed-fee accounting packages work?",
-    answer: "We offer transparent fixed-fee monthly packages from AED 400/month. There are no hidden fees, unexpected hourly invoices, or transaction surcharges. Final pricing depends on your business activity, transaction volume, and filing requirements. Book a free consultation on WhatsApp (+971 52 922 6958) for an accurate quote.",
+    answer: "We offer transparent fixed-fee accounting packages from AED 4,000/year (or AED 500/month billed monthly) + 5% VAT. All fixed-fee retainers include unlimited transactions with zero hidden fees, hourly invoices, or overage surcharges—plan selection depends only on your licensing jurisdiction and tax filing requirements. Book a free consultation on WhatsApp (+971 52 922 6958) for an accurate quote.",
   },
   {
     id: "pr-2",

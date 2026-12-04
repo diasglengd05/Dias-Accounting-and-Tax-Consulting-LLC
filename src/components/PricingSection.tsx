@@ -53,7 +53,7 @@ export const PRICING_OFFER_CATALOG_JSONLD = {
         "@type": "Offer",
         name: "Business Starter",
         description:
-          "Best for startups, solo founders, and micro-SMEs. Monthly IFRS double-entry bookkeeping (up to 50 txns/mo), bank & card reconciliation, monthly Balance Sheet & P&L, annual Corporate Tax filing & 0% Small Business Relief election (extended through Dec 31, 2029 under MD 131/2026), and Dedicated Senior Accountant support.",
+          "Best for startups, solo founders, and micro-SMEs. Monthly IFRS double-entry bookkeeping, unlimited bank & corporate card reconciliations, monthly Balance Sheet & P&L, annual Corporate Tax filing & 0% Small Business Relief election (extended through Dec 31, 2029 under MD 131/2026), and Dedicated Senior Accountant support.",
         price: "4000",
         priceCurrency: "AED",
         url: `${SITE_URL}/pricing`,
@@ -78,7 +78,7 @@ export const PRICING_OFFER_CATALOG_JSONLD = {
         "@type": "Offer",
         name: "Corporate Growth",
         description:
-          "Best for active UAE SMEs with VAT & 9% Corporate Tax. Includes everything in Business Starter plus quarterly 5% VAT Form 201 filing on EmaraTax, input VAT recovery checks, annual 9% Corporate Tax statutory adjustments, UAE E-Invoicing 2027 readiness & ASP guidance (SME ASP deadline March 31, 2027), and priority FTA tax specialist access.",
+          "Best for active UAE SMEs with VAT & 9% Corporate Tax. Includes everything in Business Starter (with unlimited transactions) plus quarterly 5% VAT Form 201 filing on EmaraTax, input VAT recovery checks, annual 9% Corporate Tax statutory adjustments, UAE E-Invoicing 2027 readiness & ASP guidance (SME ASP deadline March 31, 2027), and priority FTA tax specialist access.",
         price: "6000",
         priceCurrency: "AED",
         url: `${SITE_URL}/pricing`,
@@ -103,7 +103,7 @@ export const PRICING_OFFER_CATALOG_JSONLD = {
         "@type": "Offer",
         name: "Enterprise & CFO",
         description:
-          "Best for DIFC, QFZP Free Zones & multi-entity groups. Includes everything in Corporate Growth plus monthly fractional CFO review & cash flow forecasting, 0% Free Zone (QFZP) substance & de minimis compliance, statutory audit file preparation, TRC & ESR support, and direct Senior Tax Partner access.",
+          "Best for DIFC, QFZP Free Zones & multi-entity groups. Includes everything in Corporate Growth (with unlimited transactions) plus monthly fractional CFO review & cash flow forecasting, 0% Free Zone (QFZP) substance & de minimis compliance, statutory audit file preparation, TRC & ESR support, and direct Senior Tax Partner access.",
         price: "10000",
         priceCurrency: "AED",
         url: `${SITE_URL}/pricing`,
@@ -254,14 +254,14 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
       bullets: isAr
         ? [
             "مسك الدفاتر المحاسبية شهرياً وفق معايير IFRS",
-            "تسوية الحسابات البنكية والبطاقات (حتى 50 معاملة/شهر)",
+            "تسوية غير محدودة للحسابات البنكية والبطاقات",
             "إصدار الميزانية العمومية وقائمة الأرباح والخسائر شهرياً",
             "إقرار ضريبة الشركات السنوي وتفعيل إعفاء الأعمال الصغيرة 0%",
             "دعم مباشر عبر البريد الإلكتروني مع محاسب أول",
           ]
         : [
             "Monthly IFRS double-entry bookkeeping & ledger close",
-            "Bank & corporate card reconciliation (up to 50 txns/mo)",
+            "Unlimited bank & corporate card reconciliations",
             "Monthly Balance Sheet and Profit & Loss statements",
             "Annual Corporate Tax filing & 0% SBR election (through Dec 31, 2029 under MD 131/2026)",
             "Dedicated Senior Accountant support",
@@ -295,7 +295,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
       featured: true,
       bullets: isAr
         ? [
-            "كل ما تشمله باقة Business Starter بالكامل",
+            "كل ما تشمله باقة Business Starter بالكامل (مع معاملات غير محدودة)",
             "إعداد وتقديم إقرارات VAT 201 ربع السنوية عبر EmaraTax",
             "تحسين استرداد ضريبة المدخلات ومراجعة الفواتير الضريبية",
             "إقرار ضريبة الشركات السنوي والتسويات القانونية لـ 9%",
@@ -303,7 +303,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             "دعم استشاري ذو أولوية مع فريق الضرائب",
           ]
         : [
-            "Everything included in Business Starter",
+            "Everything included in Business Starter (with unlimited transactions)",
             "Quarterly 5% VAT Form 201 preparation & EmaraTax filing",
             "Input VAT recovery & tax invoice compliance checks",
             "Annual 9% Corporate Tax return & statutory adjustments",
@@ -338,7 +338,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           : "Billed monthly at AED 1,250/mo + 5% VAT",
       bullets: isAr
         ? [
-            "كل ما تشمله باقة Corporate Growth بالكامل",
+            "كل ما تشمله باقة Corporate Growth بالكامل (مع معاملات غير محدودة)",
             "مراجعة مالية شهرية وتوقعات تدفقات نقدية مع CFO",
             "هيكلة ومتابعة امتثال 0% للمناطق الحرة المؤهلة (QFZP)",
             "تنسيق التدقيق القانوني الخارجي وتجهيز ملفات المدققين",
@@ -346,7 +346,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             "تواصل مباشر مع الشريك الضريبي الأول",
           ]
         : [
-            "Everything included in Corporate Growth",
+            "Everything included in Corporate Growth (with unlimited transactions)",
             "Monthly fractional CFO review & cash flow forecasting",
             "0% Free Zone (QFZP) substance & de minimis compliance",
             "Statutory audit file preparation & auditor liaison",
@@ -744,8 +744,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 text-sm text-[#475569] border-t border-slate-100">
           <p className="max-w-[65ch] text-center sm:text-left">
             {isAr
-              ? "يعتمد العرض النهائي على حجم المعاملات ونشاط الرخصة. احجز استشارة مجانية لعرض سعر مكتوب."
-              : "Final fees depend on monthly transaction volume and licensing scope. Request a written quote in minutes."}
+              ? "تشمل جميع الباقات معاملات غير محدودة بدون رسوم إضافية مخفية. احجز استشارة مجانية لعرض سعر مكتوب."
+              : "All retainer packages include unlimited transactions with zero hidden overage fees. Request a written quote in minutes."}
           </p>
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-6 gap-y-2 shrink-0">
             <a
