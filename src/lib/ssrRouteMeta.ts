@@ -755,15 +755,15 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/testimonials") {
-    const title = "Client Reviews & 5.0★ Google Rating | Dias Accounting";
+    const title = "Verified Client Reviews & 3x Clutch 2026 Awards | DiasUAE";
     return {
       routePath: cleanPath,
       title,
       description:
-        "Read verified 5.0★ Google Reviews from UAE Mainland LLCs and Free Zone businesses advised by Dias Accounting on Corporate Tax, VAT, and IFRS bookkeeping.",
+        "Read verified Google reviews (4.2★) and 3x Clutch 2026 UAE Leader recognitions for DiasUAE — FTA-Registered accounting and tax consultants in Dubai & Sharjah.",
       canonicalUrl: toCanonicalUrl(cleanPath),
       keywords:
-        "dias accounting reviews, google reviews tax consultant dubai, fta tax agent testimonials uae",
+        "dias accounting reviews, diasuae google reviews, 3x clutch 2026 uae leader, fta tax agent testimonials dubai sharjah",
       robots: DEFAULT_ROBOTS,
       ogType: "website",
       ogImage: DEFAULT_OG_IMAGE,

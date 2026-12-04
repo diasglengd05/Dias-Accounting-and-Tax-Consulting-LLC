@@ -367,7 +367,7 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
           </strong>
           , led by FTA-Registered Tax Agent{" "}
           <strong className="text-[#856422] font-semibold">Glen Dias</strong> (SHAMS Licence{" "}
-          <span className="tabular-nums">2646813.01</span>) and recognized as a 2x Clutch 2026 UAE Leader, specializes in{" "}
+          <span className="tabular-nums">2646813.01</span>) and recognized as a 3x Clutch 2026 UAE Leader, specializes in{" "}
           <strong className="text-[#0D1B2A] font-semibold">Dividends Audit Dubai</strong>, delivering{" "}
           <strong className="text-[#0D1B2A] font-semibold">Interim &amp; Final Dividends Audit</strong> reports and{" "}
           <strong className="text-[#0D1B2A] font-semibold">DIFC &amp; UAE Mainland Statutory Dividends Audit</strong> dossiers in{" "}

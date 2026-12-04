@@ -988,7 +988,7 @@ export const FtaDeadlinesPage: React.FC<FtaDeadlinesPageProps> = ({
                   <input
                     id="dl-contact"
                     type="text"
-                    placeholder="e.g. Sarah Jenkins"
+                    placeholder="e.g. Omar Al-Farsi"
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
                     className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] text-sm text-[#070D19] focus:outline-none focus:border-[#1B4332] focus:ring-2 focus:ring-[#1B4332]/15"

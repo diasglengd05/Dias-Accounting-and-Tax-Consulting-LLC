@@ -537,7 +537,7 @@ export const VatPlannerPage: React.FC<VatPlannerPageProps> = ({
                   <input
                     id="vat-contact"
                     type="text"
-                    placeholder="e.g. Sarah Jenkins"
+                    placeholder="e.g. Omar Al-Farsi"
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
                     className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] text-sm text-[#0D1B2A] focus:outline-none focus:border-[#1B4332] focus:ring-2 focus:ring-[#1B4332]/15"

@@ -852,14 +852,14 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
 
   if (pathname === "/testimonials" || pathname === "/reviews") {
     return {
-      title: "Client Reviews & 5.0★ Google Rating | Dias Accounting",
-      description: "Read verified 5.0★ Google Reviews from UAE Mainland LLCs and Free Zone businesses advised by Dias Accounting on Corporate Tax, VAT, and IFRS bookkeeping.",
-      keywords: "dias accounting reviews, google reviews tax consultant dubai, fta tax agent testimonials uae",
+      title: "Verified Client Reviews & 3x Clutch 2026 Awards | DiasUAE",
+      description: "Read verified Google reviews (4.2★) and 3x Clutch 2026 UAE Leader recognitions for DiasUAE — FTA-Registered accounting and tax consultants in Dubai & Sharjah.",
+      keywords: "dias accounting reviews, diasuae google reviews, 3x clutch 2026 uae leader, fta tax agent testimonials dubai sharjah",
       url: `${baseUrl}/testimonials`,
       ogImage: DEFAULT_OG_IMAGE,
       ogType: "website",
       isArabic,
-      h1: "Trusted by UAE Founders & Finance Teams",
+      h1: "Verified Client Reviews & 2026 Industry Recognition",
     };
   }
 

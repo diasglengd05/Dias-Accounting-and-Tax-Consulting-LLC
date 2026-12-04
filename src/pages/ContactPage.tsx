@@ -530,6 +530,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                           onChange={(e) => setServiceInterestedIn(e.target.value)}
                           className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm text-[#0D1B2A] bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#1B4332]/20 focus:border-[#1B4332] transition-colors"
                         >
+                          {serviceInterestedIn &&
+                            !SERVICE_OPTIONS.some((opt) => opt.value === serviceInterestedIn) && (
+                              <option value={serviceInterestedIn}>{serviceInterestedIn}</option>
+                            )}
                           {SERVICE_OPTIONS.map((opt) => (
                             <option key={opt.value} value={opt.value}>
                               {opt.label}

@@ -414,7 +414,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
             </strong>
             , led by FTA-Registered Tax Agent{" "}
             <strong className="text-[#856422] font-semibold">Glen Dias</strong> (SHAMS Licence{" "}
-            <span className="tabular-nums">2646813.01</span>) and recognized as a 2x Clutch 2026 UAE Leader, delivers 5% UAE VAT TRN registration, quarterly Form 201 filings, 2026 FTA Decision 13 input tax recovery reviews, and FTA audit defense. Serving Dubai Mainland, DIFC, DTEC, DMCC, IFZA, and SHAMS, we deliver same-week TRN onboarding and pre-28th VAT returns inside fixed-fee monthly retainers starting{" "}
+            <span className="tabular-nums">2646813.01</span>) and recognized as a 3x Clutch 2026 UAE Leader, delivers 5% UAE VAT TRN registration, quarterly Form 201 filings, 2026 FTA Decision 13 input tax recovery reviews, and FTA audit defense. Serving Dubai Mainland, DIFC, DTEC, DMCC, IFZA, and SHAMS, we deliver same-week TRN onboarding and pre-28th VAT returns inside fixed-fee monthly retainers starting{" "}
             <strong className="text-[#0D1B2A] font-semibold">from AED 400/month</strong>.
           </QuickSummaryBox>
         ) : undefined
@@ -718,22 +718,38 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                   Start Business Starter (from AED 400/mo) or upgrade to Corporate Growth on our Pricing page →
                 </a>
               </div>
+
+              {/* Prominent 3x Clutch 2026 UAE Leader Recognition — International Tax Law Focus */}
+              <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-[0_8px_28px_-16px_rgba(13,27,42,0.06)]">
+                <div className="space-y-2 max-w-2xl">
+                  <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
+                    3x Clutch 2026 UAE Leader · Cross-Border &amp; Corporate Tax Recognition
+                  </span>
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-[#0D1B2A] tracking-tight">
+                    Top International Tax Law Firm — United Arab Emirates 2026 (Clutch)
+                  </h3>
+                  <p className="text-sm text-[#475569] leading-[1.65]">
+                    {CLUTCH_AWARD_CAPTION} Our FTA-registered corporate tax desk advises UAE Mainland LLCs, Free Zone holding companies, and international groups on 9% Corporate Tax, Double Taxation Treaties, Transfer Pricing, and 0% QFZP / Small Business Relief structuring.
+                  </p>
+                </div>
+                <ClutchAwardBadge size="md" />
+              </div>
             </div>
           </section>
         ) : currentService.id === "cfo-advisory" ? (
           <section
-            aria-label="2026 Clutch Financial Forecasting and Risk Advisory Award Recognition"
+            aria-label="3x Clutch 2026 UAE Leader Award Recognition"
             className="bg-[#F8FAFC] border-b border-[#E2E8F0] py-10 lg:py-12"
           >
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6 shadow-xs">
-                <ClutchAwardBadge />
+              <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center gap-6 shadow-xs">
+                <ClutchAwardBadge size="md" />
                 <div className="space-y-1.5">
                   <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#856422]">
-                    2026 Clutch Awards · Financial Forecasting &amp; Risk Advisory
+                    3x Clutch 2026 UAE Leader · International Tax, Forecasting &amp; Risk Advisory
                   </span>
                   <h2 className="font-display text-lg sm:text-xl font-bold text-[#0D1B2A] tracking-tight">
-                    Top Financial Forecast &amp; Financial Risk Advisory Consultants — UAE 2026
+                    Top International Tax Law Firm, Financial Forecast &amp; Risk Advisory Consultants — UAE 2026
                   </h2>
                   <p className="text-sm sm:text-base text-[#475569] leading-[1.65] max-w-[65ch]">
                     {CLUTCH_AWARD_CAPTION} Our Fractional CFO &amp; Financial Advisory desk delivers rolling 13-week cash-flow forecasts, financial risk controls, investor-grade three-statement IFRS models, and UAE Corporate Tax scenario planning for Mainland and Free Zone leadership teams.

@@ -200,8 +200,9 @@ export function buildAccountingServiceSchema() {
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: BUSINESS_ENTITY.aggregateRating.ratingValue,
-      reviewCount: BUSINESS_ENTITY.aggregateRating.reviewCount,
       bestRating: BUSINESS_ENTITY.aggregateRating.bestRating,
+      ratingCount: BUSINESS_ENTITY.aggregateRating.ratingCount,
+      reviewCount: BUSINESS_ENTITY.aggregateRating.reviewCount,
     },
     award: BUSINESS_ENTITY.award,
     hasOfferCatalog: {

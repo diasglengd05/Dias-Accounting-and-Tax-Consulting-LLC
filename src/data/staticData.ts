@@ -264,127 +264,85 @@ export const pricingTiers: PricingTier[] = [
 ];
 
 export const GOOGLE_BUSINESS_URL = "https://share.google/GROLj6mu5V2kOAerF";
+export const GOOGLE_WRITE_REVIEW_URL =
+  "https://search.google.com/local/writereview?placeid=ChIJlyGuqVdDXz4R2AwMpM1O1SE";
 
 export const GOOGLE_RATING_STATS = {
-  rating: 5.0,
-  reviewCount: 48,
-  recommendRate: 100,
+  rating: 4.2,
+  reviewCount: 5,
   responseTime: "< 15 mins",
   ftaCertified: true,
-  googleBusinessLink: GOOGLE_BUSINESS_URL
+  googleBusinessLink: GOOGLE_BUSINESS_URL,
+  writeReviewLink: GOOGLE_WRITE_REVIEW_URL,
 };
+
+export interface FeaturedGoogleReview {
+  id: string;
+  reviewerName: string;
+  rating: number;
+  verifiedLabel: string;
+  quote: string;
+}
+
+export const FEATURED_GOOGLE_REVIEW: FeaturedGoogleReview = {
+  id: "google-review-pineapple-express",
+  reviewerName: "Pineapple Express",
+  rating: 5,
+  verifiedLabel: "Verified Google Review (August 2026)",
+  quote:
+    "Dias accounting and Tax Consulting is an excellent service that you can Avail if you're in the UAE or around ... Genuine and well known in the industry... Kudos to you guys",
+};
+
+export interface ClientEngagementSnapshot {
+  id: string;
+  category: string;
+  title: string;
+  summary: string;
+  jurisdiction: string;
+}
+
+export const ANONYMIZED_CLIENT_ENGAGEMENTS: ClientEngagementSnapshot[] = [
+  {
+    id: "engagement-mainland-fz-ct-vat",
+    category: "Corporate Tax & 5% VAT",
+    title: "Dubai Mainland & Free Zone Corporate Tax & VAT",
+    summary:
+      "Pre-filing VAT-to-Corporate-Tax reconciliations, Form 201 filings, and 0% Small Business Relief elections.",
+    jurisdiction: "Dubai Mainland & UAE Free Zones",
+  },
+  {
+    id: "engagement-difc-qfzp-dividends",
+    category: "DIFC & Free Zone Advisory",
+    title: "DIFC & Free Zone 0% QFZP Advisory",
+    summary:
+      "Substance, de minimis, and IFRS audit-readiness reviews alongside 5-day Statutory Dividends Audits.",
+    jurisdiction: "DIFC, DTEC & Qualifying Free Zones",
+  },
+  {
+    id: "engagement-backlog-ledger",
+    category: "Backlog Accounting",
+    title: "Backlog Ledger Reconstruction",
+    summary:
+      "Multi-month IFRS catch-up bookkeeping and EmaraTax regularization to shield against FTA administrative penalties.",
+    jurisdiction: "UAE Mainland & Free Zone SMEs",
+  },
+];
 
 export const testimonialsData: Testimonial[] = [
   {
-    id: "g-rev-1",
-    quote: "Dias Accounting has transformed our compliance process. Their Corporate Tax filing service was fast, thorough, and completely stress-free. Glen and his team identified reliefs we were completely unaware of, saving us substantial corporate tax legally. Truly the gold standard for financial services in the UAE.",
-    authorName: "Tareq Al-Mansoori",
-    authorRole: "Managing Director",
-    authorCompany: "Tech Consultancy",
-    rating: 5,
-    location: "Business Bay, Dubai",
+    id: FEATURED_GOOGLE_REVIEW.id,
+    quote: FEATURED_GOOGLE_REVIEW.quote,
+    authorName: FEATURED_GOOGLE_REVIEW.reviewerName,
+    authorRole: "Verified Google Reviewer",
+    authorCompany: "United Arab Emirates",
+    rating: FEATURED_GOOGLE_REVIEW.rating,
+    location: "United Arab Emirates",
     source: "google",
-    reviewDate: "2026-07-28",
-    relativeTime: "3 weeks ago",
-    serviceTag: "Corporate Tax",
+    reviewDate: "2026-08-01",
+    relativeTime: "August 2026",
+    serviceTag: "Accounting & Tax Advisory",
     verified: true,
-    avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=120",
-    ownerResponse: {
-      text: "Thank you for the wonderful feedback, Tareq! It is our absolute pleasure supporting your Business Bay consultancy with ongoing FTA Corporate Tax compliance and strategic planning.",
-      date: "2 weeks ago",
-      author: "Dias Accounting (Owner)"
-    }
   },
-  {
-    id: "g-rev-2",
-    quote: "The backlog accounting package saved us thousands in penalties. Our previous accountant left a massive 14-month backlog right before the UAE Corporate Tax deadline. Dias reconstructed all ledgers, reconciled multi-currency bank accounts, and filed our returns on time without a single error.",
-    authorName: "Sarah Jenkins",
-    authorRole: "Founder",
-    authorCompany: "E-Commerce & Retail",
-    rating: 5,
-    location: "Downtown Dubai",
-    source: "google",
-    reviewDate: "2026-07-15",
-    relativeTime: "1 month ago",
-    serviceTag: "Backlog Accounting",
-    verified: true,
-    avatarUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=120",
-    ownerResponse: {
-      text: "Thank you so much Sarah! Cleaning up backlog accounts and getting clients audit-ready with peace of mind is one of our primary specialties.",
-      date: "1 month ago",
-      author: "Dias Accounting (Owner)"
-    }
-  },
-  {
-    id: "g-rev-3",
-    quote: "As a foreign business owner expanding into Dubai Free Zone (DMCC), VAT registration and corporate regulations felt overwhelming. Dias Accounting managed the entire FTA registration, tax group structuring, and quarterly VAT returns seamlessly. Highly recommended!",
-    authorName: "Kenji Sato",
-    authorRole: "Regional Director",
-    authorCompany: "Import-Export FZ-LLC",
-    rating: 5,
-    location: "DMCC, Dubai",
-    source: "google",
-    reviewDate: "2026-06-22",
-    relativeTime: "2 months ago",
-    serviceTag: "VAT & Freezone",
-    verified: true,
-    avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=120",
-    ownerResponse: {
-      text: "Arigato Kenji! We appreciate your partnership and look forward to continuing to support your import-export operations in DMCC.",
-      date: "2 months ago",
-      author: "Dias Accounting (Owner)"
-    }
-  },
-  {
-    id: "g-rev-4",
-    quote: "Outstanding financial advisory and bookkeeping. Their team is extremely prompt, communicative, and detail-oriented. The monthly P&L and Balance Sheet reports give our board complete clarity on margins and cash flows. 5 stars all the way!",
-    authorName: "Elena Rostova",
-    authorRole: "CFO",
-    authorCompany: "Logistics FZ-LLC",
-    rating: 5,
-    location: "SHAMS Sharjah",
-    source: "google",
-    reviewDate: "2026-05-18",
-    relativeTime: "3 months ago",
-    serviceTag: "Bookkeeping & CFO",
-    verified: true,
-    avatarUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=120"
-  },
-  {
-    id: "g-rev-5",
-    quote: "Glen Dias and his team assisted us with company incorporation in Dubai Mainland along with instant corporate tax and VAT registration. Transparent fees with zero hidden charges. You can trust them with your eyes closed.",
-    authorName: "Mohammed Al-Hashimi",
-    authorRole: "Managing Partner",
-    authorCompany: "General Trading LLC",
-    rating: 5,
-    location: "Deira, Dubai",
-    source: "google",
-    reviewDate: "2026-04-10",
-    relativeTime: "4 months ago",
-    serviceTag: "Incorporation",
-    verified: true,
-    avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=120",
-    ownerResponse: {
-      text: "Thank you Mohammed! We are thrilled to be part of your commercial launch and ongoing growth in Dubai Mainland.",
-      date: "4 months ago",
-      author: "Dias Accounting (Owner)"
-    }
-  },
-  {
-    id: "g-rev-6",
-    quote: "Very professional FTA compliance support during an official VAT inquiry. Dias prepared all reconciliation files and represented us accurately. We cleared the inquiry with zero fines. Invaluable expertise!",
-    authorName: "David Miller",
-    authorRole: "Operations Director",
-    authorCompany: "Media & Creative Agency",
-    rating: 5,
-    location: "Dubai Media City",
-    source: "google",
-    reviewDate: "2026-03-14",
-    relativeTime: "5 months ago",
-    serviceTag: "VAT Compliance",
-    verified: true,
-    avatarUrl: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=120"
-  }
 ];
 
 export const faqsData: FAQItem[] = [
@@ -457,7 +415,7 @@ export const faqsData: FAQItem[] = [
     id: "faq-0-premier-tax-firm",
     category: "Tax Firms in UAE",
     question: "Why is Dias Accounting recognized among the premier tax firms in the UAE?",
-    answer: "Dias Accounting and Tax Consulting LLC is widely recognized among premier tax firms in the UAE due to its certified FTA registered tax agents, 5.0-star verified client rating, transparent fixed pricing starting from AED 400/month, and specialized expertise spanning Dubai Mainland (DET), SHAMS, DIFC, and DTEC Free Zones across all 7 Emirates."
+    answer: "Dias Accounting and Tax Consulting LLC is recognized among premier tax firms in the UAE due to its FTA-Registered Tax Agency status (SHAMS Licence 2646813.01), 3x Clutch 2026 UAE Leader awards, transparent fixed pricing starting from AED 400/month, and specialized expertise spanning Dubai Mainland (DET), SHAMS, DIFC, and DTEC Free Zones across all 7 Emirates."
   },
   {
     id: "faq-0-consultancy-dubai",
@@ -505,7 +463,7 @@ export const faqsData: FAQItem[] = [
     id: "faq-7",
     category: "Corporate Tax & Top Ranking",
     question: "Why is Dias Accounting considered among the best accounting firms in Dubai UAE?",
-    answer: "Dias Accounting and Tax Consulting LLC is widely recognized among the top accounting and tax consulting firms in Dubai due to its accredited FTA tax agency status, 5.0-star verified client satisfaction record, and leadership under Senior Tax Advisor Glen Dias. Dias delivers transparent fixed-fee bookkeeping from AED 400/month, comprehensive UAE 9% Corporate Tax advisory, 0% Free Zone QFZP structuring, Small Business Relief (SBR) up to AED 3M, IFRS audits, and penalty defense across all 7 Emirates."
+    answer: "Dias Accounting and Tax Consulting LLC is recognized among the top accounting and tax consulting firms in Dubai due to its accredited FTA-Registered Tax Agency status (SHAMS Licence 2646813.01), 3x Clutch 2026 UAE Leader recognition, and leadership under Senior Tax Advisor Glen Dias. Dias delivers transparent fixed-fee bookkeeping from AED 400/month, comprehensive UAE 9% Corporate Tax advisory, 0% Free Zone QFZP structuring, Small Business Relief (SBR) up to AED 3M, IFRS audits, and penalty defense across all 7 Emirates."
   },
   {
     id: "faq-8",

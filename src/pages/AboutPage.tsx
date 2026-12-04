@@ -262,18 +262,32 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               </div>
             </div>
 
-            {/* 2026 Clutch Awards & Independent Industry Recognition */}
-            <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6 shadow-[0_8px_28px_-16px_rgba(13,27,42,0.06)]">
-              <ClutchAwardBadge />
-              <div className="space-y-2">
-                <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#856422]">
-                  2026 Clutch Industry Awards
+            {/* 3x Clutch 2026 UAE Leader — Independent Industry Recognition */}
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center gap-6 lg:gap-8 shadow-[0_8px_28px_-16px_rgba(13,27,42,0.06)]">
+              <ClutchAwardBadge size="md" />
+              <div className="space-y-3">
+                <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
+                  3x Clutch 2026 UAE Leader
                 </span>
                 <h3 className="font-display text-lg sm:text-xl font-bold text-[#0D1B2A] tracking-tight">
-                  Top Financial Forecast &amp; Financial Risk Advisory Consultants — United Arab Emirates (2026)
+                  Official 2026 Clutch Industry Recognition — United Arab Emirates
                 </h3>
-                <p className="text-sm sm:text-base text-[#475569] leading-[1.65] max-w-[65ch]">
-                  {CLUTCH_AWARD_CAPTION} Alongside our Federal Tax Authority (FTA) Registered Tax Agency status, these distinctions reflect our partner-led rigor across UAE cash-flow modeling, financial risk governance, IFRS management reporting, and Fractional CFO advisory.
+                <ul className="space-y-1.5 text-sm text-[#0D1B2A] font-medium">
+                  <li className="flex items-start gap-2">
+                    <span className="text-[#C5A059] font-bold" aria-hidden="true">•</span>
+                    <span>Top International Tax Law Firm — United Arab Emirates 2026 (Clutch)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-[#C5A059] font-bold" aria-hidden="true">•</span>
+                    <span>Top Financial Risk Advisory Consultants Company — United Arab Emirates 2026 (Clutch)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-[#C5A059] font-bold" aria-hidden="true">•</span>
+                    <span>Top Financial Forecast Consultants Company — United Arab Emirates 2026 (Clutch)</span>
+                  </li>
+                </ul>
+                <p className="text-sm text-[#475569] leading-[1.65] max-w-[65ch]">
+                  {CLUTCH_AWARD_CAPTION} Alongside our Federal Tax Authority (FTA) Registered Tax Agency status, these distinctions reflect our partner-led rigor across cross-border UAE tax structuring, cash-flow modeling, financial risk governance, IFRS reporting, and Fractional CFO advisory.
                 </p>
               </div>
             </div>

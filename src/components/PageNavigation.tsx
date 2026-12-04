@@ -82,7 +82,7 @@ const RESOURCES_MENU: DropdownLink[] = [
   },
   {
     label: "Client Reviews",
-    description: "5.0★ Google rating from UAE founders",
+    description: "4.2★ Google reviews & 3x Clutch 2026 UAE Leader",
     path: "/testimonials",
   },
   {

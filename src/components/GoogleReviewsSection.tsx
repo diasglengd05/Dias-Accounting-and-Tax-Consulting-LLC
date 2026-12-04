@@ -129,19 +129,20 @@ export default function GoogleReviewsSection({ testimonials = [] }: GoogleReview
               </div>
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
-                  <span className="font-display text-2xl sm:text-3xl font-black text-navy-950 leading-none">5.0</span>
+                  <span className="font-display text-2xl sm:text-3xl font-black text-navy-950 leading-none">4.2</span>
                   <div className="flex gap-0.5">
-                    {[...Array(5)].map((_, i) => (
+                    {[...Array(4)].map((_, i) => (
                       <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                     ))}
+                    <Star className="w-4 h-4 fill-amber-400/30 text-amber-400" />
                   </div>
                 </div>
                 <p className="text-xs font-bold text-slate-800">
-                  {isAr ? "تقييم استثنائي" : "EXCELLENT"} <span className="text-slate-500 font-normal">• {isAr ? "48 تقييم على Google" : "48 Google Reviews"}</span>
+                  {isAr ? "تقييم Google" : "GOOGLE RATING"} <span className="text-slate-500 font-normal">• {isAr ? "5 تقييمات على Google" : "5 Google Reviews"}</span>
                 </p>
                 <div className="flex items-center gap-1.5 text-[11px] text-emerald-700 font-medium">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>{isAr ? "وكلاء ضريبيون معتمدون لدى الهيئة" : "100% FTA Certified Tax Agents"}</span>
+                  <span>{isAr ? "وكالة ضريبية مسجلة لدى الهيئة" : "FTA-Registered Tax Agency · SHAMS 2646813.01"}</span>
                 </div>
               </div>
             </div>
@@ -149,7 +150,7 @@ export default function GoogleReviewsSection({ testimonials = [] }: GoogleReview
             {/* Middle Feature Metrics */}
             <div className="md:col-span-5 grid grid-cols-3 gap-2 sm:gap-3 text-center sm:text-left rtl:sm:text-right">
               <div className="bg-slate-50/80 border border-slate-100 rounded-xl p-2.5">
-                <span className="block text-base sm:text-lg font-bold font-display text-navy-950">5.0 / 5.0</span>
+                <span className="block text-base sm:text-lg font-bold font-display text-navy-950">4.2 / 5</span>
                 <span className="text-[10.5px] text-slate-500 leading-tight block truncate">
                   {isAr ? "تقييم كامل" : "Google Score"}
                 </span>
@@ -414,7 +415,7 @@ export default function GoogleReviewsSection({ testimonials = [] }: GoogleReview
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold-400 hover:bg-gold-500 text-navy-950 font-display font-bold text-xs py-2.5 px-5 rounded-xl transition-all shadow-xs cursor-pointer active:scale-95"
             >
               <GoogleLogo className="w-3.5 h-3.5" />
-              <span>{isAr ? "اترك تقييماً 5 نجوم على Google" : "Leave a 5-Star Review on Google"}</span>
+              <span>{isAr ? "اترك تقييماً على Google" : "Leave a Google Review"}</span>
               <ExternalLink className="w-3 h-3 text-navy-900" />
             </a>
 

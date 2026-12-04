@@ -148,9 +148,9 @@ export const SameDayQuoteBox: React.FC<SameDayQuoteBoxProps> = ({
       <div className="mt-4 pt-3.5 border-t border-[#E2E8F0] flex items-center justify-center sm:justify-start gap-2 text-xs text-[#475569]">
         <ShieldCheck className="w-4 h-4 text-[#1B4332] shrink-0" aria-hidden="true" />
         <p className="leading-snug">
-          FTA-Registered Tax Agent Glen Dias ·{" "}
-          <span className="text-[#0D1B2A] font-semibold">5.0★ Google (48 Reviews)</span> ·{" "}
-          <span className="text-[#856422] font-semibold">2x Clutch UAE Leader 2026</span>
+          FTA-Registered Tax Agency · SHAMS Licence 2646813.01 ·{" "}
+          <span className="text-[#856422] font-semibold">3x Clutch 2026 UAE Leader</span> ·{" "}
+          <span className="text-[#0D1B2A] font-semibold">4.2 ★ Google Rating (5 Reviews)</span>
         </p>
       </div>
     </div>

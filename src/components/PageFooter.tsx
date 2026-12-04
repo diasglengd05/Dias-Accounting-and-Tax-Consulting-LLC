@@ -58,9 +58,8 @@ export const PageFooter: React.FC<PageFooterProps> = ({
             <div className="space-y-1.5 text-xs text-[#475569]">
               <div className="flex items-center gap-2 text-[#1B4332] font-semibold">
                 <ShieldCheck className="w-4 h-4 shrink-0" />
-                <span>FTA Registered Tax Agency (UAE)</span>
+                <span>FTA-Registered Tax Agency · SHAMS Licence 2646813.01</span>
               </div>
-              <p className="tabular-nums">SHAMS Trade Licence: 2646813.01</p>
               <a
                 href={GOOGLE_BUSINESS_URL}
                 target="_blank"
@@ -68,10 +67,10 @@ export const PageFooter: React.FC<PageFooterProps> = ({
                 className="inline-flex items-center gap-1.5 text-[#475569] hover:text-[#1B4332] transition-colors pt-1 tabular-nums"
               >
                 <span className="font-semibold text-[#0D1B2A]">
-                  5.0 <span className="text-[#C5A059]">★</span> Google Rating
+                  4.2 <span className="text-[#C5A059]">★</span> Google Rating
                 </span>
                 <span className="text-slate-400">·</span>
-                <span>48 Verified Reviews</span>
+                <span>(5 Reviews)</span>
               </a>
 
               {/* Live Clutch Rating Widget (40px pill) */}
@@ -310,13 +309,13 @@ export const PageFooter: React.FC<PageFooterProps> = ({
                 <p>Sat: 10:00 AM – 2:00 PM GST</p>
               </div>
 
-              {/* Visually Separated 2026 Clutch Award Accreditations */}
+              {/* Visually Separated 3x Clutch 2026 Award Accreditations */}
               <div className="pt-4 mt-4 border-t border-[#E2E8F0]">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#856422] mb-3">
-                  2026 Industry Recognition
+                  3x Clutch 2026 UAE Leader
                 </p>
                 <div className="space-y-3">
-                  <ClutchAwardBadge />
+                  <ClutchAwardBadge size="sm" />
                   <p className="text-xs text-[#475569] leading-relaxed">
                     {CLUTCH_AWARD_CAPTION}
                   </p>

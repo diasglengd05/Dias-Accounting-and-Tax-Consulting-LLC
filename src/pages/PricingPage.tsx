@@ -4,6 +4,7 @@ import PageNavigation from "../components/PageNavigation";
 import PageFooter from "../components/PageFooter";
 import PageMainTransition from "../components/PageMainTransition";
 import PricingSection, { PRICING_OFFER_CATALOG_JSONLD } from "../components/PricingSection";
+import { ClutchAwardBadge, CLUTCH_AWARD_CAPTION } from "../components/ClutchBadges";
 import {
   applyPageSEO,
   buildBreadcrumbSchema,
@@ -145,6 +146,29 @@ export const PricingPage: React.FC<PricingPageProps> = ({
           onNavigate={onNavigate}
           onPreselectedCallBooking={handlePlanBooking}
         />
+
+        {/* 3x Clutch 2026 UAE Leader Independent Recognition Strip */}
+        <section
+          aria-label="3x Clutch 2026 UAE Leader Recognition"
+          className="bg-[#FFFFFF] py-10 lg:py-12 border-t border-[#E2E8F0]"
+        >
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-xs">
+              <div className="space-y-1.5 max-w-2xl">
+                <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
+                  3x Clutch 2026 UAE Leader · FTA-Registered Tax Agency
+                </span>
+                <h2 className="font-display text-lg sm:text-xl font-bold text-[#0D1B2A] tracking-tight">
+                  Award-Winning UAE Accounting, International Tax &amp; Advisory
+                </h2>
+                <p className="text-sm text-[#475569] leading-[1.6]">
+                  {CLUTCH_AWARD_CAPTION} Every fixed-fee package is overseen by FTA-Registered Tax Agent Glen Dias (SHAMS Licence 2646813.01).
+                </p>
+              </div>
+              <ClutchAwardBadge size="md" />
+            </div>
+          </div>
+        </section>
 
         {/* Pricing FAQ Section (1:1 Synchronized with Homepage Tiers & FAQPage JSON-LD) */}
         <section id="faqs" className="bg-[#F8FAFC] py-16 lg:py-20 border-t border-[#E2E8F0]">

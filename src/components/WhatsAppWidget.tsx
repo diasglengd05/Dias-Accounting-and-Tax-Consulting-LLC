@@ -212,12 +212,12 @@ const CONTEXT_PRESETS: Record<string, ContextPreset> = {
   },
   "reviews": {
     badge: {
-      en: "5.0 Verified Reviews",
+      en: "3x Clutch 2026 · Google Reviews",
       ar: "تقييمات العملاء المعتمدة",
     },
     defaultMessage: {
-      en: "Hi Glen, I read your 5.0 Google client reviews and would like to schedule a 30-minute consultation for our UAE business.",
-      ar: "مرحباً أستاذ غلين، اطلعت على تقييماتكم المتميزة على جوجل وأود حجز استشارة لمدة 30 دقيقة لمناقشة متطلبات شركتنا.",
+      en: "Hi Glen, I viewed your Google reviews and 3x Clutch 2026 UAE Leader awards and would like to schedule a consultation for our UAE business.",
+      ar: "مرحباً أستاذ غلين، اطلعت على تقييماتكم على جوجل وجوائز كلاتش 2026 وأود حجز استشارة لمناقشة متطلبات شركتنا.",
     },
     quickOptions: [
       {

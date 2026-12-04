@@ -21,14 +21,20 @@ import {
 // Imports from our modular files
 import { Service, BlogPost } from "./types";
 import { type BloggerPost, normalizeSlugParam } from "./utils/bloggerFeed";
-import { faqsData, GOOGLE_BUSINESS_URL } from "./data/staticData";
+import {
+  ANONYMIZED_CLIENT_ENGAGEMENTS,
+  faqsData,
+  FEATURED_GOOGLE_REVIEW,
+  GOOGLE_BUSINESS_URL,
+  GOOGLE_RATING_STATS,
+} from "./data/staticData";
 import { blogsData } from "./data/blogsData";
 import PageNavigation from "./components/PageNavigation";
 import PageFooter from "./components/PageFooter";
 import useDynamicSEO from "./hooks/useDynamicSEO";
 import { LanguageProvider, useLanguage } from "./i18n/LanguageContext";
 import LazyMount from "./components/LazyMount";
-import { ClutchRatingWidget } from "./components/ClutchBadges";
+import { ClutchAwardBadge, ClutchRatingWidget } from "./components/ClutchBadges";
 import OfficialRecognitionSection from "./components/OfficialRecognitionSection";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import TaxAgentReviewStrip from "./components/TaxAgentReviewStrip";
@@ -951,8 +957,8 @@ function MainApp({
                 <div className="space-y-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#856422]">
                     {isAr
-                      ? "دياس الإمارات · وكالة ضريبية مسجلة لدى الهيئة · فائز بجائزة كلاتش 2026 مرتين"
-                      : "DIASUAE · FTA-REGISTERED TAX AGENCY · 2x CLUTCH 2026 UAE LEADER"}
+                      ? "دياس الإمارات · وكالة ضريبية مسجلة لدى الهيئة · فائز بجائزة كلاتش 2026 ثلاث مرات"
+                      : "DIASUAE · FTA-REGISTERED TAX AGENCY · 3x CLUTCH 2026 UAE LEADER"}
                   </p>
 
                   <h1
@@ -1007,8 +1013,10 @@ function MainApp({
                 {/* Subtle Single-Line Trust Bar */}
                 <div className="pt-2 flex flex-wrap items-center gap-x-3 gap-y-2.5 text-sm text-[#475569]">
                   <span className="font-medium text-[#0D1B2A]">
-                    {isAr ? "وكالة ضريبية مسجلة لدى الهيئة" : "FTA Registered Tax Agency"}
+                    {isAr ? "وكالة ضريبية مسجلة لدى الهيئة · رخصة شمس 2646813.01" : "FTA-Registered Tax Agency · SHAMS Licence 2646813.01"}
                   </span>
+                  <span aria-hidden="true" className="text-slate-300">•</span>
+                  <ClutchRatingWidget />
                   <span aria-hidden="true" className="text-slate-300">•</span>
                   <a
                     href={GOOGLE_BUSINESS_URL}
@@ -1017,16 +1025,29 @@ function MainApp({
                     className="hover:text-[#0D1B2A] transition-colors tabular-nums"
                   >
                     <span className="font-medium text-[#0D1B2A]">
-                      5.0<span className="text-[#C5A059]">★</span> Google Rating
+                      {GOOGLE_RATING_STATS.rating.toFixed(1)}<span className="text-[#C5A059]">★</span> Google Rating
                     </span>{" "}
-                    (48 Reviews)
+                    ({GOOGLE_RATING_STATS.reviewCount} Reviews)
                   </a>
-                  <span aria-hidden="true" className="text-slate-300">•</span>
-                  <ClutchRatingWidget />
                   <span aria-hidden="true" className="text-slate-300 hidden sm:inline">•</span>
                   <span className="tabular-nums text-[#475569]">
                     {isAr ? "+50 شركة وإقرار في الإمارات" : "50+ UAE Businesses & Filings"}
                   </span>
+                </div>
+
+                {/* Official 3x Clutch 2026 Hexagonal Award Badges Strip */}
+                <div className="pt-2 flex flex-wrap items-center gap-4">
+                  <ClutchAwardBadge eager={true} size="sm" />
+                  <div className="text-xs text-[#475569] leading-snug max-w-[260px]">
+                    <p className="font-semibold text-[#0D1B2A]">
+                      {isAr ? "فائز بجائزة كلاتش 2026 ثلاث مرات في الإمارات" : "3x Clutch 2026 UAE Leader"}
+                    </p>
+                    <p className="mt-0.5">
+                      {isAr
+                        ? "القانون الضريبي الدولي · مخاطر مالية · التوقعات المالية"
+                        : "International Tax Law · Financial Risk · Forecasting"}
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -1123,12 +1144,19 @@ function MainApp({
                 </p>
               </div>
               <div>
-                <p className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight tabular-nums">
-                  5.0 ★
-                </p>
-                <p className="text-sm text-slate-500 mt-1.5">
-                  Google rating (48 reviews)
-                </p>
+                <a
+                  href={GOOGLE_BUSINESS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-block"
+                >
+                  <p className="text-3xl sm:text-4xl font-bold text-slate-900 group-hover:text-[#1B4332] transition-colors tracking-tight tabular-nums">
+                    {GOOGLE_RATING_STATS.rating.toFixed(1)} <span className="text-[#C5A059]">★</span>
+                  </p>
+                  <p className="text-sm text-slate-500 mt-1.5">
+                    Google Rating ({GOOGLE_RATING_STATS.reviewCount} Reviews)
+                  </p>
+                </a>
               </div>
               <div>
                 <p className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight tabular-nums">
@@ -1515,7 +1543,7 @@ function MainApp({
                       Routine bookkeeping only; external consultants needed for 0% QFZP, VAT audits &amp; dividend audits
                     </td>
                     <td className="px-5 py-4 font-semibold text-[#0D1B2A]">
-                      2x Clutch 2026 UAE Leader covering 0% QFZP, 5% VAT Form 201, forecasting &amp; 5-day dividend audits
+                      3x Clutch 2026 UAE Leader covering 0% QFZP, 5% VAT Form 201, international tax law &amp; 5-day dividend audits
                     </td>
                   </tr>
                 </tbody>
@@ -1531,7 +1559,7 @@ function MainApp({
           onSelectScopeForBooking={(summary) => handlePreselectedCallBooking(summary)}
         />
 
-        {/* 6. Client Reviews */}
+        {/* 6. Verified Client Feedback & Anonymized Engagement Snapshots */}
         <section
           id="testimonials"
           className="py-20 lg:py-28 bg-white border-t border-slate-200 scroll-mt-20"
@@ -1539,11 +1567,14 @@ function MainApp({
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="space-y-3 max-w-2xl">
+                <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
+                  FTA-Registered Tax Agency · 3x Clutch 2026 UAE Leader
+                </span>
                 <h2 className="text-3xl sm:text-4xl font-bold text-[#0D1B2A] tracking-tight">
-                  Trusted by UAE Founders &amp; Finance Teams
+                  Verified Client Reviews &amp; UAE Engagement Outcomes
                 </h2>
-                <p className="text-base sm:text-lg text-[#475569] leading-[1.6] max-w-[60ch]">
-                  Rated 5.0★ across 48 verified Google reviews from Mainland, SHAMS, DIFC, and Free Zone clients.
+                <p className="text-base sm:text-lg text-[#475569] leading-[1.6] max-w-[62ch]">
+                  {GOOGLE_RATING_STATS.rating.toFixed(1)} ★ Google Rating ({GOOGLE_RATING_STATS.reviewCount} live reviews) alongside independent 3x Clutch 2026 UAE Leader recognition across Mainland, DIFC, and Free Zone engagements.
                 </p>
               </div>
               <a
@@ -1554,49 +1585,79 @@ function MainApp({
                 }}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B4332] hover:text-[#143326] transition-colors shrink-0"
               >
-                <span>Read all client reviews</span>
+                <span>View verified reviews &amp; awards</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-              <blockquote className="bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-8 flex flex-col justify-between space-y-6">
-                <div className="space-y-4">
-                  <div className="flex items-center gap-1 text-[#C5A059]" aria-label="5 out of 5 stars">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-[#C5A059] text-[#C5A059]" aria-hidden="true" />
-                    ))}
+            {/* Featured Live Google Review */}
+            <blockquote className="bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-xs">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-0.5 text-[#C5A059]" aria-label="5.0 out of 5 stars">
+                      {[...Array(FEATURED_GOOGLE_REVIEW.rating)].map((_, i) => (
+                        <Star key={i} className="w-4 h-4 fill-[#C5A059] text-[#C5A059]" aria-hidden="true" />
+                      ))}
+                    </div>
+                    <span className="text-xs font-bold text-[#0D1B2A] tabular-nums">5.0 ★</span>
                   </div>
-                  <p className="text-base text-[#0D1B2A] leading-[1.6] max-w-[60ch]">
-                    &ldquo;Dias Accounting took over our monthly books and filed our first UAE Corporate Tax return with zero stress. Their transparent fixed fees mean no surprises at the end of the month.&rdquo;
+                  <span className="text-xs font-semibold text-[#1B4332]">
+                    {FEATURED_GOOGLE_REVIEW.verifiedLabel}
+                  </span>
+                </div>
+                <p className="text-base sm:text-lg text-[#0D1B2A] leading-[1.65] font-medium max-w-[70ch]">
+                  &ldquo;{FEATURED_GOOGLE_REVIEW.quote}&rdquo;
+                </p>
+              </div>
+              <footer className="pt-5 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <p className="text-sm font-semibold text-[#0D1B2A]">
+                    {FEATURED_GOOGLE_REVIEW.reviewerName}
+                  </p>
+                  <p className="text-xs text-[#475569] mt-0.5">
+                    5.0 ★ · {FEATURED_GOOGLE_REVIEW.verifiedLabel}
                   </p>
                 </div>
-                <footer className="pt-5 border-t border-[#E2E8F0]">
-                  <p className="text-sm font-semibold text-[#0D1B2A]">Tareq Al-Mansoori</p>
-                  <p className="text-xs text-[#475569] mt-0.5">
-                    Apex Tech Ventures LLC · Business Bay, Dubai
-                  </p>
-                </footer>
-              </blockquote>
+                <a
+                  href={GOOGLE_BUSINESS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-[#1B4332] hover:text-[#143326] underline underline-offset-4 transition-colors"
+                >
+                  See all {GOOGLE_RATING_STATS.reviewCount} live reviews on Google Business Profile →
+                </a>
+              </footer>
+            </blockquote>
 
-              <blockquote className="bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-8 flex flex-col justify-between space-y-6">
-                <div className="space-y-4">
-                  <div className="flex items-center gap-1 text-[#C5A059]" aria-label="5 out of 5 stars">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-[#C5A059] text-[#C5A059]" aria-hidden="true" />
-                    ))}
-                  </div>
-                  <p className="text-base text-[#0D1B2A] leading-[1.6] max-w-[60ch]">
-                    &ldquo;As a Free Zone startup founder, understanding whether we qualified for 0% SBR was confusing. Dias audited our setup, saved us substantial tax liability, and gave us total peace of mind.&rdquo;
-                  </p>
-                </div>
-                <footer className="pt-5 border-t border-[#E2E8F0]">
-                  <p className="text-sm font-semibold text-[#0D1B2A]">Elena Rostova</p>
-                  <p className="text-xs text-[#475569] mt-0.5">
-                    Helios Global Logistics · SHAMS &amp; Dubai
-                  </p>
-                </footer>
-              </blockquote>
+            {/* Anonymized UAE Client Engagement Snapshots */}
+            <div className="space-y-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
+                Anonymized UAE Client Engagement Snapshots
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {ANONYMIZED_CLIENT_ENGAGEMENTS.map((item) => (
+                  <article
+                    key={item.id}
+                    className="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-7 flex flex-col justify-between gap-4 shadow-xs"
+                  >
+                    <div className="space-y-2.5">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#856422]">
+                        {item.category}
+                      </span>
+                      <h3 className="font-display text-base sm:text-lg font-bold text-[#0D1B2A] leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm text-[#475569] leading-[1.65]">
+                        {item.summary}
+                      </p>
+                    </div>
+                    <p className="pt-3.5 border-t border-[#E2E8F0] text-xs font-medium text-[#1B4332]">
+                      {item.jurisdiction}
+                    </p>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>

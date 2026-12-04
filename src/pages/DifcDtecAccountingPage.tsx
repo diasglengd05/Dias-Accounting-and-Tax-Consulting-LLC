@@ -23,6 +23,7 @@ import SameDayQuoteBox from "../components/SameDayQuoteBox";
 import QuickSummaryBox from "../components/QuickSummaryBox";
 import TaxAgentReviewStrip from "../components/TaxAgentReviewStrip";
 import MonthlyPackageConversionStrip from "../components/MonthlyPackageConversionStrip";
+import { ClutchAwardBadge, CLUTCH_AWARD_CAPTION } from "../components/ClutchBadges";
 
 interface PageProps {
   onNavigate?: (path: string) => void;
@@ -513,6 +514,22 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
             </table>
           </div>
         </div>
+
+        {/* Prominent 3x Clutch 2026 UAE Leader Recognition for Cross-Border & DIFC Entities */}
+        <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-[0_8px_28px_-16px_rgba(13,27,42,0.06)]">
+          <div className="space-y-2 max-w-2xl">
+            <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
+              3x Clutch 2026 UAE Leader · Cross-Border &amp; DIFC Tax Advisory
+            </span>
+            <h3 className="font-display text-lg sm:text-xl font-bold text-[#0D1B2A] tracking-tight">
+              Top International Tax Law Firm — United Arab Emirates 2026 (Clutch)
+            </h3>
+            <p className="text-sm text-[#475569] leading-[1.65]">
+              {CLUTCH_AWARD_CAPTION} Ideal for DIFC holding structures, DTEC tech scale-ups, and international founders navigating 0% QFZP rules, Transfer Pricing, and UAE Double Taxation Treaties.
+            </p>
+          </div>
+          <ClutchAwardBadge size="md" />
+        </div>
       </div>
     </section>
   );
@@ -530,7 +547,7 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
           </strong>
           , led by FTA-Registered Tax Agent{" "}
           <strong className="text-[#856422] font-semibold">Glen Dias</strong> (SHAMS Licence{" "}
-          <span className="tabular-nums">2646813.01</span>) and recognized as a 2x Clutch 2026 UAE Leader, delivers specialist DIFC accounting services, 0% Qualifying Free Zone Person (QFZP) Corporate Tax reviews, 5% de minimis tracking, IFRS audit preparation, and 5-business-day statutory dividend audits. Serving DIFC, DTEC, DMCC, IFZA, SHAMS, and Dubai Mainland, we close books by the 5th business day with fixed monthly retainers starting{" "}
+          <span className="tabular-nums">2646813.01</span>) and recognized as a 3x Clutch 2026 UAE Leader, delivers specialist DIFC accounting services, 0% Qualifying Free Zone Person (QFZP) Corporate Tax reviews, 5% de minimis tracking, IFRS audit preparation, and 5-business-day statutory dividend audits. Serving DIFC, DTEC, DMCC, IFZA, SHAMS, and Dubai Mainland, we close books by the 5th business day with fixed monthly retainers starting{" "}
           <strong className="text-[#0D1B2A] font-semibold">from AED 400/month</strong>.
         </QuickSummaryBox>
       }

@@ -62,8 +62,9 @@ export const BUSINESS_ENTITY = {
     { "@type": "Country", name: "United Arab Emirates" },
   ],
   aggregateRating: {
-    ratingValue: "5.0",
-    reviewCount: "48",
+    ratingValue: "4.2",
+    ratingCount: "5",
+    reviewCount: "5",
     bestRating: "5",
     worstRating: "1",
   },
@@ -73,6 +74,7 @@ export const BUSINESS_ENTITY = {
     sameAs: ["https://ae.linkedin.com/company/diasaccounting"],
   },
   award: [
+    "Top Clutch International Tax Law Firm United Arab Emirates 2026",
     "Top Financial Risk Advisory Consultants Company - United Arab Emirates 2026 (Clutch)",
     "Top Financial Forecast Consultants Company - United Arab Emirates 2026 (Clutch)",
   ],

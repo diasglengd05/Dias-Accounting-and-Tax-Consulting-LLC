@@ -250,7 +250,7 @@ export const translations: Record<Language, Translations> = {
     },
     hero: {
       badge: "FTA-Registered Tax Firm • Dubai & Sharjah, UAE",
-      googleRatingText: "5.0 ★★★★★ (48 Verified Google Reviews)",
+      googleRatingText: "4.2 ★ Google Rating (5 Reviews)",
       companyTitle: "Dias Accounting",
       subheadline1: "Tax and Accounting Services in Dubai & UAE | Corporate Tax, VAT & Planning",
       subheadline2: "Premier Tax Firm & Certified FTA Consultants • Financial Clarity for Growth",
@@ -268,7 +268,7 @@ export const translations: Record<Language, Translations> = {
         complianceLabel: "FTA Compliance & Audit Rate",
         savings: "AED 50M+",
         savingsLabel: "Tax Optimized & Saved",
-        rating: "5.0 ★",
+        rating: "4.2 ★",
         ratingLabel: "Google Client Rating",
       },
     },
@@ -606,7 +606,7 @@ export const translations: Record<Language, Translations> = {
       badge: "Verified Client Reviews",
       title: "Trusted by Dubai's Most Ambitious Founders",
       subtitle: "See why 50+ UAE businesses rely on Glen Dias and Dias Accounting for zero-penalty compliance and tax optimization.",
-      verifiedGoogleBadge: "Verified Google 5.0★ Review",
+      verifiedGoogleBadge: "Verified Google Review",
       viewOnGoogle: "View on Google Business",
     },
     faqs: {
@@ -777,7 +777,7 @@ export const translations: Record<Language, Translations> = {
     },
     hero: {
       badge: "مستشارون ضريبيون معتمدون في دولة الإمارات • دبي",
-      googleRatingText: "5.0 ★★★★★ (48 تقييم موثق على Google)",
+      googleRatingText: "4.2 ★ تقييم Google (5 تقييمات)",
       companyTitle: "دياز للمحاسبة والاستشارات الضريبية",
       subheadline1: "الشركة الرائدة في المحاسبة والاستشارات الضريبية في الشارقة والإمارات",
       subheadline2: "وضوح مالي واستشارات، مُصممة لنمو وازدهار أعمالك",
@@ -795,7 +795,7 @@ export const translations: Record<Language, Translations> = {
         complianceLabel: "نسبة الامتثال والجاهزية للتدقيق",
         savings: "+50 مليون د.إ",
         savingsLabel: "وفورات ضريبية قانونية لعملائنا",
-        rating: "5.0 ★",
+        rating: "4.2 ★",
         ratingLabel: "تقييم العملاء على Google",
       },
     },
@@ -1134,7 +1134,7 @@ export const translations: Record<Language, Translations> = {
       badge: "تقييمات وآراء العملاء",
       title: "يثق بنا رواد الأعمال الأكثر طموحاً في دبي",
       subtitle: "اكتشف لماذا تعتمد أكثر من 50 شركة في الإمارات على المستشار غلين دياز وفريقنا لضمان صفر غرامات وتحقيق أعلى وفورات قانونية.",
-      verifiedGoogleBadge: "تقييم 5.0★ موثق على Google Business",
+      verifiedGoogleBadge: "تقييم موثق على Google Business",
       viewOnGoogle: "عرض التقييمات على Google",
     },
     faqs: {

@@ -54,20 +54,20 @@ export const PRICING_OFFER_CATALOG_JSONLD = {
         name: "Business Starter",
         description:
           "Best for startups, solo founders, and micro-SMEs. Monthly IFRS double-entry bookkeeping (up to 50 txns/mo), bank & card reconciliation, monthly Balance Sheet & P&L, annual Corporate Tax filing & 0% Small Business Relief election (extended through Dec 31, 2029 under MD 131/2026), and Dedicated Senior Accountant support.",
-        price: "400",
+        price: "4000",
         priceCurrency: "AED",
         url: `${SITE_URL}/pricing`,
         priceSpecification: [
           {
             "@type": "UnitPriceSpecification",
             name: "Annual Billing (AED 4,000/year + 5% VAT)",
-            price: "400",
+            price: "4000",
             priceCurrency: "AED",
-            unitText: "MONTH",
+            unitText: "YEAR",
           },
           {
             "@type": "UnitPriceSpecification",
-            name: "Monthly Billing (AED 500/mo + 5% VAT)",
+            name: "Monthly Billing (AED 500/month + 5% VAT)",
             price: "500",
             priceCurrency: "AED",
             unitText: "MONTH",
@@ -79,20 +79,20 @@ export const PRICING_OFFER_CATALOG_JSONLD = {
         name: "Corporate Growth",
         description:
           "Best for active UAE SMEs with VAT & 9% Corporate Tax. Includes everything in Business Starter plus quarterly 5% VAT Form 201 filing on EmaraTax, input VAT recovery checks, annual 9% Corporate Tax statutory adjustments, UAE E-Invoicing 2027 readiness & ASP guidance (SME ASP deadline March 31, 2027), and priority FTA tax specialist access.",
-        price: "600",
+        price: "6000",
         priceCurrency: "AED",
         url: `${SITE_URL}/pricing`,
         priceSpecification: [
           {
             "@type": "UnitPriceSpecification",
             name: "Annual Billing (AED 6,000/year + 5% VAT)",
-            price: "600",
+            price: "6000",
             priceCurrency: "AED",
-            unitText: "MONTH",
+            unitText: "YEAR",
           },
           {
             "@type": "UnitPriceSpecification",
-            name: "Monthly Billing (AED 750/mo + 5% VAT)",
+            name: "Monthly Billing (AED 750/month + 5% VAT)",
             price: "750",
             priceCurrency: "AED",
             unitText: "MONTH",
@@ -104,20 +104,20 @@ export const PRICING_OFFER_CATALOG_JSONLD = {
         name: "Enterprise & CFO",
         description:
           "Best for DIFC, QFZP Free Zones & multi-entity groups. Includes everything in Corporate Growth plus monthly fractional CFO review & cash flow forecasting, 0% Free Zone (QFZP) substance & de minimis compliance, statutory audit file preparation, TRC & ESR support, and direct Senior Tax Partner access.",
-        price: "1000",
+        price: "10000",
         priceCurrency: "AED",
         url: `${SITE_URL}/pricing`,
         priceSpecification: [
           {
             "@type": "UnitPriceSpecification",
             name: "Annual Billing (AED 10,000/year + 5% VAT)",
-            price: "1000",
+            price: "10000",
             priceCurrency: "AED",
-            unitText: "MONTH",
+            unitText: "YEAR",
           },
           {
             "@type": "UnitPriceSpecification",
-            name: "Monthly Billing (AED 1,250/mo + 5% VAT)",
+            name: "Monthly Billing (AED 1,250/month + 5% VAT)",
             price: "1250",
             priceCurrency: "AED",
             unitText: "MONTH",
@@ -234,13 +234,20 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
       bestFor: isAr
         ? "للشركات الناشئة ورواد الأعمال دون حد القيمة المضافة"
         : "Best for startups, solo founders, and micro-SMEs",
-      price: billingPeriod === "annual" ? "400" : "500",
-      unit: isAr ? "/ شهر" : "/ month",
+      price: billingPeriod === "annual" ? "4,000" : "500",
+      unit:
+        billingPeriod === "annual"
+          ? isAr
+            ? "/ سنوياً"
+            : "/year"
+          : isAr
+          ? "/ شهر"
+          : "/ month",
       billingNote:
         billingPeriod === "annual"
           ? isAr
-            ? "4,000 درهم سنوياً (توفير 2,000 درهم) + 5% ضريبة"
-            : "Billed AED 4,000/year (save AED 2,000) + 5% VAT"
+            ? "تُدفع سنوياً (توفير 2,000 درهم) + 5% ضريبة"
+            : "Billed annually (save AED 2,000) + 5% VAT"
           : isAr
           ? "تدفع شهرياً 500 درهم + 5% ضريبة"
           : "Billed monthly at AED 500/mo + 5% VAT",
@@ -260,7 +267,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             "Dedicated Senior Accountant support",
           ],
       ctaLabel: isAr ? "اختر باقة المبتدئين" : "Choose Starter",
-      bookingTitle: `Business Starter (${billingPeriod === "annual" ? "AED 400/mo annual" : "AED 500/mo monthly"})`,
+      bookingTitle: `Business Starter (${billingPeriod === "annual" ? "AED 4,000/year" : "AED 500/month"})`,
     },
     {
       id: "growth",
@@ -268,13 +275,20 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
       bestFor: isAr
         ? "للشركات النامية المسجلة في القيمة المضافة وضريبة الشركات"
         : "Best for active UAE SMEs with VAT & 9% Corporate Tax",
-      price: billingPeriod === "annual" ? "600" : "750",
-      unit: isAr ? "/ شهر" : "/ month",
+      price: billingPeriod === "annual" ? "6,000" : "750",
+      unit:
+        billingPeriod === "annual"
+          ? isAr
+            ? "/ سنوياً"
+            : "/year"
+          : isAr
+          ? "/ شهر"
+          : "/ month",
       billingNote:
         billingPeriod === "annual"
           ? isAr
-            ? "6,000 درهم سنوياً (توفير 3,000 درهم) + 5% ضريبة"
-            : "Billed AED 6,000/year (save AED 3,000) + 5% VAT"
+            ? "تُدفع سنوياً (توفير 3,000 درهم) + 5% ضريبة"
+            : "Billed annually (save AED 3,000) + 5% VAT"
           : isAr
           ? "تدفع شهرياً 750 درهم + 5% ضريبة"
           : "Billed monthly at AED 750/mo + 5% VAT",
@@ -297,7 +311,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             "Priority advisory access with FTA tax specialists",
           ],
       ctaLabel: isAr ? "اختر باقة النمو" : "Choose Growth",
-      bookingTitle: `Corporate Growth (${billingPeriod === "annual" ? "AED 600/mo annual" : "AED 750/mo monthly"})`,
+      bookingTitle: `Corporate Growth (${billingPeriod === "annual" ? "AED 6,000/year" : "AED 750/month"})`,
     },
     {
       id: "enterprise",
@@ -305,13 +319,20 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
       bestFor: isAr
         ? "لمجموعات الشركات وشركات المناطق الحرة المؤهلة (QFZP)"
         : "Best for DIFC, QFZP Free Zones & multi-entity groups",
-      price: billingPeriod === "annual" ? "1,000" : "1,250",
-      unit: isAr ? "/ شهر" : "/ month",
+      price: billingPeriod === "annual" ? "10,000" : "1,250",
+      unit:
+        billingPeriod === "annual"
+          ? isAr
+            ? "/ سنوياً"
+            : "/year"
+          : isAr
+          ? "/ شهر"
+          : "/ month",
       billingNote:
         billingPeriod === "annual"
           ? isAr
-            ? "10,000 درهم سنوياً (توفير 5,000 درهم) + 5% ضريبة"
-            : "Billed AED 10,000/year (save AED 5,000) + 5% VAT"
+            ? "تُدفع سنوياً (توفير 5,000 درهم) + 5% ضريبة"
+            : "Billed annually (save AED 5,000) + 5% VAT"
           : isAr
           ? "تدفع شهرياً 1,250 درهم + 5% ضريبة"
           : "Billed monthly at AED 1,250/mo + 5% VAT",
@@ -333,7 +354,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             "Direct access to Senior Tax Partner",
           ],
       ctaLabel: isAr ? "اختر باقة المؤسسات" : "Choose Enterprise",
-      bookingTitle: `Enterprise & CFO (${billingPeriod === "annual" ? "AED 1,000/mo annual" : "AED 1,250/mo monthly"})`,
+      bookingTitle: `Enterprise & CFO (${billingPeriod === "annual" ? "AED 10,000/year" : "AED 1,250/month"})`,
     },
   ];
 
@@ -670,15 +691,23 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
                 {/* Price */}
                 <div className="py-6 border-y border-slate-100 mb-6">
-                  <div className="flex items-baseline gap-1.5">
+                  <div className="flex flex-nowrap items-baseline gap-1.5 whitespace-nowrap">
                     {card.price !== "Custom" && card.price !== "عرض مخصص" && (
-                      <span className="text-sm font-semibold text-[#475569]">AED</span>
+                      <span className="text-sm font-semibold text-[#475569] shrink-0">AED</span>
                     )}
-                    <span className="text-4xl font-bold text-[#0D1B2A] tracking-tight tabular-nums">
+                    <span className="text-3xl xl:text-4xl font-bold text-[#0D1B2A] tracking-tight tabular-nums shrink-0">
                       {card.price}
                     </span>
                     {card.unit && (
-                      <span className="text-sm text-[#475569]">{card.unit}</span>
+                      <span
+                        className={`text-sm text-[#475569] shrink-0 ${
+                          card.unit.startsWith("/") && !card.unit.startsWith("/ ")
+                            ? "-ml-1 font-medium"
+                            : ""
+                        }`}
+                      >
+                        {card.unit}
+                      </span>
                     )}
                   </div>
                   <p className="text-xs text-[#475569] mt-1.5 tabular-nums">{card.billingNote}</p>
