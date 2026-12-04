@@ -28,11 +28,11 @@ export interface SEOConfig {
 
 export const SECTION_SEO_MAP_EN: Record<string, SEOConfig> = {
   home: {
-    title: "UAE Corporate Tax, 5% VAT & Accounting · From AED 400",
+    title: "UAE Corporate Tax, 5% VAT & Accounting · From AED 4,000/year",
     description:
-      "FTA-registered UAE Corporate Tax, 5% VAT & IFRS accounting in Dubai & Sharjah. Fixed monthly packages from AED 400/mo. Talk to Tax Agent Glen Dias today.",
+      "UAE-licensed UAE Corporate Tax, 5% VAT & IFRS accounting in Dubai & Sharjah. Fixed monthly packages from AED 4,000/year. Talk to Glen Dias, Founder, DiasUAE today.",
     keywords:
-      "DiasUAE, diasuae.ae, UAE Corporate Tax, UAE VAT Compliance, IFRS Bookkeeping Dubai, FTA Registered Tax Agent, Fixed-Fee Accounting Packages UAE, SHAMS Accounting Firm, DIFC Tax Compliance, Dias Accounting",
+      "DiasUAE, diasuae.ae, UAE Corporate Tax, UAE VAT Compliance, IFRS Bookkeeping Dubai, UAE Accounting & Tax Consultant, Fixed-Fee Accounting Packages UAE, SHAMS Accounting Firm, DIFC Tax Compliance, Dias Accounting",
     hash: "#home",
     ogImage: DEFAULT_OG_IMAGE,
   },
@@ -121,7 +121,7 @@ export function useDynamicSEO({
         seoConfig = {
           title: `${selectedService.title} in UAE | Dias Accounting`,
           description: selectedService.shortDesc || sectionMap.home.description,
-          keywords: `${selectedService.title} UAE, ${selectedService.title} Dubai, FTA tax agent, Dias Accounting`,
+          keywords: `${selectedService.title} UAE, ${selectedService.title} Dubai, UAE Accounting & Tax Consultant, Dias Accounting`,
           hash: `#services-${selectedService.id}`,
           ogType: "website",
           ogImage: DEFAULT_OG_IMAGE,

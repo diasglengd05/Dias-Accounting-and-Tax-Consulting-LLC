@@ -129,14 +129,14 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({
             >
               <div className="space-y-1">
                 <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#856422]">
-                  FTA-Registered Tax Agency · Direct Services
+                  SHAMS-Licensed UAE Accounting & Tax Consultancy · Direct Services
                 </span>
                 <h2 className="font-display text-lg sm:text-xl font-bold text-[#0D1B2A] tracking-tight">
                   Ready for UAE Compliance? Explore Our Core Advisory Pages
                 </h2>
               </div>
               <p className="text-sm text-[#475569] leading-relaxed">
-                Move from regulatory guidance to turnkey execution with FTA-Registered Tax Agent Glen Dias across Dubai Mainland, DIFC, DTEC, and SHAMS:
+                Move from regulatory guidance to turnkey execution with Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant) across Dubai Mainland, DIFC, DTEC, and SHAMS:
               </p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <li>
@@ -200,7 +200,7 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({
                 UAE Regulatory Notice
               </p>
               <p className="text-sm text-[#475569] leading-[1.65]">
-                This briefing provides general UAE Federal Tax Authority (FTA) and IFRS guidance current at publication and does not replace entity-specific tax advice. Consult an FTA-Registered Tax Agent before filing statutory elections or corporate restructurings.
+                This briefing provides general UAE Federal Tax Authority (FTA) and IFRS guidance current at publication and does not replace entity-specific tax advice. Consult a UAE Accounting & Tax Consultant before filing statutory elections or corporate restructurings.
               </p>
             </aside>
 
@@ -237,7 +237,7 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({
                     Estimate your 2026 UAE tax position
                   </p>
                   <p className="text-sm text-[#475569] leading-[1.6] max-w-[46ch]">
-                    Check 0% Small Business Relief eligibility, 9% Corporate Tax liability, or speak directly with an FTA-Registered Tax Agent.
+                    Check 0% Small Business Relief eligibility, 9% Corporate Tax liability, or speak directly with a UAE Accounting & Tax Consultant.
                   </p>
                 </div>
               </div>

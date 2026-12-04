@@ -55,9 +55,9 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
   };
 
   useEffect(() => {
-    const pageTitle = "Dividends Audit Dubai: 5-Day Statutory Reports | DiasUAE";
+    const pageTitle = "5-Day Dividends Audit Dubai | Fixed-Fee · 3x Clutch 2026";
     const pageDesc =
-      "Need a Statutory Dividends Audit in Dubai or DIFC? FTA-registered DiasUAE delivers compliant IFRS interim & final dividend audit reports in 5 days.";
+      "Fast 5-day statutory dividends audit in Dubai, DIFC & UAE Free Zones by DiasUAE, a 3x Clutch 2026 UAE Leader. Fixed-fee accounting from AED 4,000/yr.";
     const canonicalPath = "/dividends-audit";
     const pageUrl = `https://diasuae.ae${canonicalPath}`;
 
@@ -73,7 +73,7 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
     upsertJsonLd(
       "page-service-jsonld",
       buildServiceSchema({
-        name: "Dividends Audit Dubai — DIFC & UAE Mainland Statutory Dividends Audit",
+        name: pageTitle,
         description: pageDesc,
         canonicalPath,
       })
@@ -174,7 +174,7 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
               5-Business-Day Interim &amp; Final Dividends Audit Timeline
             </h2>
             <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-[68ch]">
-              Our chartered audit and FTA-registered tax team executes every <strong className="text-[#0D1B2A] font-semibold">DIFC &amp; UAE Mainland Statutory Dividends Audit</strong> on a guaranteed 5-business-day turnaround—accepted by Dubai Mainland DET, DIFC, DTEC, DMCC, SHAMS, and UAE Tier-1 corporate banks.
+              Our chartered audit and UAE-licensed tax consultancy team executes every <strong className="text-[#0D1B2A] font-semibold">DIFC &amp; UAE Mainland Statutory Dividends Audit</strong> on a guaranteed 5-business-day turnaround—accepted by Dubai Mainland DET, DIFC, DTEC, DMCC, SHAMS, and UAE Tier-1 corporate banks.
             </p>
           </div>
 
@@ -344,7 +344,7 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
                 }}
                 className="text-[#1B4332] hover:text-[#143326] underline underline-offset-2 font-semibold transition-colors"
               >
-                Fixed-Fee UAE Accounting Packages from AED 400/mo
+                Fixed-Fee UAE Accounting Packages from AED 4,000/year
               </a>
               .
             </p>
@@ -365,14 +365,14 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
           <strong className="text-[#0D1B2A] font-semibold">
             DiasUAE (Dias Accounting and Tax Consulting LLC)
           </strong>
-          , led by FTA-Registered Tax Agent{" "}
-          <strong className="text-[#856422] font-semibold">Glen Dias</strong> (SHAMS Licence{" "}
-          <span className="tabular-nums">2646813.01</span>) and recognized as a 3x Clutch 2026 UAE Leader, specializes in{" "}
+          , a SHAMS-Licensed UAE Accounting &amp; Tax Consultancy (Licence{" "}
+          <span className="tabular-nums">2646813.01</span>) led by{" "}
+          <strong className="text-[#856422] font-semibold">Glen Dias</strong>, Founder, DiasUAE (UAE Accounting &amp; Tax Consultant), and recognized as a 3x Clutch 2026 UAE Leader, specializes in{" "}
           <strong className="text-[#0D1B2A] font-semibold">Dividends Audit Dubai</strong>, delivering{" "}
           <strong className="text-[#0D1B2A] font-semibold">Interim &amp; Final Dividends Audit</strong> reports and{" "}
           <strong className="text-[#0D1B2A] font-semibold">DIFC &amp; UAE Mainland Statutory Dividends Audit</strong> dossiers in{" "}
-          <strong className="text-[#1B4332] font-semibold">5 business days</strong>—plus fixed-fee monthly IFRS accounting retainers starting{" "}
-          <strong className="text-[#0D1B2A] font-semibold">from AED 400/month</strong>.
+          <strong className="text-[#1B4332] font-semibold">5 business days</strong>—plus fixed-fee IFRS accounting retainers with unlimited transactions starting{" "}
+          <strong className="text-[#0D1B2A] font-semibold">from AED 4,000/year</strong>.
         </QuickSummaryBox>
       }
       subtitle="Guaranteed 5-business-day turnaround for Interim & Final Dividends Audit reports across Dubai Mainland, DIFC, and UAE Free Zones—verifying distributable profits under Federal Decree-Law No. 32 of 2021, bank remittance KYC, and 0% UAE dividend tax protection."
@@ -473,7 +473,7 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
         law: "Federal Decree-Law No. 32/2021 (CCL) & Decree-Law No. 47/2022 (CT)",
         authority: "UAE Commercial Banks, DIFC / Free Zone Registrars & FTA",
         deadline: "Prior to passing shareholder distribution resolutions and bank wire transfers",
-        plan: "Scoped standalone audit · Ongoing IFRS retainers from AED 400/month",
+        plan: "Scoped standalone audit · Ongoing IFRS retainers from AED 4,000/year",
       }}
       faqsHeading="UAE Dividend Distribution FAQs"
       customFaqSection={
@@ -493,8 +493,8 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
       }
       faqs={DIVIDEND_FAQS}
       relatedServices={[
-        { label: "DIFC Accounting & 0% Free Zone Tax", path: "/tax-planning-difc" },
-        { label: "Fixed-Fee Packages From AED 400/mo", path: "/pricing" },
+        { label: "DIFC Tax Planning & Compliance Services", path: "/tax-planning-difc" },
+        { label: "Fixed-Fee Packages From AED 4,000/year", path: "/pricing" },
         { label: "UAE 9% Corporate Tax Advisory", path: "/services/corporate-tax-advisory" },
         { label: "Audit Readiness & Assurance", path: "/services/auditing-assurance" },
       ]}

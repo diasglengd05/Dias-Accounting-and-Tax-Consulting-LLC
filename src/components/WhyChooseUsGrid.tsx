@@ -27,7 +27,7 @@ export const WhyChooseUsGrid: React.FC<WhyChooseUsGridProps> = ({ onBookCall }) 
       icon: Award,
       titleEn: "Proficiency",
       titleAr: "الكفاءة والاعتماد",
-      descEn: "Led by certified CAs, CPAs, and registered FTA tax agents with deep UAE audit experience.",
+      descEn: "Led by certified CAs, CPAs, and registered UAE Accounting & Tax Consultants with deep UAE audit experience.",
       descAr: "فريق من المحاسبين القانونيين (CA/CPA) والوكلاء الضريبيين المعتمدين لدى الهيئة.",
       badgeEn: "FTA Accredited",
       badgeAr: "معتمد رسمياً",

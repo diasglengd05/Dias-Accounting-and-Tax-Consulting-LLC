@@ -30,7 +30,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
         "Standard Terms of Service, professional engagement scope, confidentiality, and UAE tax compliance policies for Dias Accounting & Tax Consulting LLC.",
       canonicalPath: "/terms",
       keywords:
-        "Dias Accounting terms of service, UAE tax engagement terms, FTA agency compliance",
+        "Dias Accounting terms of service, UAE tax engagement terms, UAE-Licensed Accounting & Tax Consultancy compliance",
     });
     upsertJsonLd(
       "page-breadcrumb-jsonld",
@@ -97,7 +97,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               <div className="space-y-2.5 max-w-[68ch]">
                 <h2 className="font-display text-lg font-bold text-[#0D1B2A]">1. Scope of Professional Engagement</h2>
                 <p>
-                  Dias Accounting &amp; Tax Consulting LLC (&quot;the Firm&quot;) provides accounting, bookkeeping, VAT compliance, and corporate tax advisory services subject to individual client Engagement Letters. The Firm is registered in Sharjah Media City (SHAMS) under Trade Licence No. <strong className="text-[#0D1B2A] tabular-nums">SHAMS 2646813.01</strong> and operates as an FTA Registered Tax Agency in the United Arab Emirates.
+                  Dias Accounting &amp; Tax Consulting LLC (&quot;the Firm&quot;) provides accounting, bookkeeping, VAT compliance, and corporate tax advisory services subject to individual client Engagement Letters. The Firm is registered in Sharjah Media City (SHAMS) under Trade Licence No. <strong className="text-[#0D1B2A] tabular-nums">SHAMS 2646813.01</strong> and operates as a SHAMS-Licensed UAE Accounting & Tax Consultancy in the United Arab Emirates.
                 </p>
               </div>
 

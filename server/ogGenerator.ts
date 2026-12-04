@@ -19,7 +19,7 @@ const BLOG_PRESETS: Record<string, OgPayload> = {
   "uae-corporate-tax-guide": {
     title: "Understanding UAE Corporate Tax: A Comprehensive Guide for SMEs",
     author: "Glen Dias",
-    role: "FTA Registered Tax Agent & Managing Director",
+    role: "UAE Accounting & Tax Consultant & Managing Director",
     tag: "Corporate Tax",
     date: "July 2, 2026",
     readTime: "5 min read",
@@ -102,7 +102,7 @@ export function generateOgSvg(params: OgPayload): string {
 
   const titleRaw = params.title || preset.title || "Corporate Tax, VAT & Bookkeeping Experts Dubai UAE";
   const authorRaw = params.author || preset.author || "Glen Dias";
-  const roleRaw = params.role || preset.role || "FTA Registered Tax Agent & Senior Advisor";
+  const roleRaw = params.role || preset.role || "UAE Accounting & Tax Consultant & Senior Advisor";
   const tagRaw = params.tag || preset.tag || "UAE Tax Compliance";
   const dateRaw = params.date || preset.date || "2025/2026 Edition";
   const readTimeRaw = params.readTime || preset.readTime || "5 min read";
@@ -252,13 +252,13 @@ export function generateOgSvg(params: OgPayload): string {
       </text>
     </g>
 
-    <!-- Right-Hand Trust Badge: FTA Tax Agent Certified -->
+    <!-- Right-Hand Trust Badge: UAE Accounting & Tax Consultant Certified -->
     <g transform="translate(770, 24)">
       <rect x="0" y="0" width="226" height="48" rx="14" fill="#051b14" stroke="#10b981" stroke-opacity="0.5" stroke-width="1.5" />
       <!-- Green Check Circle -->
       <circle cx="24" cy="24" r="10" fill="#10b981" />
       <path d="M19 24L22.5 27.5L29 20.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      <text x="44" y="22" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#34d399" letter-spacing="0.04em">FTA REGISTERED</text>
+      <text x="44" y="22" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#34d399" letter-spacing="0.04em">UAE-licensed</text>
       <text x="44" y="37" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#a7f3d0">Zero-Penalty Guarantee</text>
     </g>
   </g>

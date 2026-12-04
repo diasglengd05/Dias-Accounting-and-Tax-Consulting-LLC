@@ -10,7 +10,7 @@ export const blogsData: BlogPost[] = [
     tag: "Bookkeeping",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120",
     },
     imageUrl: "/assets/aistudio/image_3b04a718.png",
@@ -50,7 +50,7 @@ export const blogsData: BlogPost[] = [
           "author": {
             "@type": "Person",
             "name": "Glen Dias",
-            "jobTitle": "Managing Director & FTA Registered Tax Agent",
+            "jobTitle": "Managing Director & UAE Accounting & Tax Consultant",
             "url": "https://diasuae.ae/about",
             "worksFor": {
               "@type": "Organization",
@@ -201,7 +201,7 @@ Fragmented books and reactive year-end reconciliations restrict enterprise growt
     tag: "Compliance and Penalties",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120",
     },
     imageUrl: "/assets/aistudio/image_3b04a718.png",
@@ -241,7 +241,7 @@ Fragmented books and reactive year-end reconciliations restrict enterprise growt
           "author": {
             "@type": "Person",
             "name": "Glen Dias",
-            "jobTitle": "Managing Director & FTA Registered Tax Agent",
+            "jobTitle": "Managing Director & UAE Accounting & Tax Consultant",
             "url": "https://diasuae.ae/about",
             "worksFor": {
               "@type": "Organization",
@@ -357,7 +357,7 @@ Statutory compliance is not an annual retrospective exercise; it requires system
 * **IFRS Financial Statements:** Generation of a monthly Balance Sheet, Profit & Loss Statement, and Cash Flow Statement prepared under IFRS for SMEs. These serve as the official legal basis for annual corporate tax declarations.
 * **VAT Audit Trails:** Complete validation of standard-rated, zero-rated, and exempt transactions, cross-checked against valid Tax Registration Numbers (TRNs) with verified tax invoices supporting every dirham of input tax recovered.
 
-Every deliverable is reviewed and signed off by certified accountants and registered tax agents.
+Every deliverable is reviewed and signed off by certified accountants and UAE-Licensed Accounting & Tax Consultants.
 
 ---
 
@@ -394,13 +394,13 @@ Manual spreadsheets create unnecessary liability under the UAE's modern tax and 
   {
     id: "seamless-uae-company-formation-complete-setup-guide-2026",
     title: "Seamless UAE Company Formation: The 2026 Founder's Strategic Blueprint for Dubai Mainland & Free Zone Setup, Tier-1 Corporate Banking, and Bulletproof FTA Tax Compliance",
-    summary: "Expanding your business to the UAE? Learn how to achieve seamless company formation across Dubai Mainland and Free Zones. Glen Dias, FTA Registered Tax Agent, shares executive insights on fast-track trade licenses, priority tier-1 corporate banking account approvals, Day-1 financial structuring, and avoiding the AED 10,000 late Corporate Tax registration penalty under Federal Decree-Law No. 47 of 2022.",
+    summary: "Expanding your business to the UAE? Learn how to achieve seamless company formation across Dubai Mainland and Free Zones. Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant), shares executive insights on fast-track trade licenses, priority tier-1 corporate banking account approvals, Day-1 financial structuring, and avoiding the AED 10,000 late Corporate Tax registration penalty under Federal Decree-Law No. 47 of 2022.",
     date: "November 10, 2026",
     readTime: "8 min read",
     tag: "Company Formation & Banking",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120"
     },
     imageUrl: "/assets/aistudio/Dias_46b6b553.png",
@@ -415,7 +415,7 @@ Manual spreadsheets create unnecessary liability under the UAE's modern tax and 
       "mainland vs free zone dubai",
       "corporate bank account opening uae",
       "business incorporation dubai",
-      "glen dias tax agent",
+      "Glen Dias UAE Tax Consultant",
       "dias accounting company formation",
       "emaratax corporate tax registration new company",
       "shams free zone license",
@@ -439,14 +439,14 @@ Manual spreadsheets create unnecessary liability under the UAE's modern tax and 
             "@id": "https://diasuae.ae/services/business-incorporation"
           },
           "headline": "Seamless UAE Company Formation: The 2026 Founder's Strategic Blueprint for Dubai Mainland & Free Zone Setup, Tier-1 Corporate Banking, and Bulletproof FTA Tax Compliance",
-          "description": "The definitive 2026 executive blueprint to seamless company formation in Dubai and the UAE. Covers Mainland vs Free Zone trade licenses, priority corporate bank account approvals, Day-1 IFRS accounting, and zero-penalty EmaraTax registration with Glen Dias, FTA Registered Tax Agent.",
+          "description": "The definitive 2026 executive blueprint to seamless company formation in Dubai and the UAE. Covers Mainland vs Free Zone trade licenses, priority corporate bank account approvals, Day-1 IFRS accounting, and zero-penalty EmaraTax registration with Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant).",
           "image": "https://diasuae.ae/assets/aistudio/Dias_46b6b553.png",
           "datePublished": "2026-11-10T09:00:00+04:00",
           "dateModified": "2026-11-10T09:00:00+04:00",
           "author": {
             "@type": "Person",
             "name": "Glen Dias",
-            "jobTitle": "Managing Director & FTA Registered Tax Agent",
+            "jobTitle": "Managing Director & UAE Accounting & Tax Consultant",
             "url": "https://diasuae.ae/about",
             "worksFor": {
               "@type": "Organization",
@@ -470,7 +470,7 @@ Manual spreadsheets create unnecessary liability under the UAE's modern tax and 
         {
           "@type": "VideoObject",
           "name": "Executive Video Briefing: Seamless UAE Company Formation — Mainland & Free Zone Setup, Trade Licenses, Corporate Banking & Tax Structuring | Glen Dias",
-          "description": "Glen Dias, FTA Registered Tax Agent and Managing Director of Dias Accounting & Tax Consulting LLC, outlines the core roadmap for seamless UAE company formation, priority tier-1 corporate bank account opening, and statutory tax compliance.",
+          "description": "Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant) and Managing Director of Dias Accounting & Tax Consulting LLC, outlines the core roadmap for seamless UAE company formation, priority tier-1 corporate bank account opening, and statutory tax compliance.",
           "thumbnailUrl": "https://diasuae.ae/assets/aistudio/Dias_46b6b553.png",
           "uploadDate": "2026-11-10T09:00:00+04:00",
           "contentUrl": "https://diasuae.ae/assets/aistudio/Business_Incroporation_f7967ead.mp4",
@@ -662,7 +662,7 @@ Central Bank of the UAE Anti-Money Laundering (AML) regulations require comprehe
 
 ## Start Your Dubai Business Journey With Absolute Confidence
 
-Don't let bureaucracy, ambiguous fee structures, or impending tax fines slow your expansion. Partner with **Dias Accounting & Tax Consulting LLC**, your accredited FTA Registered Tax Agency and company incorporation specialists.
+Don't let bureaucracy, ambiguous fee structures, or impending tax fines slow your expansion. Partner with **Dias Accounting & Tax Consulting LLC**, your accredited SHAMS-Licensed UAE Accounting & Tax Consultancy and company incorporation specialists.
 
 * **Dedicated Senior Advisory:** Direct guidance from Glen Dias and chartered financial analysts.
 * **All-Inclusive Fixed Pricing:** Zero hidden surprise fees; transparent packages covering license, visas, and registered office.
@@ -680,7 +680,7 @@ Visit **[diasuae.ae/services/business-incorporation](https://diasuae.ae/services
     tag: "Corporate Tax 2026",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120"
     },
     imageUrl: "/assets/aistudio/Dias_46b6b553.png",
@@ -716,7 +716,7 @@ Visit **[diasuae.ae/services/business-incorporation](https://diasuae.ae/services
       "author": {
         "@type": "Person",
         "name": "Glen Dias",
-        "jobTitle": "Managing Director & FTA Registered Tax Agent",
+        "jobTitle": "Managing Director & UAE Accounting & Tax Consultant",
         "worksFor": {
           "@type": "AccountingService",
           "name": "Dias Accounting & Tax Consulting LLC"
@@ -736,7 +736,7 @@ Visit **[diasuae.ae/services/business-incorporation](https://diasuae.ae/services
 
 Commercial profitability in the United Arab Emirates is no longer solely determined by top-line sales, marketing efficiency, or prime retail placement. Following the full enactment of **Federal Decree-Law No. 47 of 2022 on the Taxation of Corporations and Businesses**, fiscal compliance has emerged as the single most critical variable dictating whether an enterprise protects its operating margins or bleeds capital through statutory fines.
 
-As **UAE Corporate Tax 2026** enforcement intensifies under the Federal Tax Authority (FTA), the margin for error has vanished. Misinterpreting taxable profit calculations, missing statutory registration windows, or assuming that Free Zone incorporation creates an automatic tax shield can result in catastrophic financial liability. At **Dias Accounting & Tax Consulting LLC** (an official **FTA Registered Tax Agency** in Dubai and Sharjah), we routinely observe businesses forfeiting hundreds of thousands of dirhams in legal tax exemptions simply due to delayed filings or poor accounting structure.
+As **UAE Corporate Tax 2026** enforcement intensifies under the Federal Tax Authority (FTA), the margin for error has vanished. Misinterpreting taxable profit calculations, missing statutory registration windows, or assuming that Free Zone incorporation creates an automatic tax shield can result in catastrophic financial liability. At **Dias Accounting & Tax Consulting LLC** (an official **SHAMS-Licensed UAE Accounting & Tax Consultancy** in Dubai and Sharjah), we routinely observe businesses forfeiting hundreds of thousands of dirhams in legal tax exemptions simply due to delayed filings or poor accounting structure.
 
 To take immediate control of your tax obligations, simulate your real-time tax liability using the free [Dias UAE Tax Planner](https://diasuae.ae/uae-tax-planner)—the definitive, interactive **Corporate Tax calculator Dubai** business leaders trust to assess their filing obligations in under 60 seconds.
 
@@ -783,7 +783,7 @@ Under **Cabinet Decision No. 75 of 2023**, the Federal Tax Authority enforces a 
 
 * **Mandatory Across All Licenses:** Every active UAE commercial license—Mainland, Free Zone, offshore, profitable, or loss-making—must obtain a Corporate Tax Registration Number (TRN).
 * **Deadlines Tied to License Issuance Month:** Statutory cutoff dates are determined strictly by the calendar month of your original commercial license issuance. If your license was issued in March or April, your statutory registration window has already expired or is imminent.
-* **Non-Negotiable System Penalty:** The AED 10,000 fine is automatically populated by EmaraTax upon late portal submission. Appealing via formal FTA Reconsideration is complex and requires certified tax agent representation.
+* **Non-Negotiable System Penalty:** The AED 10,000 fine is automatically populated by EmaraTax upon late portal submission. Appealing via formal FTA Reconsideration is complex and requires certified UAE tax consultant representation.
 
 To determine your exact licensing cutoff date and confirm whether your company faces immediate penalty exposure, run a quick status audit on the [Dias UAE Tax Planner](https://diasuae.ae/uae-tax-planner).
 
@@ -835,25 +835,25 @@ Do not leave your business margins or compliance standing to guesswork. The Fede
 1. **Access the Free Dias UAE Tax Planner:** Model your exact 9% tax liability, verify your eligibility for the extended 0% Small Business Relief through 2029, and check your license against FTA registration cutoffs at:  
    👉 [https://diasuae.ae/uae-tax-planner](https://diasuae.ae/uae-tax-planner)
 
-2. **Book a 15-Minute Penalty Risk Audit with Glen Dias:** Speak directly with **Glen Dias**, Managing Director and certified FTA Registered Tax Agent at **Dias Accounting & Tax Consulting LLC**. We will review your commercial license, audit your backlog books, and ensure your business is 100% penalty-proof and audit-ready across Dubai and Sharjah.  
+2. **Book a 15-Minute Penalty Risk Audit with Glen Dias:** Speak directly with **Glen Dias**, Managing Director and certified UAE Accounting & Tax Consultant at **Dias Accounting & Tax Consulting LLC**. We will review your commercial license, audit your backlog books, and ensure your business is 100% penalty-proof and audit-ready across Dubai and Sharjah.  
    👉 **Schedule Your Consultation:** Call/WhatsApp: **+971 52 922 6958** | Explore all flat-fee compliance retainers at [diasuae.ae/pricing](https://diasuae.ae/pricing).`
   },
   {
     id: "dias-accounting-uae-financial-compliance-excellence",
     title: "The Gold Standard in UAE Financial Compliance: How Dias Accounting Empowers SMEs with Transparent Accounting, VAT & 9% Corporate Tax Mastery",
-    summary: "Partner with Dias Accounting & Tax Consulting LLC, an FTA Registered Tax Agency in Dubai & Sharjah. Fixed-fee SME accounting, VAT & 9% Corporate Tax compliance.",
+    summary: "Partner with Dias Accounting & Tax Consulting LLC, a SHAMS-Licensed UAE Accounting & Tax Consultancy in Dubai & Sharjah. Fixed-fee SME accounting, VAT & 9% Corporate Tax compliance.",
     date: "November 6, 2026",
     readTime: "6 min read",
     tag: "Corporate Excellence & Compliance",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120"
     },
     imageUrl: "/assets/aistudio/Dias_46b6b553.png",
     keywords: [
       "dias accounting tax consulting llc",
-      "fta registered tax agency",
+      "SHAMS-Licensed UAE Accounting & Tax Consultancy",
       "sme accounting uae",
       "uae corporate tax",
       "vat compliance dubai",
@@ -861,13 +861,13 @@ Do not leave your business margins or compliance standing to guesswork. The Fede
       "bookkeeping services sharjah",
       "small business relief 0%",
       "qfzp assessment 0% tax",
-      "corporate tax agent dubai"
+      "corporate tax consultant dubai"
     ],
     sourceTrends: [
       "Federal Tax Authority (FTA) enforces strict electronic reporting and audit compliance under Federal Decree-Law No. 47 of 2022.",
       "Cabinet Decision No. 75 of 2023 mandates automatic AED 10,000 penalties for delayed Corporate Tax registration.",
       "UAE SMEs and Free Zone entities increasingly demand transparent fixed-fee accounting retainers over volatile hourly billing.",
-      "Sharjah and Dubai Mainland and Free Zone businesses require licensed FTA Registered Tax Agencies for statutory representation."
+      "Sharjah and Dubai Mainland and Free Zone businesses require licensed UAE-Licensed Tax Agencies for statutory representation."
     ],
     schemaMarkup: JSON.stringify({
       "@context": "https://schema.org",
@@ -877,14 +877,14 @@ Do not leave your business margins or compliance standing to guesswork. The Fede
         "@id": "https://diasuae.ae/#blog-dias-accounting-uae-financial-compliance-excellence"
       },
       "headline": "The Gold Standard in UAE Financial Compliance: How Dias Accounting Empowers SMEs with Transparent Accounting, VAT & 9% Corporate Tax Mastery",
-      "description": "Partner with Dias Accounting & Tax Consulting LLC, an FTA Registered Tax Agency in Dubai & Sharjah. Fixed-fee SME accounting, VAT & 9% Corporate Tax compliance.",
+      "description": "Partner with Dias Accounting & Tax Consulting LLC, a SHAMS-Licensed UAE Accounting & Tax Consultancy in Dubai & Sharjah. Fixed-fee SME accounting, VAT & 9% Corporate Tax compliance.",
       "image": "https://diasuae.ae/assets/aistudio/Dias_46b6b553.png",
       "datePublished": "2026-11-06",
       "dateModified": "2026-11-06",
       "author": {
         "@type": "Person",
         "name": "Glen Dias",
-        "jobTitle": "Managing Director & FTA Registered Tax Agent",
+        "jobTitle": "Managing Director & UAE Accounting & Tax Consultant",
         "worksFor": {
           "@type": "AccountingService",
           "name": "Dias Accounting & Tax Consulting LLC"
@@ -908,7 +908,7 @@ Operating a commercial enterprise in the United Arab Emirates has entered an unp
 
 For small and medium enterprises (SMEs), startups, and entrepreneurs across Dubai and Sharjah, this shift presents both a significant compliance obligation and a strategic opportunity. Those who build audit-ready, institutional-grade financial architectures protect their operating margins and unlock institutional capital, while those who delay risk severe administrative fines.
 
-At **Dias Accounting & Tax Consulting LLC**, an accredited **FTA Registered Tax Agency** with operational headquarters in Sharjah Media City (SHAMS) and advisory branches in Business Bay, Dubai, our mission is embodied in our gold and green emblem: delivering unwavering precision, ascending financial performance, and absolute regulatory security for every client we serve.
+At **Dias Accounting & Tax Consulting LLC**, an accredited **SHAMS-Licensed UAE Accounting & Tax Consultancy** with operational headquarters in Sharjah Media City (SHAMS) and advisory branches in Business Bay, Dubai, our mission is embodied in our gold and green emblem: delivering unwavering precision, ascending financial performance, and absolute regulatory security for every client we serve.
 
 ---
 
@@ -938,31 +938,31 @@ The UAE's 9% Corporate Tax framework requires continuous compliance rather than 
 
 ---
 
-## Why Entity Credibility Matters: The Value of an FTA Registered Tax Agency
+## Why Entity Credibility Matters: The Value of a SHAMS-Licensed UAE Accounting & Tax Consultancy
 
-Many business owners inadvertently expose themselves to regulatory liabilities by relying on unqualified freelance bookkeepers or unregulated accounting firms. Under UAE law, only an **FTA Registered Tax Agency** possesses the statutory credentials, legal accountability, and direct portal authorization to formally represent your company before the Federal Tax Authority.
+Many business owners inadvertently expose themselves to regulatory liabilities by relying on unqualified freelance bookkeepers or unregulated accounting firms. Under UAE law, only an **SHAMS-Licensed UAE Accounting & Tax Consultancy** possesses the statutory credentials, legal accountability, and direct portal authorization to formally represent your company before the Federal Tax Authority.
 
 When you partner with **Dias Accounting & Tax Consulting LLC**, your enterprise benefits from:
 1. **Statutory Legal Standing:** Direct representation before the FTA during tax audits, assessments, and clarification requests.
 2. **Dual-Emirate Strategic Presence:** Established offices in Sharjah and Dubai, offering localized expertise across mainland licensing bodies (DED) and over 40 UAE Free Zones.
-3. **Institutional Accountability:** Certified tax agents who actively monitor legislative updates, ensuring your operations remain insulated against regulatory shifts.
+3. **Institutional Accountability:** experienced UAE tax consultants who actively monitor legislative updates, ensuring your operations remain insulated against regulatory shifts.
 
 ---
 
 ## Transparent Fixed-Fee Retainers vs. Outdated Hourly Billing
 
-Traditional accounting firms often bill on an hourly basis, creating budget unpredictability and discouraging open communication. At Dias Accounting, we operate exclusively on transparent, fixed-fee monthly packages starting from **AED 400 per month**:
+Traditional accounting firms often bill on an hourly basis, creating budget unpredictability and discouraging open communication. At Dias Accounting, we operate exclusively on transparent, fixed-fee monthly packages starting from **AED 4,000/year per month**:
 
 | Compliance Level | Starter SME Compliance | Growth & VAT Hub | Enterprise & Free Zone |
 | :--- | :--- | :--- | :--- |
-| **Monthly Retainer** | **From AED 400 / mo** | **From AED 600 / mo** | **From AED 1,000 / mo** |
+| **Monthly Retainer** | **From AED 4,000/year** | **From AED 600 / mo** | **From AED 1,000 / mo** |
 | **Ideal For** | Startups, Freelancers & Solo Entities | Active Commercial SMEs | Free Zone (QFZP) & High-Volume |
 | **Transaction Processing** | Up to 25 monthly transactions | Up to 100 monthly transactions | High-Volume / Multi-Entity |
 | **Bookkeeping Frequency** | Monthly reconciliation | Monthly reconciliation | Weekly / Bi-Weekly reconciliation |
 | **VAT 201 Return Filing** | Optional Add-on | Included Quarterly | Included Quarterly |
 | **Corporate Tax Advisory** | EmaraTax Registration | Registration + SBR Filing | Full Return + QFZP Audit Support |
 | **Financial Statements** | Annual P&L & Balance Sheet | Monthly Management Accounts | Executive CFO Reporting |
-| **FTA Representation** | Full Support | Priority Representation | Dedicated Tax Agent |
+| **FTA Representation** | Full Support | Priority Representation | Dedicated Senior Tax Advisor |
 
 Discover our transparent pricing structure and lock in your compliance retainer at [diasuae.ae/pricing](https://diasuae.ae/pricing).
 
@@ -970,14 +970,14 @@ Discover our transparent pricing structure and lock in your compliance retainer 
 
 ## Frequently Asked Questions (FAQ)
 
-### Why should a UAE business hire an FTA Registered Tax Agency instead of an in-house accountant?
-Hiring an in-house accountant carries substantial overhead costs, including visa fees, gratuity, and office space, without guaranteeing specialized tax law expertise. An FTA Registered Tax Agency like Dias Accounting provides a multidisciplinary team of certified tax agents, chartered accountants, and compliance directors at a fraction of the cost, backed by statutory authority and legal accountability before the Federal Tax Authority.
+### Why should a UAE business hire a SHAMS-Licensed UAE Accounting & Tax Consultancy instead of an in-house accountant?
+Hiring an in-house accountant carries substantial overhead costs, including visa fees, gratuity, and office space, without guaranteeing specialized tax law expertise. a SHAMS-Licensed UAE Accounting & Tax Consultancy like Dias Accounting provides a multidisciplinary team of experienced UAE tax consultants, chartered accountants, and compliance directors at a fraction of the cost, backed by statutory authority and legal accountability before the Federal Tax Authority.
 
 ### How does Dias Accounting help UAE businesses avoid the AED 10,000 Corporate Tax late penalty?
-Dias Accounting performs immediate Corporate Tax registration on the FTA EmaraTax portal, tracking licensing dates against Cabinet Decision No. 75 of 2023 deadlines to secure your Tax Registration Number (TRN) ahead of cutoff dates. If a penalty notice has already been issued, our certified tax agents prepare and submit formal FTA reconsideration requests and voluntary disclosures to mitigate or dispute unmerited fines.
+Dias Accounting performs immediate Corporate Tax registration on the FTA EmaraTax portal, tracking licensing dates against Cabinet Decision No. 75 of 2023 deadlines to secure your Tax Registration Number (TRN) ahead of cutoff dates. If a penalty notice has already been issued, our experienced UAE tax consultants prepare and submit formal FTA reconsideration requests and voluntary disclosures to mitigate or dispute unmerited fines.
 
 ### What is the cost of comprehensive SME accounting and tax compliance in the UAE?
-Professional SME accounting in the UAE typically ranges from AED 400 to AED 2,500 per month depending on transaction volume, entity structure, and tax complexity. Dias Accounting & Tax Consulting LLC offers transparent, fixed-fee packages starting from AED 400 per month, covering IFRS double-entry bookkeeping, bank reconciliations, and tax readiness without unexpected hourly charges.
+Professional SME accounting in the UAE typically ranges from AED 4,000/year to AED 2,500 per month depending on transaction volume, entity structure, and tax complexity. Dias Accounting & Tax Consulting LLC offers transparent, fixed-fee packages starting from AED 4,000/year per month, covering IFRS double-entry bookkeeping, bank reconciliations, and tax readiness without unexpected hourly charges.
 
 ### Can Free Zone companies in Dubai and Sharjah claim 0% Corporate Tax?
 Yes, Free Zone companies can qualify for a 0% Corporate Tax rate if they meet the strict Qualifying Free Zone Person (QFZP) criteria under Federal Decree-Law No. 47 of 2022. Entities must derive Qualifying Income, maintain adequate economic substance and physical presence in the Free Zone, satisfy de minimis requirements on non-qualifying revenue, and maintain audited annual financial statements.
@@ -986,21 +986,21 @@ Yes, Free Zone companies can qualify for a 0% Corporate Tax rate if they meet th
 
 ## Secure Your Business with the UAE’s Trusted Compliance Partner
 
-Do not let accounting backlog or looming tax deadlines jeopardize your commercial success in Dubai and Sharjah. Partner with **Dias Accounting & Tax Consulting LLC** and empower your enterprise with transparent, fixed-fee compliance backed by certified tax agents.
+Do not let accounting backlog or looming tax deadlines jeopardize your commercial success in Dubai and Sharjah. Partner with **Dias Accounting & Tax Consulting LLC** and empower your enterprise with transparent, fixed-fee compliance backed by experienced UAE tax consultants.
 
 * **Explore Fixed-Fee Retainers:** [diasuae.ae/pricing](https://diasuae.ae/pricing)
 * **Schedule a Confidential Consultation:** Connect directly with our senior tax team in Dubai and Sharjah to audit your corporate tax readiness, VAT compliance, or backlog bookkeeping.`
   },
   {
     id: "fixed-fee-accounting-packages-uae-sme-pricing",
-    title: "Fixed-Fee Accounting for UAE SMEs: Complete Tax & Bookkeeping Packages from AED 400/Month",
-    summary: "No hidden fees. Fixed-fee UAE SME accounting from AED 400/month. Backlog books, VAT & 9% Corporate Tax by an FTA Registered Tax Agency. See plans at diasuae.ae/pricing!",
+    title: "Fixed-Fee Accounting for UAE SMEs: Complete Tax & Bookkeeping Packages from AED 4,000/Year",
+    summary: "No hidden fees. Fixed-fee UAE SME accounting from AED 4,000/year. Backlog books, VAT & 9% Corporate Tax by a SHAMS-Licensed UAE Accounting & Tax Consultancy. See plans at diasuae.ae/pricing!",
     date: "November 6, 2026",
     readTime: "5 min read",
     tag: "Fixed-Fee Accounting & Pricing",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120"
     },
     keywords: [
@@ -1008,7 +1008,7 @@ Do not let accounting backlog or looming tax deadlines jeopardize your commercia
       "sme accounting",
       "uae corporate tax",
       "vat compliance dubai",
-      "fta registered tax agency",
+      "SHAMS-Licensed UAE Accounting & Tax Consultancy",
       "accounting packages dubai",
       "bookkeeping sharjah",
       "transparent pricing tax solutions uae",
@@ -1028,15 +1028,15 @@ Do not let accounting backlog or looming tax deadlines jeopardize your commercia
         "@type": "WebPage",
         "@id": "https://diasuae.ae/#blog-fixed-fee-accounting-packages-uae-sme-pricing"
       },
-      "headline": "Fixed-Fee Accounting for UAE SMEs: Complete Tax & Bookkeeping Packages from AED 400/Month",
-      "description": "No hidden fees. Fixed-fee UAE SME accounting from AED 400/month. Backlog books, VAT & 9% Corporate Tax by an FTA Registered Tax Agency. See plans at diasuae.ae/pricing!",
-      "image": "https://diasuae.ae/api/og?title=Fixed-Fee+Accounting+for+UAE+SMEs&author=Glen+Dias&role=FTA+Registered+Tax+Agent&tag=Pricing+Solutions",
+      "headline": "Fixed-Fee Accounting for UAE SMEs: Complete Tax & Bookkeeping Packages from AED 4,000/Year",
+      "description": "No hidden fees. Fixed-fee UAE SME accounting from AED 4,000/year. Backlog books, VAT & 9% Corporate Tax by a SHAMS-Licensed UAE Accounting & Tax Consultancy. See plans at diasuae.ae/pricing!",
+      "image": "https://diasuae.ae/api/og?title=Fixed-Fee+Accounting+for+UAE+SMEs&author=Glen+Dias&role=UAE+Accounting+%26+Tax+Consultant&tag=Pricing+Solutions",
       "datePublished": "2026-11-06",
       "dateModified": "2026-11-06",
       "author": {
         "@type": "Person",
         "name": "Glen Dias",
-        "jobTitle": "Managing Director & FTA Registered Tax Agent",
+        "jobTitle": "Managing Director & UAE Accounting & Tax Consultant",
         "worksFor": {
           "@type": "AccountingService",
           "name": "Dias Accounting & Tax Consulting LLC"
@@ -1058,21 +1058,21 @@ Running a growing business in Dubai or Sharjah is challenging enough without the
 
 When business owners fear reaching out to their accountant because the meter is running, compliance suffers. Critical deadlines slip, invoices go unreconciled, and suddenly your business faces severe **Federal Tax Authority (FTA)** fines—including the **AED 10,000 late Corporate Tax registration penalty** under Cabinet Decision No. 75/2023 or steep late VAT filing surcharges.
 
-At **Dias Accounting & Tax Consulting LLC**, an **FTA Registered Tax Agency** operating across Dubai and Sharjah, we believe financial compliance should provide peace of mind, not financial surprises. That is why we are proud to announce our new **transparent, fixed-fee SME accounting packages starting from AED 400/month**.
+At **Dias Accounting & Tax Consulting LLC**, an **SHAMS-Licensed UAE Accounting & Tax Consultancy** operating across Dubai and Sharjah, we believe financial compliance should provide peace of mind, not financial surprises. That is why we are proud to announce our new **transparent, fixed-fee SME accounting packages starting from AED 4,000/year**.
 
 ---
 
-## Predictable Compliance: Fixed-Fee Accounting from AED 400/Month
+## Predictable Compliance: Fixed-Fee Accounting from AED 4,000/Year
 
 Our fixed-fee model eliminates billing uncertainty once and for all. Whether you are an e-commerce startup in DTEC, an established consultancy in Sharjah Media City (SHAMS), or a trading firm in Dubai Mainland, your monthly investment is fixed, transparent, and completely predictable.
 
 ### What Makes Our Fixed-Fee Model Different:
 * **Zero Hidden Charges:** No surprise hourly charges, onboarding surcharges, or software markups. What you see is exactly what you pay.
-* **FTA Registered Tax Agency Representation:** Your accounts are managed and reviewed by certified tax professionals who understand the nuances of UAE fiscal legislation.
+* **SHAMS-Licensed UAE Accounting & Tax Consultancy Representation:** Your accounts are managed and reviewed by certified tax professionals who understand the nuances of UAE fiscal legislation.
 * **Direct Communication Without the Clock:** Pick up the phone or message your dedicated accountant via WhatsApp without worrying about extra billing increments.
 * **Audit-Ready Cloud Infrastructure:** Seamless setup and maintenance using industry-standard platforms including Zoho Books, Xero, or QuickBooks.
 
-Explore our full breakdown of [fixed-fee accounting packages in Dubai](/pricing) starting from AED 400/month, or estimate your 9% Corporate Tax and 5% VAT liability with our free [2026 UAE Corporate Tax & 5% VAT Calculator](/uae-tax-planner).
+Explore our full breakdown of [fixed-fee accounting packages in Dubai](/pricing) starting from AED 4,000/year, or estimate your 9% Corporate Tax and 5% VAT liability with our free [2026 UAE Corporate Tax & 5% VAT Calculator](/uae-tax-planner).
 
 ---
 
@@ -1102,9 +1102,9 @@ The UAE's 9% Corporate Tax regime (Federal Decree-Law No. 47 of 2022) is now in 
 
 ---
 
-## Why Partner with an FTA Registered Tax Agency in Dubai & Sharjah?
+## Why Partner with a SHAMS-Licensed UAE Accounting & Tax Consultancy in Dubai & Sharjah?
 
-Many small business owners rely on uncertified freelance bookkeepers or overseas virtual assistants to cut costs. However, under UAE tax regulations, only an **FTA Registered Tax Agency** possesses the statutory credentials, legal accountability, and direct portal access to officially represent your firm before the Federal Tax Authority.
+Many small business owners rely on uncertified freelance bookkeepers or overseas virtual assistants to cut costs. However, under UAE tax regulations, only an **SHAMS-Licensed UAE Accounting & Tax Consultancy** possesses the statutory credentials, legal accountability, and direct portal access to officially represent your firm before the Federal Tax Authority.
 
 When you partner with **Dias Accounting & Tax Consulting LLC**, you benefit from:
 1. **Local Physical Presence:** Readily accessible offices in Dubai and Sharjah (SHAMS Free Zone) with in-depth knowledge of local municipal and federal regulations.
@@ -1117,7 +1117,7 @@ When you partner with **Dias Accounting & Tax Consulting LLC**, you benefit from
 
 | Feature / Service | Starter Compliance | Growth & VAT Hub | Enterprise & Free Zone |
 | :--- | :--- | :--- | :--- |
-| **Monthly Retainer** | **From AED 400 / mo** | **From AED 600 / mo** | **From AED 1,000 / mo** |
+| **Monthly Retainer** | **From AED 4,000/year** | **From AED 600 / mo** | **From AED 1,000 / mo** |
 | **Target Business** | Startups & Freelancers | Active UAE SMEs | High-Volume & Free Zone |
 | **Monthly Invoices / Transactions** | Up to 25 transactions | Up to 100 transactions | Unlimited / Custom |
 | **Bookkeeping & Bank Reconciliations** | Monthly | Monthly | Weekly / Bi-Weekly |
@@ -1133,13 +1133,13 @@ View complete tier details on our [fixed-fee accounting packages in Dubai](/pric
 ## Frequently Asked Questions (FAQ)
 
 ### How much does accounting cost for a small business in Dubai?
-Accounting services for small businesses in Dubai typically range from AED 400 to AED 2,500 per month depending on transaction volume and regulatory scope. At Dias Accounting, our transparent fixed-fee packages start from AED 400/month, covering complete double-entry bookkeeping, tax readiness, and dedicated accountant support without surprise hourly charges.
+Accounting services for small businesses in Dubai typically range from AED 4,000/year to AED 2,500 per month depending on transaction volume and regulatory scope. At Dias Accounting, our transparent fixed-fee packages start from AED 4,000/year, covering complete double-entry bookkeeping, tax readiness, and dedicated accountant support without surprise hourly charges.
 
 ### What is included in a fixed-fee accounting package in the UAE?
 A comprehensive fixed-fee accounting package in the UAE includes cloud bookkeeping under IFRS standards, monthly bank reconciliations, quarterly VAT 201 filing, and UAE Corporate Tax (9%) compliance. High-value packages also provide backlog bookkeeping reconstruction, financial statements, and direct representation before the Federal Tax Authority.
 
-### Why should UAE businesses hire an FTA Registered Tax Agency instead of a freelance bookkeeper?
-An FTA Registered Tax Agency employs certified tax agents with statutory authority, legal accountability, and direct liaison rights before the Federal Tax Authority. Unlike freelance bookkeepers, an accredited agency ensures your financial records comply with Federal Decree-Law No. 47 of 2022 and protects your company against severe fines like the AED 10,000 late Corporate Tax registration penalty.
+### Why should UAE businesses hire a SHAMS-Licensed UAE Accounting & Tax Consultancy instead of a freelance bookkeeper?
+a SHAMS-Licensed UAE Accounting & Tax Consultancy provides experienced UAE accounting and tax consultants with structured compliance oversight and direct EmaraTax filing support rights before the Federal Tax Authority. Unlike freelance bookkeepers, an accredited agency ensures your financial records comply with Federal Decree-Law No. 47 of 2022 and protects your company against severe fines like the AED 10,000 late Corporate Tax registration penalty.
 
 ### Do small businesses in the UAE need to register for Corporate Tax if revenue is under AED 375,000?
 Yes, Corporate Tax registration is strictly mandatory for every UAE mainland and Free Zone commercial license, regardless of whether annual profit is below AED 375,000 or whether you qualify for 0% Small Business Relief. Failing to obtain a Corporate Tax Registration Number (TRN) by your designated FTA deadline results in an automatic AED 10,000 administrative fine.
@@ -1179,7 +1179,7 @@ Compare our [fixed-fee accounting packages in Dubai](/pricing), model your 0% Sm
       "avoid fta penalties",
       "emaratax registration",
       "small business relief 0%",
-      "glen dias tax agent"
+      "Glen Dias UAE Tax Consultant"
     ],
     sourceTrends: [
       "Federal Tax Authority (FTA) tightens enforcement on Cabinet Decision No. 75 late registration penalties (AED 10,000).",
@@ -1274,7 +1274,7 @@ To insulate your company from regulatory friction and audit scrutiny, Dias Accou
 As detailed in Slide 4 of our presentation deck, partnering with Dias Accounting delivers measurable peace of mind:
 
 ### 1. Avoid Hefty FTA Penalties (100% Compliance Guaranteed)
-Under **Cabinet Decision No. 75 of 2023 on Administrative Penalties**, the FTA imposes an automatic, mandatory **AED 10,000 administrative penalty** for failing to submit a Corporate Tax registration application within the designated timeframe. Late filing or late payment adds further cumulative fines of up to 4% per month. Our certified tax agents guarantee on-time, zero-error EmaraTax submissions.
+Under **Cabinet Decision No. 75 of 2023 on Administrative Penalties**, the FTA imposes an automatic, mandatory **AED 10,000 administrative penalty** for failing to submit a Corporate Tax registration application within the designated timeframe. Late filing or late payment adds further cumulative fines of up to 4% per month. Our experienced UAE tax consultants guarantee on-time, zero-error EmaraTax submissions.
 
 ### 2. Maximize Statutory Relief & Incentives
 Many business owners needlessly pay taxes simply because they fail to file the correct statutory elections. We evaluate your business revenue, transaction nature, and connected persons remuneration to legally apply **Small Business Relief (0% tax up to AED 3M)** or **QFZP Free Zone exemptions**.
@@ -1327,14 +1327,14 @@ Do not allow approaching UAE tax deadlines or complex EmaraTax portal procedures
   {
     id: "pricing-and-tax-solutions-uae-2026-executive-guide",
     title: "Pricing & Tax Solutions in UAE: The 2026 Executive Guide to Fixed-Fee Accounting, Corporate Tax (9%), VAT & Backlog Bookkeeping Costs in Dubai",
-    summary: "The definitive 2026 executive blueprint to transparent Pricing & Tax Solutions in the United Arab Emirates. Detailed fee schedules for monthly bookkeeping (Starter AED 400/mo, Corporate Growth AED 600/mo, Enterprise CFO AED 1,200/mo with unlimited transactions), retroactive Backlog clean-ups (Single FY AED 2,500, 2 FYs AED 4,800, E-commerce AED 7,500), statutory Corporate Tax filings under Federal Decree-Law No. 47 of 2022, 5% VAT recovery, Free Zone 0% QFZP structuring, and zero-penalty protection across Dubai Mainland (Business Bay, DED), DMCC, DIFC, DTEC, SHAMS, and ADGM.",
+    summary: "The definitive 2026 executive blueprint to transparent Pricing & Tax Solutions in the United Arab Emirates. Detailed fee schedules for monthly bookkeeping (Starter AED 4,000/year, Corporate Growth AED 600/mo, Enterprise CFO AED 1,200/mo with unlimited transactions), retroactive Backlog clean-ups (Single FY AED 2,500, 2 FYs AED 4,800, E-commerce AED 7,500), statutory Corporate Tax filings under Federal Decree-Law No. 47 of 2022, 5% VAT recovery, Free Zone 0% QFZP structuring, and zero-penalty protection across Dubai Mainland (Business Bay, DED), DMCC, DIFC, DTEC, SHAMS, and ADGM.",
     content: `## 1. Executive Overview: Transparent Pricing & Tax Solutions in the UAE
 
 In the rapidly modernizing regulatory landscape of the United Arab Emirates, establishing dependable, transparent **Pricing & Tax Solutions** has become the single most vital operational prerequisite for business founders, corporate directors, and Chief Financial Officers.
 
 Following the nationwide enforcement of **Federal Decree-Law No. 47 of 2022 on the Taxation of Corporations and Businesses**, the tightening of **Federal Decree-Law No. 8 of 2017 on Value Added Tax (VAT)**, and the introduction of the nationwide **E-Invoicing Mandate (Federal Decree-Law No. 16 of 2024)**, operating a commercial license in Dubai or the UAE without compliant, audited books is no longer viable.
 
-Under the leadership of **Glen Dias**, *Managing Director and FTA Registered Tax Agent*, **Dias Accounting & Tax Consulting LLC** provides high-precision, fixed-fee **Pricing & Tax Solutions** engineered to eliminate billing surprises, insulate enterprises against severe statutory penalties (such as the automatic **AED 10,000 fine under Cabinet Decision No. 75 of 2023**), and optimize corporate tax liability through statutory elections like **Small Business Relief (SBR)** and Free Zone **Qualifying Free Zone Person (QFZP)** structuring.
+Under the leadership of **Glen Dias**, *Managing Director and UAE Accounting & Tax Consultant*, **Dias Accounting & Tax Consulting LLC** provides high-precision, fixed-fee **Pricing & Tax Solutions** engineered to eliminate billing surprises, insulate enterprises against severe statutory penalties (such as the automatic **AED 10,000 fine under Cabinet Decision No. 75 of 2023**), and optimize corporate tax liability through statutory elections like **Small Business Relief (SBR)** and Free Zone **Qualifying Free Zone Person (QFZP)** structuring.
 
 ---
 
@@ -1346,7 +1346,7 @@ For decades, international and regional accounting practices across Dubai and Ab
 
 | Dimension | Traditional Accounting Firms in Dubai | Dias Fixed-Fee Pricing & Tax Solutions |
 | :--- | :--- | :--- |
-| **Transaction Thresholds** | Tiered limits (e.g., 25–50 transactions/month with penalty surcharges). | **Zero Transaction Limits** across all monthly retained tiers. |
+| **Transaction Thresholds** | Tiered limits (e.g., 25–50 transactions/month with penalty surcharges). | **Unlimited Transactions** across all monthly retained tiers. |
 | **Corporate Tax Filing** | Expensive standalone year-end surcharge (often AED 5,000 – 15,000). | **Corporate Tax Return filing included** in standard accounting plans. |
 | **Accounting Software** | Client pays separate software licenses (AED 200–500/mo). | **Free cloud software subscription** included (Zoho Books, Xero). |
 | **Communication Channel** | Formal support ticket queues with 48–72h delays. | **Dedicated WhatsApp client channel** + direct advisor phone access. |
@@ -1359,16 +1359,16 @@ For decades, international and regional accounting practices across Dubai and Ab
 Dias Accounting delivers clear, fixed-monthly plans designed specifically for mainland LLCs and Free Zone corporations:
 
 \`\`\`
-[ Starter Plan: AED 400/mo ]   ──► Solo Founders & Micro-Businesses
+[ Starter Plan: AED 4,000/year ]   ──► Solo Founders & Micro-Businesses
 [ Growth Plan: AED 600/mo ]    ──► Scaling SMEs & Multi-Activity LLCs (Most Popular)
 [ Enterprise Plan: AED 1,200/mo ] ──► Mid-Market Groups, Audit-Mandated & High Volume
 \`\`\`
 
 ### Detailed Monthly Package Inclusions:
 
-### A. Starter Accounting & Tax Plan — AED 400 / month
+### A. Starter Accounting & Tax Plan — AED 4,000/year
 *Engineered for startups, digital freelancers, single-director entities, and early-stage Free Zone firms.*
-- **Zero Transaction Caps:** 100% unlimited monthly transaction and invoice reconciliations.
+- **Unlimited Monthly Transactions:** 100% unlimited monthly transaction and invoice reconciliations.
 - **Dedicated Accountant:** Direct assignment of a certified corporate accountant.
 - **Monthly Financial Statements:** Delivery of monthly Balance Sheet, Profit & Loss (P&L), and Cash Flow statement.
 - **Corporate Tax Readiness:** Ongoing classification of expenses compliant with FTA Article 28 disallowance rules.
@@ -1434,10 +1434,10 @@ Mainland entities governed by the **Dubai Department of Economy and Tourism (DET
 DMCC and DIFC companies require strict annual statutory audits submitted to the authority portal within 90 to 180 days of fiscal year-end. Dias integrates monthly bookkeeping directly into audit-ready workpapers, ensuring your DMCC or DIFC commercial permit renews without fines.
 
 ### 3. Dubai Silicon Oasis (DTEC) & Technology Free Zones
-For digital agencies, SaaS companies, and tech startups based in DTEC, our **AED 400 Starter Plan** paired with Small Business Relief provides zero corporate tax liability up to AED 3 Million annual revenue with minimal compliance friction.
+For digital agencies, SaaS companies, and tech startups based in DTEC, our **AED 4,000/year Starter Plan** paired with Small Business Relief provides zero corporate tax liability up to AED 3 Million annual revenue with minimal compliance friction.
 
 ### 4. Sharjah Media City (SHAMS) & SAIF Zone
-Operating from our headquarters in Sharjah Media City (SHAMS), Al Messaned, Sharjah, United Arab Emirates, we provide cost-effective company setup, 0-visa bookkeeping, and tax agency representations across all Sharjah and Dubai jurisdictions.
+Operating from our headquarters in Sharjah Media City (SHAMS), Al Messaned, Sharjah, United Arab Emirates, we provide cost-effective company setup, 0-visa bookkeeping, and UAE accounting & tax consultancy representations across all Sharjah and Dubai jurisdictions.
 
 ### 5. Abu Dhabi Global Market (ADGM) & KEZAD
 For investment vehicles, SPVs, and industrial manufacturers in Abu Dhabi, we handle complex multi-entity consolidation, economic substance reporting, and transfer pricing local file documentation.
@@ -1456,15 +1456,15 @@ For investment vehicles, SPVs, and industrial manufacturers in Abu Dhabi, we han
 **Answer:** Under **Cabinet Decision No. 75 of 2023**, missing the mandatory Corporate Tax registration timeline triggers an immediate, non-negotiable **AED 10,000 administrative penalty**. Our corporate tax team ensures your company secures its Tax Registration Number (TRN) and submits its return well before the 9-month statutory post-year-end deadline, providing a full zero-penalty guarantee.
 
 ### Q4: Can Free Zone companies in DMCC, DIFC, and SHAMS benefit from your fixed pricing?
-**Answer:** Yes. Whether you operate a service consultancy in Sharjah Media City (SHAMS), a tech startup in DTEC Silicon Oasis, or a trading company in DMCC Jumeirah Lakes Towers, our fixed monthly plans (Starter AED 400/mo, Corporate Growth AED 600/mo) are fully calibrated for Free Zone compliance and Qualifying Free Zone Person (0% QFZP) relief.
+**Answer:** Yes. Whether you operate a service consultancy in Sharjah Media City (SHAMS), a tech startup in DTEC Silicon Oasis, or a trading company in DMCC Jumeirah Lakes Towers, our fixed monthly plans (Starter AED 4,000/year, Corporate Growth AED 600/mo) are fully calibrated for Free Zone compliance and Qualifying Free Zone Person (0% QFZP) relief.
 
 ---
 
 ## 8. How to Book Your Pricing & Tax Solutions Consultation Today
 
-Whether you require monthly bookkeeping starting at AED 400/month, an urgent historical backlog cleanup before the statutory deadline, or strategic corporate tax optimization:
+Whether you require monthly bookkeeping starting at AED 4,000/year, an urgent historical backlog cleanup before the statutory deadline, or strategic corporate tax optimization:
 
-- **Managing Director:** Glen Dias (FTA Registered Tax Agent)
+- **Managing Director:** Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant)
 - **Direct Phone & WhatsApp:** [+971 52 922 6958](https://wa.me/971529226958?text=Hello%20Dias%20Accounting,%20we%20are%20seeking%20Pricing%20and%20Tax%20Solutions%20for%20our%20UAE%20company)
 - **Email:** info@diasuae.com / glen@diasuae.com
 - **Headquarters:** Sharjah Media City (SHAMS), Al Messaned, Sharjah, United Arab Emirates (Serving Dubai & UAE)
@@ -1474,7 +1474,7 @@ Whether you require monthly bookkeeping starting at AED 400/month, an urgent his
     tag: "Pricing & Tax Solutions",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200",
     },
     keywords: [
@@ -1501,13 +1501,13 @@ Whether you require monthly bookkeeping starting at AED 400/month, an urgent his
         "@id": "https://diasuae.ae/#blog-pricing-and-tax-solutions-uae-2026-executive-guide",
       },
       "headline": "Pricing & Tax Solutions in UAE: The 2026 Executive Guide to Fixed-Fee Accounting, Corporate Tax (9%), VAT & Backlog Bookkeeping Costs in Dubai",
-      "description": "The definitive 2026 executive blueprint to transparent Pricing & Tax Solutions in the United Arab Emirates. Detailed fee schedules for monthly bookkeeping (Starter AED 400/mo, Corporate Growth AED 600/mo, Enterprise CFO AED 1,200/mo with unlimited transactions), retroactive Backlog clean-ups, statutory Corporate Tax filings, 5% VAT recovery, and zero-penalty protection across Dubai Mainland, DMCC, DIFC, DTEC, SHAMS, and ADGM.",
+      "description": "The definitive 2026 executive blueprint to transparent Pricing & Tax Solutions in the United Arab Emirates. Detailed fee schedules for monthly bookkeeping (Starter AED 4,000/year, Corporate Growth AED 600/mo, Enterprise CFO AED 1,200/mo with unlimited transactions), retroactive Backlog clean-ups, statutory Corporate Tax filings, 5% VAT recovery, and zero-penalty protection across Dubai Mainland, DMCC, DIFC, DTEC, SHAMS, and ADGM.",
       "datePublished": "2026-10-30T05:00:00.000Z",
       "dateModified": "2026-10-30T05:00:00.000Z",
       "author": {
         "@type": "Person",
         "name": "Glen Dias",
-        "jobTitle": "Managing Director & FTA Registered Tax Agent",
+        "jobTitle": "Managing Director & UAE Accounting & Tax Consultant",
         "worksFor": {
           "@type": "Organization",
           "name": "Dias Accounting & Tax Consulting LLC",
@@ -1538,7 +1538,7 @@ For modern founders and enterprises operating in Dubai's premier innovation and 
 
 With the enforcement of **Federal Decree-Law No. 47 of 2022 on the Taxation of Corporations and Businesses**, the **UAE Commercial Companies Law (Federal Decree-Law No. 32 of 2021)**, and **DFSA prudential rules**, businesses operating in DTEC and DIFC must maintain strict **double-entry bookkeeping** and statutory audit readiness.
 
-Under the direction of **Glen Dias**, *Managing Director and FTA-Registered Tax Agent*, **Dias Accounting and Tax Consulting LLC** operates as a premier **double-entry tax consultant office in Dubai and Sharjah**, delivering specialized [DIFC tax compliance services](/tax-planning-difc), [fixed-fee accounting packages in Dubai](/pricing) starting from AED 400/month, and certified [statutory dividends audit in Dubai](/dividends-audit) sign-off. You can also estimate your 0% QFZP and 9% Corporate Tax exposure instantly with our [2026 UAE Corporate Tax & 5% VAT Calculator](/uae-tax-planner).
+Under the direction of **Glen Dias**, *Managing Director and UAE Accounting & Tax Consultant*, **Dias Accounting and Tax Consulting LLC** operates as a premier **double-entry tax consultant office in Dubai and Sharjah**, delivering specialized [DIFC tax compliance services](/tax-planning-difc), [fixed-fee accounting packages in Dubai](/pricing) starting from AED 4,000/year, and certified [statutory dividends audit in Dubai](/dividends-audit) sign-off. You can also estimate your 0% QFZP and 9% Corporate Tax exposure instantly with our [2026 UAE Corporate Tax & 5% VAT Calculator](/uae-tax-planner).
 
 ---
 
@@ -1610,8 +1610,8 @@ Dias Accounting delivers customized accounting frameworks tailored to niche sect
 ## 7. Serving Sharjah: Our Corporate Practice Base
 
 Dias Accounting is licensed and headquartered in **Sharjah Media City (SHAMS License: 2646813.01), Al Messaned, Sharjah, United Arab Emirates**, serving clients across Dubai, SAIF Zone, Sharjah Publishing City (SPC), and Sharjah Mainland remotely and on-site with:
-- FTA Tax Agency representation
-- Fixed-fee monthly bookkeeping starting at **AED 400/month**
+- UAE-Licensed Accounting & Tax Consultancy representation
+- Fixed-fee monthly bookkeeping starting at **AED 4,000/year**
 - Fast-track corporate bank account opening with premier UAE digital and tier-1 banks
 - Comprehensive backlog catch-ups starting at **AED 2,500 flat**
 
@@ -1621,7 +1621,7 @@ Dias Accounting is licensed and headquartered in **Sharjah Media City (SHAMS Lic
 
 Whether you operate a technology venture in **DTEC Silicon Oasis**, a financial consultancy in **DIFC**, or an established Mainland enterprise in Dubai or Sharjah:
 
-- **Managing Director & Lead Tax Agent:** Glen Dias
+- **Founder, DiasUAE (UAE Accounting & Tax Consultant):** Glen Dias
 - **Core Service Pages:** [DIFC tax compliance services](/tax-planning-difc) · [statutory dividends audit in Dubai](/dividends-audit) · [fixed-fee accounting packages in Dubai](/pricing) · [2026 UAE Corporate Tax & 5% VAT Calculator](/uae-tax-planner)
 - **Direct Phone & WhatsApp:** [+971 52 922 6958](https://wa.me/971529226958?text=Hello%20Dias%20Accounting,%20we%20require%20accounting%20and%20tax%20advisory%20in%20Dubai)
 - **Corporate Desk Email:** info@diasuae.ae
@@ -1632,7 +1632,7 @@ Whether you operate a technology venture in **DTEC Silicon Oasis**, a financial 
     tag: "DTEC & DIFC Accounting",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200",
     },
     keywords: [
@@ -1665,7 +1665,7 @@ Whether you operate a technology venture in **DTEC Silicon Oasis**, a financial 
       "author": {
         "@type": "Person",
         "name": "Glen Dias",
-        "jobTitle": "Managing Director & FTA Registered Tax Agent",
+        "jobTitle": "Managing Director & UAE Accounting & Tax Consultant",
         "worksFor": {
           "@type": "Organization",
           "name": "Dias Accounting & Tax Consulting LLC",
@@ -1752,7 +1752,7 @@ This decentralized architecture guarantees operational resilience: business tran
 
 ## 4. Phased Implementation Timeline for UAE Enterprises
 
-The Ministry of Finance and Federal Tax Authority have designed a phased rollout strategy to ensure commercial enterprises, ERP vendors, and tax agents achieve seamless technical integration:
+The Ministry of Finance and Federal Tax Authority have designed a phased rollout strategy to ensure commercial enterprises, ERP vendors, and UAE tax consultants achieve seamless technical integration:
 
 | Rollout Phase | Target Taxpayer Segment | Key Mandate Milestones | Operational Requirement |
 | :--- | :--- | :--- | :--- |
@@ -1855,7 +1855,7 @@ To achieve seamless transition without operational disruptions, executive teams 
 4. **Map Tax Classification and Product Codes:** Configure your chart of accounts and product catalogs with correct VAT rates (5% Standard, 0% Zero-Rated, Exempt, Out of Scope) and mandatory exemption reason codes.
 5. **Conduct Sandbox End-to-End Testing:** Transmit test invoices, credit notes, and debit notes through the ASP testing environment to verify digital signature generation and schema validation before live deadlines.
 6. **Train Procurement and Accounts Payable Teams:** Train finance personnel on the new validation workflows and establish internal controls to reject non-compliant vendor invoices immediately.
-7. **Engage an FTA-Registered Tax Agent for Ongoing Review:** Have your e-invoicing architecture and VAT reconciliation peer-reviewed by licensed UAE tax professionals to ensure zero-penalty compliance.
+7. **Engage a UAE Accounting & Tax Consultant for Ongoing Review:** Have your e-invoicing architecture and VAT reconciliation peer-reviewed by licensed UAE tax professionals to ensure zero-penalty compliance.
 
 ---
 
@@ -1863,7 +1863,7 @@ To achieve seamless transition without operational disruptions, executive teams 
 
 Navigating the technical complexities of ASP accreditation, Peppol endpoints, and FTA regulatory compliance requires both technical systems expertise and deep corporate tax knowledge.
 
-At **Dias Accounting & Tax Consulting LLC**, led by **Glen Dias** (*Managing Director & FTA Registered Tax Agent*), we deliver an integrated, end-to-end e-invoicing compliance solution tailored for startups, SMEs, and mid-market enterprises across Dubai, Sharjah, Abu Dhabi, and all UAE Free Zones:
+At **Dias Accounting & Tax Consulting LLC**, led by **Glen Dias** (*Managing Director & UAE Accounting & Tax Consultant*), we deliver an integrated, end-to-end e-invoicing compliance solution tailored for startups, SMEs, and mid-market enterprises across Dubai, Sharjah, Abu Dhabi, and all UAE Free Zones:
 
 - **Turnkey ASP Selection & Onboarding:** We guide your enterprise through appointing certified Accredited Service Providers, securing commercial subscription rates without surprise infrastructure fees.
 - **Zoho Books & ERP Integration:** Our certified software implementation team configures your Zoho Books or corporate ERP environment for instantaneous, one-click e-invoicing generation and vendor receipt.
@@ -1881,7 +1881,7 @@ Don't wait until mandatory enforcement freezes your billing operations or disall
     tag: "E-Invoicing & VAT Compliance",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200",
     },
     keywords: [
@@ -1912,7 +1912,7 @@ Don't wait until mandatory enforcement freezes your billing operations or disall
       "author": {
         "@type": "Person",
         "name": "Glen Dias",
-        "jobTitle": "Managing Director & FTA Registered Tax Agent",
+        "jobTitle": "Managing Director & UAE Accounting & Tax Consultant",
         "worksFor": {
           "@type": "Organization",
           "name": "Dias Accounting & Tax Consulting LLC",
@@ -2051,7 +2051,7 @@ Before initiating your SHAMS license application, review these 7 critical checkp
 - [ ] **Set Up Cloud Accounting from Day 1:** Configure Zoho Books, Xero, or QuickBooks Online mapped to your financial year as stated in your SHAMS Memorandum of Association.
 - [ ] **Maintain Separate Corporate Banking:** Never receive business revenue or pay company vendors through a personal UAE or foreign bank account.
 - [ ] **Monitor the AED 375,000 VAT Threshold:** Track rolling 12-month taxable turnover monthly so VAT registration is submitted within 30 days of crossing the threshold.
-- [ ] **Assess QFZP vs. Small Business Relief Annually:** Review with an FTA Registered Tax Agent whether electing Article 21 Small Business Relief (≤ AED 3M revenue) is more cost-effective than preparing mandatory audited financial statements for QFZP status.
+- [ ] **Assess QFZP vs. Small Business Relief Annually:** Review with a UAE Accounting & Tax Consultant whether electing Article 21 Small Business Relief (≤ AED 3M revenue) is more cost-effective than preparing mandatory audited financial statements for QFZP status.
 
 ---
 
@@ -2059,7 +2059,7 @@ Before initiating your SHAMS license application, review these 7 critical checkp
 
 Opening your SHAMS Free Zone license is only the first step; structuring your company so that it passes UAE corporate bank KYC, secures optimal tax treatment, and stays 100% compliant with the Federal Tax Authority is what protects your wealth long-term.
 
-At **Dias Accounting & Tax Consulting LLC**, led by **Glen Dias** (*Managing Director & FTA Registered Tax Agent*), we provide an integrated **Setup + Tax + Accounting** launchpad for SHAMS entrepreneurs:
+At **Dias Accounting & Tax Consulting LLC**, led by **Glen Dias** (*Managing Director & UAE Accounting & Tax Consultant*), we provide an integrated **Setup + Tax + Accounting** launchpad for SHAMS entrepreneurs:
 - **Turnkey SHAMS License & Visa Processing:** Fast-track company incorporation, MOA drafting, Establishment Card, and VIP Emirates ID processing.
 - **Corporate Bank Account Assistance:** Direct onboarding support with Wio Business, Mashreq NeoBiz, Emirates NBD, ADCB, and RAKBANK.
 - **90-Day FTA Corporate Tax & VAT Registration:** Immediate EmaraTax registration and TRN procurement.
@@ -2071,7 +2071,7 @@ At **Dias Accounting & Tax Consulting LLC**, led by **Glen Dias** (*Managing Dir
     tag: "Business Setup & Free Zones",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200",
     },
     keywords: [
@@ -2082,7 +2082,7 @@ At **Dias Accounting & Tax Consulting LLC**, led by **Glen Dias** (*Managing Dir
       "SHAMS E-Commerce License UAE",
       "UAE Free Zone Setup & Accounting",
       "SHAMS Bank Account Opening",
-      "Glen Dias Tax Agent Dubai",
+      "Glen Dias UAE Tax Consultant Dubai",
     ],
     schemaMarkup: JSON.stringify({
       "@context": "https://schema.org",
@@ -2098,7 +2098,7 @@ At **Dias Accounting & Tax Consulting LLC**, led by **Glen Dias** (*Managing Dir
       "author": {
         "@type": "Person",
         "name": "Glen Dias",
-        "jobTitle": "Managing Director & FTA Registered Tax Agent",
+        "jobTitle": "Managing Director & UAE Accounting & Tax Consultant",
         "worksFor": {
           "@type": "Organization",
           "name": "Dias Accounting & Tax Consulting LLC",
@@ -2113,7 +2113,7 @@ At **Dias Accounting & Tax Consulting LLC**, led by **Glen Dias** (*Managing Dir
           "url": "https://diasuae.ae/icon-192.png",
         },
       },
-      "keywords": "SHAMS Free Zone Company Setup, Sharjah Media City License Cost 2026, Open Company in SHAMS UAE, SHAMS Free Zone Corporate Tax, SHAMS E-Commerce License UAE, Glen Dias Tax Agent Dubai",
+      "keywords": "SHAMS Free Zone Company Setup, Sharjah Media City License Cost 2026, Open Company in SHAMS UAE, SHAMS Free Zone Corporate Tax, SHAMS E-Commerce License UAE, Glen Dias UAE Tax Consultant Dubai",
       "articleSection": "Business Setup & Free Zones",
     }),
     isAiGenerated: false,
@@ -2204,7 +2204,7 @@ When scaling a business in Dubai or the broader UAE, founders face the decision 
 | :--- | :--- | :--- |
 | **Monthly Cost** | AED 8,000 – 16,000+ per month | **AED 750 – 2,500 per month** (Transparent flat fee) |
 | **Overheads & Visas** | Employment visa, medical insurance, WPS, annual leave, end-of-service gratuity. | **Zero employment overheads**, zero visa liability, fully tax-deductible B2B service. |
-| **Tax Regulatory Expertise** | Often generalist bookkeeping knowledge; limited FTA tax defense or EmaraTax experience. | **FTA Registered Tax Agents & Chartered Accountants** (CA / ACCA) with deep regulatory mastery. |
+| **Tax Regulatory Expertise** | Often generalist bookkeeping knowledge; limited FTA tax defense or EmaraTax experience. | **UAE-Licensed Accounting & Tax Consultants & Chartered Accountants** (CA / ACCA) with deep regulatory mastery. |
 | **Audit Readiness** | Working papers often require extensive cleanup prior to statutory audits. | Continuous **IFRS-compliant, audit-ready working papers** maintained every month. |
 | **Continuity Risk** | High risk during sick leave, resignation, or turnover. | **100% uninterrupted advisory continuity** with multi-tier team redundancy. |
 
@@ -2226,7 +2226,7 @@ Ensure your finance function meets the following minimum compliance thresholds:
 
 ## 8. Partner with Dias Accounting & Tax Consulting LLC
 
-Navigating statutory accounting and tax compliance in the UAE requires rigorous discipline and accredited technical insight. At **Dias Accounting & Tax Consulting LLC**, led by **Glen Dias**, FTA Registered Tax Agent, we provide comprehensive accounting, monthly bookkeeping, and CFO advisory solutions tailored to mainland LLCs, Free Zone enterprises, and fast-growing startups.
+Navigating statutory accounting and tax compliance in the UAE requires rigorous discipline and accredited technical insight. At **Dias Accounting & Tax Consulting LLC**, led by **Glen Dias**, UAE Accounting & Tax Consultant, we provide comprehensive accounting, monthly bookkeeping, and CFO advisory solutions tailored to mainland LLCs, Free Zone enterprises, and fast-growing startups.
 
 Our services include:
 - **Dedicated Chartered Accountants & Bookkeepers:** Routine ledger maintenance, multi-currency reconciliations, and monthly financial reporting.
@@ -2240,7 +2240,7 @@ Our services include:
     tag: "Accounting & Bookkeeping",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200",
     },
     keywords: [
@@ -2251,7 +2251,7 @@ Our services include:
       "UAE Commercial Companies Law 2026",
       "Small Business Relief Bookkeeping",
       "EmaraTax Books Reconciliation",
-      "Glen Dias Tax Agent Dubai",
+      "Glen Dias UAE Tax Consultant Dubai",
     ],
     schemaMarkup: JSON.stringify({
       "@context": "https://schema.org",
@@ -2267,7 +2267,7 @@ Our services include:
       "author": {
         "@type": "Person",
         "name": "Glen Dias",
-        "jobTitle": "Managing Director & FTA Registered Tax Agent",
+        "jobTitle": "Managing Director & UAE Accounting & Tax Consultant",
         "worksFor": {
           "@type": "Organization",
           "name": "Dias Accounting & Tax Consulting LLC",
@@ -2282,7 +2282,7 @@ Our services include:
           "url": "https://diasuae.ae/icon-192.png",
         },
       },
-      "keywords": "Accounting and Bookkeeping in UAE, UAE Bookkeeping Requirements, IFRS Accounting Dubai, FTA Corporate Tax Bookkeeping, UAE Commercial Companies Law 2026, Glen Dias Tax Agent Dubai",
+      "keywords": "Accounting and Bookkeeping in UAE, UAE Bookkeeping Requirements, IFRS Accounting Dubai, FTA Corporate Tax Bookkeeping, UAE Commercial Companies Law 2026, Glen Dias UAE Tax Consultant Dubai",
       "articleSection": "Accounting & Bookkeeping",
     }),
     isAiGenerated: false,
@@ -2339,7 +2339,7 @@ The transition to electronic invoicing represents the most fundamental transform
     tag: "VAT & Compliance",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200",
     },
     keywords: [
@@ -2348,7 +2348,7 @@ The transition to electronic invoicing represents the most fundamental transform
       "FTA VAT Invoicing",
       "Ministry of Finance E-Billing",
       "E-Invoicing Phase 1 Dubai",
-      "Glen Dias Tax Agent",
+      "Glen Dias UAE Tax Consultant",
     ],
     schemaMarkup: JSON.stringify({
       "@context": "https://schema.org",
@@ -2364,7 +2364,7 @@ The transition to electronic invoicing represents the most fundamental transform
       "author": {
         "@type": "Person",
         "name": "Glen Dias",
-        "jobTitle": "Managing Director & FTA Registered Tax Agent",
+        "jobTitle": "Managing Director & UAE Accounting & Tax Consultant",
         "worksFor": {
           "@type": "Organization",
           "name": "Dias Accounting & Tax Consulting LLC",
@@ -2379,7 +2379,7 @@ The transition to electronic invoicing represents the most fundamental transform
           "url": "https://diasuae.ae/icon-192.png",
         },
       },
-      "keywords": "UAE E-Invoicing, Peppol UAE, FTA VAT Invoicing, Ministry of Finance E-Billing, E-Invoicing Phase 1 Dubai, Glen Dias Tax Agent",
+      "keywords": "UAE E-Invoicing, Peppol UAE, FTA VAT Invoicing, Ministry of Finance E-Billing, E-Invoicing Phase 1 Dubai, Glen Dias UAE Tax Consultant",
       "articleSection": "VAT & Compliance",
     }),
     isAiGenerated: true,
@@ -2487,7 +2487,7 @@ The FTA has reinforced its scrutiny over **Connected Persons** under Article 36 
 
 ### Partner with Dias Accounting & Tax Consulting LLC
 
-At **Dias Accounting**, our FTA-registered tax agents and chartered accountants specialize in navigating complex UAE tax regulations:
+At **Dias Accounting**, our UAE-Licensed Accounting & Tax Consultants and chartered accountants specialize in navigating complex UAE tax regulations:
 * **FTA Penalty Relief & Reconsiderations:** Legal preparation of grievance briefs to cancel or waive administrative penalties.
 * **End-to-End Corporate Tax & VAT Filing:** Guaranteed zero-penalty submissions on EmaraTax.
 * **Free Zone 0% Tax Optimization:** Substance audits and Qualifying Income structuring for DMCC, DIFC, Meydan, SHAMS, and IFZA entities.
@@ -2560,7 +2560,7 @@ Under **Federal Decree-Law No. 28 of 2022 on Tax Procedures**, taxable persons h
 2.  The taxpayer has fully settled the principal tax due and has no other outstanding compliance defaults.
 3.  The formal **Reconsideration Request** is submitted in Arabic via EmaraTax within **40 business days** from receiving the penalty assessment notice.
 
-At **Dias Accounting**, our FTA-registered tax agents prepare legally substantiated grievance briefs citing relevant Ministerial Decisions to help clients achieve full or partial penalty cancellations.
+At **Dias Accounting**, our UAE-Licensed Accounting & Tax Consultants prepare legally substantiated grievance briefs citing relevant Ministerial Decisions to help clients achieve full or partial penalty cancellations.
 
 ---
 
@@ -2584,7 +2584,7 @@ Whether you need to submit an urgent late corporate tax return, file an FTA Volu
 
 *   **Zero-Penalty Assessment Review:** Instant audit of your filed return to verify accuracy and claim missed deductions.
 *   **Direct FTA Representation:** Official submission of penalty waiver petitions and audit defense.
-*   **Fixed-Fee Monthly Bookkeeping:** Transparent packages starting from **AED 400/month** to keep your company audit-ready year-round.
+*   **Fixed-Fee Monthly Bookkeeping:** Transparent packages starting from **AED 4,000/year** to keep your company audit-ready year-round.
 
 *Contact Glen Dias and our senior corporate tax advisory desk today on WhatsApp at +971 52 922 6958 or book a confidential consultation.*`,
     date: "October 1, 2026",
@@ -2837,7 +2837,7 @@ Unlike the disclosure form, you do not proactively upload the thick Local File o
     tag: "Transfer Pricing",
     author: {
       name: "Glen Dias",
-      role: "Senior Tax Consultant & FTA Registered Agent",
+      role: "Senior Tax Consultant & UAE-Licensed Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120"
     }
   },
@@ -2852,7 +2852,7 @@ The UAE imposes a standard corporate tax rate of **9%** on taxable income. Howev
 *   **0%** on taxable income up to and including **AED 375,000**.
 *   **9%** on taxable income exceeding **AED 375,000**.
 
-This means that if your business makes AED 400,000 in net taxable profit, you will only pay 9% on the excess amount (AED 25,000), resulting in a tax of just AED 2,250!
+This means that if your business makes AED 4,000/year,000 in net taxable profit, you will only pay 9% on the excess amount (AED 25,000), resulting in a tax of just AED 2,250!
 
 ### 2. What is Small Business Relief (SBR)?
 To foster entrepreneurial growth, the Ministry of Finance introduced Small Business Relief. Under this program, UAE resident taxable persons with gross revenue of **AED 3,000,000 or less** in a tax period can elect to be treated as having "no taxable income." 
@@ -2979,7 +2979,7 @@ With the UAE's new Corporate Tax regulations now in effect, this decision has di
     tag: "Compliance & Penalties",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120"
     },
     keywords: [
@@ -2989,7 +2989,7 @@ With the UAE's new Corporate Tax regulations now in effect, this decision has di
       "Free Zone QFZP mistakes",
       "AED 10,000 late registration penalty UAE",
       "Connected Persons UAE corporate tax",
-      "FTA Registered Tax Agent Dubai"
+      "UAE Accounting & Tax Consultant Dubai"
     ],
     content: `## Executive Overview: Why 2026 FTA Enforcement Demands Precision
 
@@ -3003,7 +3003,7 @@ Below are the **7 most common tax mistakes UAE companies make in 2026**—along 
 One of the costliest misconceptions in the UAE is believing that a Free Zone company (SHAMS, DIFC, DTEC, DMCC, IFZA, or RAKEZ) does not need to register for Corporate Tax. **Every UAE juridical person—Mainland and Free Zone alike—must register on EmaraTax and submit an annual Corporate Tax return**, even when claiming the **0% Qualifying Free Zone Person (QFZP)** rate or **0% Small Business Relief (SBR)**.
 
 ### 2. Missing Designated FTA Registration Windows (AED 10,000 Penalty)
-Under Cabinet Decision No. 75 of 2023, late Corporate Tax registration carries an automatic **AED 10,000 administrative penalty**. Newly incorporated entities must register within 3 months of incorporation. If your company has already incurred a late-registration fine, consult an FTA-Registered Tax Agent immediately to assess eligibility under the FTA's 7-month first-return penalty waiver initiative.
+Under Cabinet Decision No. 75 of 2023, late Corporate Tax registration carries an automatic **AED 10,000 administrative penalty**. Newly incorporated entities must register within 3 months of incorporation. If your company has already incurred a late-registration fine, consult a UAE Accounting & Tax Consultant immediately to assess eligibility under the FTA's 7-month first-return penalty waiver initiative.
 
 ### 3. Commingling Personal Shareholder Finances with Corporate Bank Accounts
 Paying personal rent, family travel, or private credit card bills directly from the corporate bank account creates audit exposure and causes legitimate commercial expenses to be disallowed. Maintain strict separation between shareholder drawings, director salaries, and corporate operating expenses backed by valid UAE tax invoices.
@@ -3024,7 +3024,7 @@ Both the UAE Commercial Companies Law and Tax Procedures Law mandate retaining p
 
 ### Protect Your Business Before Your Next EmaraTax Deadline
 
-Want to verify your exact 2026 UAE Corporate Tax, Small Business Relief (0% up to AED 3M), and 5% VAT position? Try our free [2026 UAE Corporate Tax & 5% VAT Calculator](/uae-tax-planner) or explore our transparent [fixed-fee monthly IFRS accounting and tax packages from AED 400/month](/pricing).`
+Want to verify your exact 2026 UAE Corporate Tax, Small Business Relief (0% up to AED 3M), and 5% VAT position? Try our free [2026 UAE Corporate Tax & 5% VAT Calculator](/uae-tax-planner) or explore our transparent [fixed-fee monthly IFRS accounting and tax packages from AED 4,000/year](/pricing).`
   },
   {
     id: "free-zone-qualifying-income",
@@ -3036,7 +3036,7 @@ Want to verify your exact 2026 UAE Corporate Tax, Small Business Relief (0% up t
     tag: "Free Zone",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120"
     },
     keywords: [
@@ -3078,7 +3078,7 @@ Unlike Mainland companies (where statutory audits apply above AED 50M revenue), 
 Breaching any of the five QFZP criteria revokes your 0% status not only for the current tax year, **but also for the following four (4) consecutive tax periods**—subjecting all taxable profit above AED 375,000 to the standard **9% Mainland Corporate Tax rate** for five full years.
 
 ### Protect Your 0% QFZP Status in 2026
-Run an instant Free Zone De Minimis & 9% vs. 0% check with our free [2026 UAE Corporate Tax Calculator](/uae-tax-planner), review our dedicated [DIFC & DTEC 0% QFZP Tax Planning Hub](/tax-planning-difc), or compare our [fixed-fee IFRS audit-ready retainers starting from AED 400/month](/pricing).`
+Run an instant Free Zone De Minimis & 9% vs. 0% check with our free [2026 UAE Corporate Tax Calculator](/uae-tax-planner), review our dedicated [DIFC & DTEC 0% QFZP Tax Planning Hub](/tax-planning-difc), or compare our [fixed-fee IFRS audit-ready retainers starting from AED 4,000/year](/pricing).`
   },
   {
     id: "claim-small-business-relief",
@@ -3090,7 +3090,7 @@ Run an instant Free Zone De Minimis & 9% vs. 0% check with our free [2026 UAE Co
     tag: "Corporate Tax",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120"
     },
     keywords: [
@@ -3099,7 +3099,7 @@ Run an instant Free Zone De Minimis & 9% vs. 0% check with our free [2026 UAE Co
       "0% UAE Corporate Tax AED 3 million",
       "Ministerial Decision 73 of 2023",
       "Article 21 UAE Corporate Tax Law",
-      "FTA Registered Tax Agent Dubai"
+      "UAE Accounting & Tax Consultant Dubai"
     ],
     content: `## Executive Overview: Legal 0% Corporate Tax for UAE SMEs Up to AED 3,000,000
 
@@ -3131,7 +3131,7 @@ To qualify for 0% SBR in a given tax period, your business must meet every condi
 ---
 
 ### Check Your 2026 SBR Eligibility in 60 Seconds
-Model your exact 0% SBR vs. 9% Corporate Tax outcome with our free [2026 UAE Corporate Tax & 5% VAT Calculator](/uae-tax-planner), explore our [Small Business Relief Hub](/small-business-tax-relief), or review our [fixed-fee monthly IFRS accounting and EmaraTax filing packages from AED 400/month](/pricing).`
+Model your exact 0% SBR vs. 9% Corporate Tax outcome with our free [2026 UAE Corporate Tax & 5% VAT Calculator](/uae-tax-planner), explore our [Small Business Relief Hub](/small-business-tax-relief), or review our [fixed-fee monthly IFRS accounting and EmaraTax filing packages from AED 4,000/year](/pricing).`
   }
 ];
 

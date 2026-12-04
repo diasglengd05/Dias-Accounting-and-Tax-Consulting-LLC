@@ -209,7 +209,7 @@ export const VatPlannerPage: React.FC<VatPlannerPageProps> = ({
         { value: "28th Day", label: "Post-Period Filing Deadline" },
       ]}
       tocItems={TOC_ITEMS}
-      guidancePrompt="Want an FTA-registered agent to audit your supplier tax invoices and prepare your next Form VAT 201?"
+      guidancePrompt="Want a UAE-Licensed Tax Consultant to audit your supplier tax invoices and prepare your next Form VAT 201?"
       closingCta={{
         eyebrow: "FTA Form 201 & Audit Defense",
         title: "Eliminate UAE VAT Filing Errors & Penalties",
@@ -492,7 +492,7 @@ export const VatPlannerPage: React.FC<VatPlannerPageProps> = ({
             Request a Certified Form 201 VAT Review
           </h2>
           <p className="text-sm sm:text-base text-[#475569] leading-[1.65] max-w-[68ch]">
-            Share your contact details for an FTA-registered review of your invoice formatting, input VAT eligibility, and upcoming Form 201 submission.
+            Share your contact details for a UAE-licensed review of your invoice formatting, input VAT eligibility, and upcoming Form 201 submission.
           </p>
         </div>
 

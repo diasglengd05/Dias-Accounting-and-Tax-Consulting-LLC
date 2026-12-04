@@ -141,7 +141,7 @@ export async function generateCompliancePlaybookPdf(recipient: PlaybookRecipient
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
   doc.setTextColor(180, 190, 205);
-  doc.text("FTA Registered Consultants | Dubai, United Arab Emirates | +971 52 922 6958", pageWidth / 2, 274, { align: "center" });
+  doc.text("UAE-Licensed Consultants | Dubai, United Arab Emirates | +971 52 922 6958", pageWidth / 2, 274, { align: "center" });
 
   // ==========================================
   // PAGE 2: CORPORATE TAX & DEADLINES

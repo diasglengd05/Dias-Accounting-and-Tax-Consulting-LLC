@@ -223,7 +223,7 @@ export const SeoEngineDashboardModal: React.FC<SeoEngineDashboardModalProps> = (
     setIsGeneratingPage(true);
     setGeneratedOutput("");
 
-    const promptText = `Write a highly authoritative, SEO-optimized landing page in HTML format for ${financialService} specifically targeting businesses in ${targetLocation}. Include a professional title, meta description, a section on local compliance, and references to UAE tax laws like Federal Decree-Law No. 47 of 2022 on Corporate Tax and Federal Decree-Law No. 8 of 2017 on VAT. Make the content reflect the expertise of Glen Dias (FTA Registered Tax Agent at Dias Accounting & Tax Consulting LLC). Also generate complete Schema.org JSON-LD structured data for Google Search.`;
+    const promptText = `Write a highly authoritative, SEO-optimized landing page in HTML format for ${financialService} specifically targeting businesses in ${targetLocation}. Include a professional title, meta description, a section on local compliance, and references to UAE tax laws like Federal Decree-Law No. 47 of 2022 on Corporate Tax and Federal Decree-Law No. 8 of 2017 on VAT. Make the content reflect the expertise of Glen Dias (UAE Accounting & Tax Consultant at Dias Accounting & Tax Consulting LLC). Also generate complete Schema.org JSON-LD structured data for Google Search.`;
 
     try {
       if (useServerKey) {
@@ -538,7 +538,7 @@ export const SeoEngineDashboardModal: React.FC<SeoEngineDashboardModalProps> = (
                       Draft New Article for Queue
                     </h4>
                     <span className="text-[11px] text-slate-400">
-                      Auto-assigned to Glen Dias (FTA Tax Agent)
+                      Auto-assigned to Glen Dias (UAE Accounting & Tax Consultant)
                     </span>
                   </div>
 

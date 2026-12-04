@@ -105,12 +105,12 @@ export const CorporateTaxSavingsPage: React.FC<CorporateTaxSavingsPageProps> = (
         { value: "9 Months", label: "EmaraTax Filing Window" },
       ]}
       tocItems={TOC_ITEMS}
-      guidancePrompt="Need a senior FTA-registered review of your trial balance, SBR election, or Free Zone QFZP status?"
+      guidancePrompt="Need a senior UAE-licensed review of your trial balance, SBR election, or Free Zone QFZP status?"
       closingCta={{
         eyebrow: "Partner-Led UAE Tax Strategy",
         title: "Lock In Your 2026 Corporate Tax Position",
         description:
-          "Book a confidential assessment with Glen Dias, FTA-Registered Tax Agent, covering trial balance adjustments, SBR elections, and Transfer Pricing. Fixed-fee retainers from AED 400/month.",
+          "Book a confidential assessment with Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant), covering trial balance adjustments, SBR elections, and Transfer Pricing. Fixed-fee retainers from AED 4,000/year.",
         ctaLabel: "Book Free Consultation",
       }}
       onNavigate={onNavigate}
@@ -230,7 +230,7 @@ export const CorporateTaxSavingsPage: React.FC<CorporateTaxSavingsPageProps> = (
             Verified UAE Tax Savings &amp; Penalty Protection
           </h2>
           <p className="text-sm sm:text-base text-[#475569] leading-[1.65] max-w-[68ch]">
-            Representative compliance engagements led by our FTA-registered team across Dubai Mainland, SHAMS, and DMCC.
+            Representative compliance engagements led by our UAE-licensed team across Dubai Mainland, SHAMS, and DMCC.
           </p>
         </div>
 

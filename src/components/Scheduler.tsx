@@ -816,7 +816,7 @@ export default function Scheduler({ preselectedService = "" }: SchedulerProps) {
                     </span>
                   </h3>
                   <p className="text-[11px] text-slate-300 font-mono">
-                    Dias Tax Practice • Glen Dias (FTA Registered Tax Agent)
+                    Dias Tax Practice • Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant)
                   </p>
                 </div>
               </div>

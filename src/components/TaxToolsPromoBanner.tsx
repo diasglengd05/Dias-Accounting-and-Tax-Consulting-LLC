@@ -61,7 +61,7 @@ export const TaxToolsPromoBanner: React.FC<TaxToolsPromoBannerProps> = ({ onNavi
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-3">
                 <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#dec18c]">
-                  TRANSPARENT FIXED FEES · FROM AED 400/MONTH
+                  TRANSPARENT FIXED FEES · FROM AED 4,000/year
                 </span>
                 <span className="w-9 h-9 rounded-xl bg-[#070d19] border border-[#c5a059]/45 flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-4 h-4 text-[#c5a059]" />
@@ -72,12 +72,12 @@ export const TaxToolsPromoBanner: React.FC<TaxToolsPromoBannerProps> = ({ onNavi
               </h2>
               <p className="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">
                 Dedicated chartered accountant, IFRS books, quarterly 5% VAT 201 &amp; annual EmaraTax Corporate Tax
-                filing. From AED 400/month with zero hidden hourly fees.
+                filing. From AED 4,000/year with zero hidden hourly fees.
               </p>
             </div>
 
             <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-display font-bold text-[#c5a059] group-hover:text-[#dec18c]">
-              <span>Explore Packages (From AED 400/month)</span>
+              <span>Explore Packages (From AED 4,000/year)</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </div>
           </a>

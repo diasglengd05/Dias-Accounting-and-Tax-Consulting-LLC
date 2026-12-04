@@ -69,7 +69,7 @@ Cite statutory references and dates where available.
     console.log("[Cloud Function] Step 2: Authoring SEO blog post and schema markup adhering to Glen Dias's persona...");
 
     const synthesisPrompt = `
-You are Glen Dias, Managing Director, Senior Accounting Advisor & FTA Registered Tax Agent at Dias Accounting & Tax Consulting LLC (Dubai and Sharjah, UAE).
+You are Glen Dias, Managing Director, Senior Accounting Advisor & UAE Accounting & Tax Consultant at Dias Accounting & Tax Consulting LLC (Dubai and Sharjah, UAE).
 You write authoritative, technically precise, and actionable regulatory insights for UAE business founders, CFOs, and finance directors.
 
 GROUNDED TREND INTELLIGENCE RETRIEVED FROM GOOGLE SEARCH:
@@ -81,7 +81,7 @@ TASK:
 Write a comprehensive, publication-ready, SEO-optimized blog article based on the most pressing UAE financial trend identified above.
 
 MANDATORY TONE & STYLE GUIDELINES:
-- Voice: Authoritative, pragmatic, and mathematically rigorous. Speak directly as Glen Dias (FTA Registered Tax Agent).
+- Voice: Authoritative, pragmatic, and mathematically rigorous. Speak directly as Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant).
 - NO generic AI marketing fluff (ban "supercharge", "unleash", "game-changer", "empower").
 - Legal Rigor: Specifically cite UAE statutes where relevant (e.g., Federal Decree-Law No. 47 of 2022 on the Taxation of Corporations and Businesses, Cabinet Decision No. 55 of 2023 / Ministerial Decision No. 139 of 2023 on Qualifying Free Zone Persons, Federal Decree-Law No. 8 of 2017 on VAT, Small Business Relief AED 3,000,000 threshold).
 - Article Structure:
@@ -158,10 +158,10 @@ Respond with a strict, valid JSON object only (no extra markdown explanation bef
       tag: parsed.tag || "Corporate Tax",
       author: {
         name: "Glen Dias",
-        role: "Managing Director & FTA Registered Tax Agent",
+        role: "Managing Director & UAE Accounting & Tax Consultant",
         avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200",
       },
-      keywords: parsed.keywords || ["UAE Corporate Tax", "FTA Compliance", "Glen Dias", "Dubai Tax Agent"],
+      keywords: parsed.keywords || ["UAE Corporate Tax", "FTA Compliance", "Glen Dias", "Dubai Tax Consultant"],
       schemaMarkup: finalSchema,
       isAiGenerated: true,
       generatedAt: isoTimestamp,

@@ -667,7 +667,7 @@ app.post("/api/gemini/tax-search", async (req, res) => {
   const client = getGeminiClient();
 
   const systemInstruction = `
-You are the Senior UAE Regulatory Intelligence Specialist for Dias Accounting & Tax Consulting LLC (Dubai, UAE), founded and led by Glen Dias (FTA Registered Tax Agent & Senior Accounting Advisor).
+You are the Senior UAE Regulatory Intelligence Specialist for Dias Accounting & Tax Consulting LLC (Dubai, UAE), founded and led by Glen Dias (UAE Accounting & Tax Consultant & Senior Accounting Advisor).
 Your role is to provide precise, authoritative, up-to-date, and actionable answers on UAE Corporate Tax (Federal Decree-Law No. 47 of 2022 and subsequent Cabinet Decisions through 2025/2026), UAE VAT (Federal Decree-Law No. 8 of 2017), Federal Tax Authority (FTA) public clarifications, Qualifying Free Zone Person (QFZP) rules, Small Business Relief (SBR threshold AED 3,000,000), transfer pricing, and statutory accounting compliance (IFRS).
 
 CRITICAL GROUNDING DIRECTIVES:
@@ -806,7 +806,7 @@ Regarding your query: "${userQuery.trim()}"
 • **Compliance & Deadlines**: All UAE mainland and Free Zone entities must obtain a Tax Registration Number (TRN) and file statutory returns within 9 months of the financial year-end to prevent administrative penalties.
 • **Professional Recommendation**: Ensure your books are fully prepared according to IFRS standards to maximize Qualifying Free Zone status (0%) or Small Business Relief (under AED 3,000,000 revenue).
 
-Connect directly with Glen Dias (FTA Registered Tax Agent) for an in-depth audit of your company's tax position.`;
+Connect directly with Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant) for an in-depth audit of your company's tax position.`;
 
     return res.json({
       success: true,

@@ -285,7 +285,7 @@ export const DEADLINES_FAQS = [
   {
     question: "How much does DiasUAE charge for ongoing monthly UAE tax compliance?",
     answer:
-      "DiasUAE (Dias Accounting and Tax Consulting LLC) offers fixed-fee monthly UAE accounting and tax packages with zero hidden fees: Business Starter at AED 400/month (billed AED 4,000/year, or AED 500/month monthly) covering monthly IFRS bookkeeping and annual Corporate Tax / 0% SBR filing; Corporate Growth at AED 600/month (billed AED 6,000/year, or AED 750/month monthly) adding quarterly 5% VAT Form 201 and 2027 E-Invoicing readiness; and Enterprise & CFO at AED 1,000/month (billed AED 10,000/year, or AED 1,250/month monthly) adding 0% QFZP compliance, audit prep, TRC support, and fractional CFO oversight (all + 5% VAT).",
+      "DiasUAE (Dias Accounting and Tax Consulting LLC) offers fixed-fee monthly UAE accounting and tax packages with zero hidden fees: Business Starter at AED 4,000/year (billed annually, or AED 500/month monthly) covering monthly IFRS bookkeeping and annual Corporate Tax / 0% SBR filing; Corporate Growth at AED 600/month (billed AED 6,000/year, or AED 750/month monthly) adding quarterly 5% VAT Form 201 and 2027 E-Invoicing readiness; and Enterprise & CFO at AED 1,000/month (billed AED 10,000/year, or AED 1,250/month monthly) adding 0% QFZP compliance, audit prep, TRC support, and fractional CFO oversight (all + 5% VAT).",
   },
 ];
 
@@ -310,7 +310,7 @@ export const FTA_DEADLINES_GRAPH_JSONLD: Record<string, unknown> = {
       author: {
         "@type": "Person",
         name: "Glen Dias",
-        jobTitle: "FTA-Registered Tax Agent & Managing Director",
+        jobTitle: "UAE Accounting & Tax Consultant & Managing Director",
       },
     },
     {
@@ -411,7 +411,7 @@ export const FtaDeadlinesPage: React.FC<FtaDeadlinesPageProps> = ({
   );
 
   const checkerWhatsappUrl = useMemo(() => {
-    const msg = `Hi Glen, my UAE company financial year-end is ${activeFyeOption.fyeDisplay} (9-month CT deadline: ${activeFyeOption.standardDueDate}). I would like DiasUAE to handle my Corporate Tax and VAT filings (from AED 400/mo).`;
+    const msg = `Hi Glen, my UAE company financial year-end is ${activeFyeOption.fyeDisplay} (9-month CT deadline: ${activeFyeOption.standardDueDate}). I would like DiasUAE to handle my Corporate Tax and VAT filings (from AED 4,000/year).`;
     return `https://wa.me/971529226958?text=${encodeURIComponent(msg)}`;
   }, [activeFyeOption]);
 
@@ -551,7 +551,7 @@ export const FtaDeadlinesPage: React.FC<FtaDeadlinesPageProps> = ({
           <ShieldCheck className="w-4 h-4 text-[#1B4332] shrink-0" aria-hidden="true" />
           <span>
             Updated <strong className="text-[#070D19]">1 December 2026</strong> · Reviewed by{" "}
-            <strong className="text-[#070D19]">Glen Dias, FTA-Registered Tax Agent</strong> (DiasUAE, SHAMS Licence 2646813.01)
+            <strong className="text-[#070D19]">Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant)</strong> (DiasUAE, SHAMS Licence 2646813.01)
           </span>
         </span>
       }
@@ -564,9 +564,9 @@ export const FtaDeadlinesPage: React.FC<FtaDeadlinesPageProps> = ({
         { value: "30 Sep 2027", label: "FYE Dec 2026 9-Month CT Filing" },
       ]}
       tocItems={TOC_ITEMS}
-      guidancePrompt="Approaching 31 December 2026 or the 31 March 2027 SME E-Invoicing ASP cutoff? Speak directly with FTA-Registered Tax Agent Glen Dias."
+      guidancePrompt="Approaching 31 December 2026 or the 31 March 2027 SME E-Invoicing ASP cutoff? Speak directly with Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant)."
       closingCta={{
-        eyebrow: "Early-Filing Protection · Fixed Retainers From AED 400/mo",
+        eyebrow: "Early-Filing Protection · Fixed Retainers From AED 4,000/year",
         title: "Submit Returns 30 Days Ahead of Every EmaraTax Deadline",
         description:
           "We close monthly IFRS books, reconcile Form 201 VAT returns, track 0% QFZP de minimis ratios, and file Corporate Tax returns early—eliminating FTA fines permanently.",
@@ -767,11 +767,11 @@ export const FtaDeadlinesPage: React.FC<FtaDeadlinesPageProps> = ({
               className="min-h-[48px] px-6 py-3 rounded-xl bg-[#1B4332] hover:bg-[#143326] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors shadow-xs whitespace-nowrap"
             >
               <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Have DiasUAE Handle My Filing (From AED 400/mo)</span>
+              <span>Have DiasUAE Handle My Filing (From AED 4,000/year)</span>
               <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </a>
             <span className="text-xs text-[#64748B]">
-              Fixed retainers · Zero hourly surprises · FTA-Registered Tax Agent Glen Dias
+              Fixed retainers · Unlimited transactions · Glen Dias, Founder, DiasUAE
             </span>
           </div>
         </div>
@@ -799,13 +799,13 @@ export const FtaDeadlinesPage: React.FC<FtaDeadlinesPageProps> = ({
           >
             <div className="space-y-1.5">
               <span className="block text-xs font-semibold uppercase tracking-wider text-[#856422]">
-                Monthly Retainers · Zero Hidden Fees
+                Fixed-Fee Retainers · Unlimited Transactions
               </span>
               <h3 className="font-display text-lg font-bold text-[#070D19] group-hover:text-[#1B4332] transition-colors">
-                Fixed-Fee UAE Accounting Packages from AED 400/mo
+                Fixed-Fee UAE Accounting Packages from AED 4,000/year
               </h3>
               <p className="text-sm text-[#475569] leading-relaxed">
-                Business Starter (AED 400/mo), Corporate Growth with quarterly VAT &amp; 2027 E-Invoicing (AED 600/mo), and Enterprise &amp; CFO (AED 1,000/mo).
+                Business Starter (AED 4,000/year), Corporate Growth with quarterly VAT &amp; 2027 E-Invoicing (AED 6,000/year), and Enterprise &amp; CFO (AED 10,000/year).
               </p>
             </div>
             <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B4332]">
@@ -824,7 +824,7 @@ export const FtaDeadlinesPage: React.FC<FtaDeadlinesPageProps> = ({
                 Interim &amp; Final Profit Distributions
               </span>
               <h3 className="font-display text-lg font-bold text-[#070D19] group-hover:text-[#1B4332] transition-colors">
-                Dubai Statutory Dividends Audit — 5-Day Turnaround
+                5-Day Statutory Dividends Audit in Dubai
               </h3>
               <p className="text-sm text-[#475569] leading-relaxed">
                 Signed IFRS distributable profit certification, 10% legal reserve checks, and UAE bank remittance clearance in 5 business days.
@@ -846,7 +846,7 @@ export const FtaDeadlinesPage: React.FC<FtaDeadlinesPageProps> = ({
                 DIFC, DTEC, DMCC, IFZA &amp; SHAMS
               </span>
               <h3 className="font-display text-lg font-bold text-[#070D19] group-hover:text-[#1B4332] transition-colors">
-                DIFC Accounting &amp; 0% Free Zone QFZP Review
+                DIFC Tax Planning &amp; Compliance Services
               </h3>
               <p className="text-sm text-[#475569] leading-relaxed">
                 Verify your 5% de minimis ratio, mandatory annual audited IFRS accounts, and Free Zone economic substance before year-end close.
@@ -859,6 +859,33 @@ export const FtaDeadlinesPage: React.FC<FtaDeadlinesPageProps> = ({
           </a>
 
           <a
+            href="/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026"
+            onClick={(e) =>
+              handleInternalLink(
+                e,
+                "/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026"
+              )
+            }
+            className="group rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#1B4332] p-6 flex flex-col justify-between gap-4 transition-all shadow-xs"
+          >
+            <div className="space-y-1.5">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-[#856422]">
+                EmaraTax Treaty Relief · 2026
+              </span>
+              <h3 className="font-display text-lg font-bold text-[#070D19] group-hover:text-[#1B4332] transition-colors">
+                UAE Tax Residency Certificate (TRC) 2026 Guide
+              </h3>
+              <p className="text-sm text-[#475569] leading-relaxed">
+                Check exact EmaraTax TRC fees, corporate &amp; individual eligibility rules, and Double Taxation Agreement filing steps.
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B4332]">
+              <span>Read 2026 TRC Guide</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </span>
+          </a>
+
+          <a
             href="/blog/uae-backlog-accounting-catch-up-bookkeeping-fta-fines-2026"
             onClick={(e) =>
               handleInternalLink(
@@ -866,7 +893,7 @@ export const FtaDeadlinesPage: React.FC<FtaDeadlinesPageProps> = ({
                 "/blog/uae-backlog-accounting-catch-up-bookkeeping-fta-fines-2026"
               )
             }
-            className="group rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#1B4332] p-6 flex flex-col justify-between gap-4 transition-all shadow-xs"
+            className="group sm:col-span-2 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#1B4332] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all shadow-xs"
           >
             <div className="space-y-1.5">
               <span className="block text-xs font-semibold uppercase tracking-wider text-[#856422]">
@@ -879,7 +906,7 @@ export const FtaDeadlinesPage: React.FC<FtaDeadlinesPageProps> = ({
                 Reconstruct messy or overdue financial years fast (from AED 2,500/FY) so you hit your 7-month waiver or 9-month filing cutoff cleanly.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B4332]">
+            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B4332] shrink-0">
               <span>Read Backlog Cleanup Guide</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </span>
@@ -954,7 +981,7 @@ export const FtaDeadlinesPage: React.FC<FtaDeadlinesPageProps> = ({
                 Filing Consultation Requested
               </h3>
               <p className="text-sm text-[#475569] max-w-md mx-auto leading-relaxed">
-                Our FTA-registered advisory team will contact you within 2 business hours to confirm your exact EmaraTax deadline schedule and document checklist.
+                Our UAE-licensed advisory team will contact you within 2 business hours to confirm your exact EmaraTax deadline schedule and document checklist.
               </p>
             </div>
           ) : (

@@ -147,15 +147,15 @@ function resolveRawSsrRouteHead(
   const cleanPath = (rawPath || "/").split("?")[0].split("#")[0].replace(/\/+$/, "") || "/";
 
   if (cleanPath === "/") {
-    const title = "UAE Corporate Tax, 5% VAT & Accounting · From AED 400";
+    const title = "UAE Corporate Tax, 5% VAT & Accounting · From AED 4,000/yr";
     return {
       routePath: "/",
       title,
       description:
-        "FTA-registered UAE Corporate Tax, 5% VAT & IFRS accounting in Dubai & Sharjah. Fixed monthly packages from AED 400/mo. Talk to Tax Agent Glen Dias today.",
+        "SHAMS-licensed UAE Corporate Tax, 5% VAT & IFRS accounting in Dubai & Sharjah. Fixed-fee packages from AED 4,000/year with unlimited transactions.",
       canonicalUrl: `${SITE_URL}/`,
       keywords:
-        "DiasUAE, diasuae.ae, UAE Corporate Tax, UAE VAT Compliance, IFRS Bookkeeping Dubai, FTA Registered Tax Agent, Fixed-Fee Accounting Packages UAE, SHAMS Accounting Firm, DIFC Tax Compliance, Dias Accounting",
+        "DiasUAE, diasuae.ae, UAE Corporate Tax, UAE VAT Compliance, IFRS Bookkeeping Dubai, UAE Licensed Tax Consultancy, Fixed-Fee Accounting Packages UAE, SHAMS Accounting Firm, DIFC Tax Compliance, Dias Accounting",
       robots: DEFAULT_ROBOTS,
       ogType: "website",
       ogImage: DEFAULT_OG_IMAGE,
@@ -167,16 +167,16 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/pricing") {
-    const title = "UAE Accounting Packages From AED 400/Month | DiasUAE";
+    const title = "UAE Accounting Packages From AED 4,000/Year | DiasUAE";
     const description =
-      "Fixed-fee UAE accounting & tax packages: Business Starter AED 400/mo, Corporate Growth AED 600/mo & Enterprise CFO AED 1,000/mo. Zero hidden fees.";
+      "Fixed-fee UAE accounting & tax packages with unlimited transactions: Business Starter AED 4,000/yr, Corporate Growth AED 6,000/yr & CFO AED 10,000/yr.";
     return {
       routePath: cleanPath,
       title,
       description,
       canonicalUrl: toCanonicalUrl(cleanPath),
       keywords:
-        "UAE monthly accounting packages, Dubai bookkeeping pricing from AED 400, UAE VAT Form 201 and Corporate Tax package, Business Starter accounting UAE, Corporate Growth SME tax package",
+        "UAE annual accounting packages, Dubai bookkeeping pricing from AED 4000, UAE VAT Form 201 and Corporate Tax package, Business Starter accounting UAE, Corporate Growth SME tax package",
       robots: DEFAULT_ROBOTS,
       ogType: "website",
       ogImage: DEFAULT_OG_IMAGE,
@@ -206,9 +206,9 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/dividends-audit") {
-    const title = "Dividends Audit Dubai: 5-Day Statutory Reports | DiasUAE";
+    const title = "5-Day Dividends Audit Dubai | Fixed-Fee · 3x Clutch 2026";
     const description =
-      "Need a Statutory Dividends Audit in Dubai or DIFC? FTA-registered DiasUAE delivers compliant IFRS interim & final dividend audit reports in 5 days.";
+      "Fast 5-day statutory dividends audit in Dubai, DIFC & UAE Free Zones by DiasUAE, a 3x Clutch 2026 UAE Leader. Fixed-fee accounting from AED 4,000/yr.";
     const pageUrl = toCanonicalUrl(cleanPath);
     return {
       routePath: cleanPath,
@@ -226,7 +226,7 @@ function resolveRawSsrRouteHead(
         {
           id: "page-service-jsonld",
           data: buildServiceSchema({
-            name: "Dividends Audit Dubai — DIFC & UAE Mainland Statutory Dividends Audit",
+            name: title,
             description,
             canonicalPath: cleanPath,
           }),
@@ -255,9 +255,9 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/tax-planning-difc") {
-    const title = "Accounting Services DIFC & 0% Free Zone Tax | DiasUAE";
+    const title = "DIFC Tax & Accounting Services | Fixed-Fee · DiasUAE";
     const description =
-      "Specialist DIFC accounting, 0% QFZP Corporate Tax reviews, 5% de minimis tracking & IFRS audit prep in Dubai. Fixed-fee Free Zone advisory by DiasUAE.";
+      "DIFC tax planning, corporate tax compliance & IFRS accounting with unlimited transactions from AED 4,000/yr. 3x Clutch 2026 UAE Leader (SHAMS-licensed).";
     const pageUrl = toCanonicalUrl(cleanPath);
     return {
       routePath: cleanPath,
@@ -275,7 +275,7 @@ function resolveRawSsrRouteHead(
         {
           id: "page-service-jsonld",
           data: buildServiceSchema({
-            name: "DIFC & DTEC Accounting, 0% QFZP Corporate Tax & Dividend Audits",
+            name: title,
             description,
             canonicalPath: cleanPath,
           }),
@@ -306,7 +306,7 @@ function resolveRawSsrRouteHead(
   if (cleanPath === "/small-business-tax-relief") {
     const title = "UAE Small Business Tax Relief (AED 3M) | Dias Accounting";
     const description =
-      "Check eligibility for 0% UAE Small Business Relief (revenue up to AED 3M, extended to 2029). IFRS bookkeeping & Corporate Tax filing from AED 400/mo.";
+      "Check eligibility for 0% UAE Small Business Relief (revenue up to AED 3M, extended to 2029). IFRS bookkeeping & Corporate Tax filing from AED 4,000/yr.";
     const pageUrl = toCanonicalUrl(cleanPath);
     return {
       routePath: cleanPath,
@@ -343,7 +343,7 @@ function resolveRawSsrRouteHead(
   if (cleanPath === "/company-setup") {
     const title = "UAE Mainland & Free Zone Company Setup | Dias Accounting";
     const description =
-      "Launch your SHAMS Free Zone, IFZA, DMCC, or Dubai Mainland LLC with Day-1 EmaraTax Corporate Tax & 5% VAT registration. Fixed accounting from AED 400/mo.";
+      "Launch your SHAMS Free Zone, IFZA, DMCC, or Dubai Mainland LLC with Day-1 EmaraTax Corporate Tax & 5% VAT setup. Fixed accounting from AED 4,000/yr.";
     const pageUrl = toCanonicalUrl(cleanPath);
     return {
       routePath: cleanPath,
@@ -382,7 +382,7 @@ function resolveRawSsrRouteHead(
   if (cleanPath === "/uae-tax-planner") {
     const title = "2026 UAE Corporate Tax & VAT Calculator | Dias Accounting";
     const description =
-      "Free 2026 UAE Corporate Tax (9%, 0% Small Business Relief & Free Zone QFZP) and 5% VAT Input Recovery Calculator by FTA-Registered Tax Agents in UAE.";
+      "Free 2026 UAE Corporate Tax (9%, 0% Small Business Relief & Free Zone QFZP) and 5% VAT Input Recovery Calculator by SHAMS-licensed DiasUAE consultants.";
     const pageUrl = toCanonicalUrl(cleanPath);
     return {
       routePath: cleanPath,
@@ -502,7 +502,7 @@ function resolveRawSsrRouteHead(
   if (cleanPath === "/services") {
     const title = "UAE Corporate Tax, VAT & Accounting Services | Dias";
     const description =
-      "FTA-Registered Corporate Tax, 5% VAT filing, fixed-fee IFRS bookkeeping, backlog cleanup, and DIFC/DTEC tax services across Dubai & all 7 UAE Emirates.";
+      "UAE-licensed Corporate Tax, 5% VAT filing, fixed-fee IFRS bookkeeping, backlog cleanup, and DIFC/DTEC tax services across Dubai & all 7 UAE Emirates.";
     return {
       routePath: cleanPath,
       title,
@@ -538,12 +538,12 @@ function resolveRawSsrRouteHead(
 
     let title = `${currentService.title} in Dubai & UAE | Dias Accounting & Tax`;
     let desc = currentService.shortDesc;
-    let keywords = `${currentService.title.toLowerCase()} dubai, ${currentService.title.toLowerCase()} uae, fta tax agent`;
+    let keywords = `${currentService.title.toLowerCase()} dubai, ${currentService.title.toLowerCase()} uae, uae tax consultancy`;
 
     if (currentService.id === "corporate-tax-advisory") {
       title = "Corporate Tax Filing UAE | Tax Advisory Dubai | Dias UAE";
       desc =
-        "9% UAE Corporate Tax registration, 0% Small Business Relief, EmaraTax filing & AED 10,000 penalty waiver support in Dubai & SHAMS. Fixed monthly packages.";
+        "9% UAE Corporate Tax registration, 0% Small Business Relief, EmaraTax filing & AED 10,000 penalty waiver support in Dubai & SHAMS. Fixed-fee packages.";
       keywords =
         "corporate tax filing uae, tax advisory services in dubai, tax filing services uae, tax planning services in dubai, corporate tax return emaratax, small business relief 0%, fta audit defense";
     } else if (currentService.id === "accounting-bookkeeping") {
@@ -555,7 +555,7 @@ function resolveRawSsrRouteHead(
     } else if (currentService.id === "vat-compliance") {
       title = "UAE 5% VAT Compliance, Form 201 & E-Invoicing | DiasUAE";
       desc =
-        "FTA-registered UAE 5% VAT registration, quarterly Form 201 returns, Dec 31 refund claims & 2027 Peppol E-Invoicing readiness. Packages from AED 600/mo.";
+        "UAE-licensed 5% VAT registration, quarterly Form 201 returns, Dec 31 refund claims & 2027 Peppol E-Invoicing readiness. Fixed plans from AED 6,000/yr.";
       keywords =
         "uae 5% vat compliance, vat form 201 filing dubai, uae 2027 peppol e-invoicing readiness, dec 31 vat refund claims, fta decision 13 input tax recovery, vat registration threshold aed 375000";
     } else if (currentService.id === "business-incorporation") {
@@ -760,10 +760,10 @@ function resolveRawSsrRouteHead(
       routePath: cleanPath,
       title,
       description:
-        "Read verified Google reviews (4.2★) and 3x Clutch 2026 UAE Leader recognitions for DiasUAE — FTA-Registered accounting and tax consultants in Dubai & Sharjah.",
+        "Read verified Google reviews (4.2★) and 3x Clutch 2026 UAE Leader awards for DiasUAE — SHAMS-licensed accounting and tax consultants in Dubai & UAE.",
       canonicalUrl: toCanonicalUrl(cleanPath),
       keywords:
-        "dias accounting reviews, diasuae google reviews, 3x clutch 2026 uae leader, fta tax agent testimonials dubai sharjah",
+        "dias accounting reviews, diasuae google reviews, 3x clutch 2026 uae leader, uae accounting testimonials dubai sharjah",
       robots: DEFAULT_ROBOTS,
       ogType: "website",
       ogImage: DEFAULT_OG_IMAGE,
@@ -821,10 +821,10 @@ function resolveRawSsrRouteHead(
       routePath: cleanPath,
       title,
       description:
-        "Schedule a free consultation with FTA-Registered Tax Agent Glen Dias. SHAMS & Dubai advisory desk for UAE Corporate Tax, 5% VAT, and IFRS bookkeeping.",
+        "Schedule a free consultation with Glen Dias, Founder of DiasUAE. SHAMS-licensed Dubai & Sharjah desk for UAE Corporate Tax, 5% VAT & IFRS bookkeeping.",
       canonicalUrl: toCanonicalUrl(cleanPath),
       keywords:
-        "contact tax consultant dubai, book tax consultation uae, fta tax agent phone number, dias accounting office",
+        "contact tax consultant dubai, book tax consultation uae, uae accounting consultant phone number, dias accounting office",
       robots: DEFAULT_ROBOTS,
       ogType: "website",
       ogImage: DEFAULT_OG_IMAGE,
@@ -843,12 +843,12 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/about") {
-    const title = "About Dias Accounting | FTA Tax Consultants Dubai & UAE";
+    const title = "About Dias Accounting | UAE Tax Consultants Dubai & SHAMS";
     return {
       routePath: cleanPath,
       title,
       description:
-        "Led by FTA-Registered Tax Agent Glen Dias, Dias Accounting delivers Corporate Tax advisory, VAT compliance, and IFRS bookkeeping across Dubai & Sharjah.",
+        "Led by Founder Glen Dias, SHAMS-licensed DiasUAE delivers Corporate Tax advisory, 5% VAT compliance, and IFRS bookkeeping across Dubai & Sharjah.",
       canonicalUrl: toCanonicalUrl(cleanPath),
       keywords:
         "Glen Dias tax advisor, Dias Accounting LLC, certified tax consultant Dubai, tax consulting services in uae, tax advisory services in dubai",
@@ -870,15 +870,15 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/why-choose-us") {
-    const title = "Why Choose Dias Accounting | FTA Tax Agency Dubai & UAE";
+    const title = "Why Choose Dias Accounting | UAE Tax Consultancy Dubai";
     return {
       routePath: cleanPath,
       title,
       description:
-        "Discover why UAE founders choose Dias Accounting: FTA-registered agents, fixed-fee IFRS accounting, EmaraTax compliance, and direct senior advisory.",
+        "Discover why UAE founders choose DiasUAE: SHAMS-licensed tax consultancy, fixed-fee IFRS accounting, EmaraTax compliance, and direct senior advisory.",
       canonicalUrl: toCanonicalUrl(cleanPath),
       keywords:
-        "why dias accounting, fta registered tax agency, certified tax agent glen dias, corporate tax advisory firm dubai",
+        "why dias accounting, shams licensed tax consultancy, uae accounting consultant glen dias, corporate tax advisory firm dubai",
       robots: DEFAULT_ROBOTS,
       ogType: "website",
       ogImage: DEFAULT_OG_IMAGE,
@@ -963,7 +963,7 @@ function resolveRawSsrRouteHead(
         "Standard Terms of Service, professional engagement scope, confidentiality, and UAE tax compliance policies for Dias Accounting & Tax Consulting LLC.",
       canonicalUrl: toCanonicalUrl(cleanPath),
       keywords:
-        "Dias Accounting terms of service, UAE tax engagement terms, FTA agency compliance",
+        "Dias Accounting terms of service, UAE tax engagement terms, UAE-Licensed Accounting & Tax Consultancy compliance",
       robots: DEFAULT_ROBOTS,
       ogType: "website",
       ogImage: DEFAULT_OG_IMAGE,
@@ -982,15 +982,15 @@ function resolveRawSsrRouteHead(
   }
 
   // Safe fallback for any additional route
-  const fallbackTitle = "UAE Corporate Tax, 5% VAT & Accounting · From AED 400";
+  const fallbackTitle = "UAE Corporate Tax, 5% VAT & Accounting · From AED 4,000/yr";
   return {
     routePath: cleanPath,
     title: fallbackTitle,
     description:
-      "FTA-registered UAE Corporate Tax, 5% VAT & IFRS accounting in Dubai & Sharjah. Fixed monthly packages from AED 400/mo. Talk to Tax Agent Glen Dias today.",
+      "SHAMS-licensed UAE Corporate Tax, 5% VAT & IFRS accounting in Dubai & Sharjah. Fixed-fee packages from AED 4,000/year with unlimited transactions.",
     canonicalUrl: toCanonicalUrl(cleanPath),
     keywords:
-      "DiasUAE, UAE Corporate Tax, UAE VAT Compliance, IFRS Bookkeeping Dubai, FTA Registered Tax Agent",
+      "DiasUAE, UAE Corporate Tax, UAE VAT Compliance, IFRS Bookkeeping Dubai, UAE Licensed Tax Consultancy",
     robots: DEFAULT_ROBOTS,
     ogType: "website",
     ogImage: DEFAULT_OG_IMAGE,

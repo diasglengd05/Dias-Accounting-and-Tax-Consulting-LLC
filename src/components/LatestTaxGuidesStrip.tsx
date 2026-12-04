@@ -68,7 +68,7 @@ export const LatestTaxGuidesStrip: React.FC<LatestTaxGuidesStripProps> = ({
               Latest UAE Tax &amp; Compliance Guides
             </h2>
             <p className="text-[#475569] text-sm sm:text-base leading-relaxed">
-              Practical FTA regulatory playbooks authored by FTA-Registered Tax Agents for Dubai Mainland, DIFC, DTEC, and SHAMS Free Zone founders.
+              Practical FTA regulatory playbooks authored by UAE-Licensed Accounting & Tax Consultants for Dubai Mainland, DIFC, DTEC, and SHAMS Free Zone founders.
             </p>
           </div>
 

@@ -39,7 +39,7 @@ export const PRICING_OFFER_CATALOG_JSONLD = {
   "@id": `${SITE_URL}/pricing#pricing-catalog`,
   name: "Transparent, Fixed-Fee UAE Accounting, VAT & Corporate Tax Packages",
   description:
-    "Predictable retainers and standalone filings with zero surprise hourly billing. Packages start from AED 400/month.",
+    "Predictable retainers and standalone filings with unlimited transactions and zero surprise hourly billing. Packages start from AED 4,000/year.",
   url: `${SITE_URL}/pricing`,
   provider: {
     "@id": BUSINESS_ENTITY.id,
@@ -550,7 +550,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   const headingText = isAr
     ? "باقات محاسبية وضريبية ثابتة وواضحة"
     : headingLevel === "h1"
-      ? "UAE Accounting & Tax Packages From AED 400/Month"
+      ? "UAE Accounting & Tax Packages From AED 4,000/Year"
       : "Transparent, Fixed-Fee Pricing";
 
   return (
@@ -578,8 +578,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           )}
           <p className="text-base sm:text-lg text-[#475569] leading-[1.6] max-w-[60ch] mx-auto">
             {isAr
-              ? "رسوم شهرية أو سنوية واضحة بدون فواتير ساعات مفاجئة. تبدأ باقاتنا من 400 درهم شهرياً."
-              : "Predictable retainers and standalone filings with zero surprise hourly billing. Packages start from AED 400/month."}
+              ? "رسوم سنوية أو شهرية واضحة بمعاملات غير محدودة وبدون فواتير ساعات مفاجئة. تبدأ باقاتنا من 4,000 درهم سنوياً."
+              : "Predictable retainers and standalone filings with unlimited transactions and zero surprise hourly billing. Packages start from AED 4,000/year."}
           </p>
         </div>
 
@@ -745,7 +745,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           <p className="max-w-[65ch] text-center sm:text-left">
             {isAr
               ? "تشمل جميع الباقات معاملات غير محدودة بدون رسوم إضافية مخفية. احجز استشارة مجانية لعرض سعر مكتوب."
-              : "All retainer packages include unlimited transactions with zero hidden overage fees. Request a written quote in minutes."}
+              : "All retainer packages include unlimited transactions with zero hidden fees. Request a written quote in minutes."}
           </p>
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-6 gap-y-2 shrink-0">
             <a

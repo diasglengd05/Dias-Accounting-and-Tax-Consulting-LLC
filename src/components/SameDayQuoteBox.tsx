@@ -10,7 +10,7 @@ export const QUOTE_JURISDICTIONS = [
 ] as const;
 
 export const QUOTE_SERVICES = [
-  "Monthly Accounting from AED 400/mo",
+  "Fixed-Fee Accounting from AED 4,000/year",
   "Dividends Audit",
   "2026 Corporate Tax Filing / Waiver",
   "5% VAT Compliance",
@@ -29,7 +29,7 @@ interface SameDayQuoteBoxProps {
 
 export const SameDayQuoteBox: React.FC<SameDayQuoteBoxProps> = ({
   defaultJurisdiction = "Dubai Mainland",
-  defaultService = "Monthly Accounting from AED 400/mo",
+  defaultService = "Fixed-Fee Accounting from AED 4,000/year",
   idPrefix = "quote",
   className = "",
 }) => {
@@ -42,7 +42,7 @@ export const SameDayQuoteBox: React.FC<SameDayQuoteBoxProps> = ({
     const intro = cleanName
       ? `Hi Dias Accounting, my name is ${cleanName}.`
       : "Hi Dias Accounting,";
-    const message = `${intro} I would like a same-day fixed fee quote and free 15-min Tax Agent review.\n\n• Company Jurisdiction: ${jurisdiction}\n• Service Needed: ${service}\n\nPlease share your fixed-fee proposal.`;
+    const message = `${intro} I would like a same-day fixed fee quote and free 15-min UAE tax consultation.\n\n• Company Jurisdiction: ${jurisdiction}\n• Service Needed: ${service}\n\nPlease share your fixed-fee proposal.`;
     return `https://wa.me/971529226958?text=${encodeURIComponent(message)}`;
   }, [name, jurisdiction, service]);
 
@@ -57,7 +57,7 @@ export const SameDayQuoteBox: React.FC<SameDayQuoteBoxProps> = ({
             aria-hidden="true"
           />
           <h2 className="font-display text-base sm:text-lg font-bold text-[#0D1B2A] tracking-tight">
-            Get a Same-Day Fixed Fee Quote (Free 15-Min Tax Agent Review)
+            Get a Same-Day Fixed Fee Quote (Free 15-Min Tax Consultation)
           </h2>
         </div>
         <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#856422] shrink-0">
@@ -148,7 +148,7 @@ export const SameDayQuoteBox: React.FC<SameDayQuoteBoxProps> = ({
       <div className="mt-4 pt-3.5 border-t border-[#E2E8F0] flex items-center justify-center sm:justify-start gap-2 text-xs text-[#475569]">
         <ShieldCheck className="w-4 h-4 text-[#1B4332] shrink-0" aria-hidden="true" />
         <p className="leading-snug">
-          FTA-Registered Tax Agency · SHAMS Licence 2646813.01 ·{" "}
+          SHAMS-Licensed UAE Accounting &amp; Tax Consultancy · Licence 2646813.01 ·{" "}
           <span className="text-[#856422] font-semibold">3x Clutch 2026 UAE Leader</span> ·{" "}
           <span className="text-[#0D1B2A] font-semibold">4.2 ★ Google Rating (5 Reviews)</span>
         </p>

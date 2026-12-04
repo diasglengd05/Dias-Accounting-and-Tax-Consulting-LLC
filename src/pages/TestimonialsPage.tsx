@@ -51,10 +51,10 @@ export const TestimonialsPage: React.FC<TestimonialsPageProps> = ({
     applyPageSEO({
       title: "Verified Client Reviews & 3x Clutch 2026 Awards | DiasUAE",
       description:
-        "Read verified Google reviews (4.2★) and 3x Clutch 2026 UAE Leader recognitions for DiasUAE — FTA-Registered accounting and tax consultants in Dubai & Sharjah.",
+        "Read verified Google reviews (4.2★) and 3x Clutch 2026 UAE Leader recognitions for DiasUAE — UAE-Licensed accounting and tax consultants in Dubai & Sharjah.",
       canonicalPath: "/testimonials",
       keywords:
-        "dias accounting reviews, diasuae google reviews, 3x clutch 2026 uae leader, fta tax agent testimonials dubai sharjah",
+        "dias accounting reviews, diasuae google reviews, 3x clutch 2026 uae leader, UAE Accounting & Tax Consultant testimonials dubai sharjah",
     });
     upsertJsonLd(
       "page-breadcrumb-jsonld",
@@ -99,7 +99,7 @@ export const TestimonialsPage: React.FC<TestimonialsPageProps> = ({
 
             <div className="text-center max-w-3xl mx-auto space-y-4">
               <div className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
-                <span>FTA-Registered Tax Agency · SHAMS Licence 2646813.01</span>
+                <span>SHAMS-Licensed UAE Accounting & Tax Consultancy · SHAMS Licence 2646813.01</span>
                 <span aria-hidden="true" className="text-slate-300">·</span>
                 <span>3x Clutch 2026 UAE Leader</span>
               </div>
@@ -109,7 +109,7 @@ export const TestimonialsPage: React.FC<TestimonialsPageProps> = ({
               </h1>
 
               <p className="text-base sm:text-lg text-[#475569] leading-[1.65] max-w-[60ch] mx-auto">
-                Transparent, independently verifiable standing across our live Google Business Profile, 3x Clutch 2026 UAE Leader awards, and FTA-registered UAE accounting and tax engagements.
+                Transparent, independently verifiable standing across our live Google Business Profile, 3x Clutch 2026 UAE Leader awards, and UAE-licensed UAE accounting and tax engagements.
               </p>
             </div>
 
@@ -363,8 +363,8 @@ export const TestimonialsPage: React.FC<TestimonialsPageProps> = ({
         {/* 5. Understated Closing CTA Strip */}
         <SectionCTA
           variant="strip"
-          title="Ready for transparent, FTA-registered UAE compliance?"
-          description="Schedule a confidential 15-minute consultation with FTA-Registered Tax Agent Glen Dias to review your accounting, 5% VAT, or 9% Corporate Tax requirements."
+          title="Ready for transparent, UAE-licensed UAE compliance?"
+          description="Schedule a confidential 15-minute consultation with Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant) to review your accounting, 5% VAT, or 9% Corporate Tax requirements."
           ctaLabel="Book Free Consultation"
           onCtaClick={() => onNavigate("/contact")}
         />

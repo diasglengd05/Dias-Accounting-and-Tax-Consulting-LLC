@@ -78,7 +78,7 @@ export interface ServicePageTemplateProps {
 export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
   currentPath,
   breadcrumbName,
-  eyebrow = "FTA-Registered Advisory",
+  eyebrow = "UAE-Licensed Advisory",
   title,
   subtitle,
   metadataStrip,

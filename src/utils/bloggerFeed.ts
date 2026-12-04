@@ -29,7 +29,7 @@ export interface BloggerPost {
 
 const DEFAULT_AUTHOR = {
   name: "Glen Dias",
-  role: "Managing Director & FTA Registered Tax Agent",
+  role: "Managing Director & UAE Accounting & Tax Consultant",
   avatar:
     "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120",
 };
@@ -64,7 +64,7 @@ Below are the **7 most common tax mistakes UAE companies make in 2026**—along 
 One of the costliest misconceptions in the UAE is believing that a Free Zone company (SHAMS, DIFC, DTEC, DMCC, IFZA, or RAKEZ) does not need to register for Corporate Tax. **Every UAE juridical person—Mainland and Free Zone alike—must register on EmaraTax and submit an annual Corporate Tax return**, even when claiming the **0% Qualifying Free Zone Person (QFZP)** rate or **0% Small Business Relief (SBR)**.
 
 ### 2. Missing Designated FTA Registration Windows (AED 10,000 Penalty)
-Under Cabinet Decision No. 75 of 2023, late Corporate Tax registration carries an automatic **AED 10,000 administrative penalty**. Newly incorporated entities must register within 3 months of incorporation. If your company has already incurred a late-registration fine, consult an FTA-Registered Tax Agent immediately to assess eligibility under the FTA's 7-month first-return penalty waiver initiative.
+Under Cabinet Decision No. 75 of 2023, late Corporate Tax registration carries an automatic **AED 10,000 administrative penalty**. Newly incorporated entities must register within 3 months of incorporation. If your company has already incurred a late-registration fine, consult a UAE Accounting & Tax Consultant immediately to assess eligibility under the FTA's 7-month first-return penalty waiver initiative.
 
 ### 3. Commingling Personal Shareholder Finances with Corporate Bank Accounts
 Paying personal rent, family travel, or private credit card bills directly from the corporate bank account creates audit exposure and causes legitimate commercial expenses to be disallowed. Maintain strict separation between shareholder drawings, director salaries, and corporate operating expenses backed by valid UAE tax invoices.
@@ -85,7 +85,7 @@ Both the UAE Commercial Companies Law and Tax Procedures Law mandate retaining p
 
 ### Protect Your Business Before Your Next EmaraTax Deadline
 
-Want to verify your exact 2026 UAE Corporate Tax, Small Business Relief (0% up to AED 3M), and 5% VAT position? Try our free [2026 UAE Corporate Tax & 5% VAT Calculator](/uae-tax-planner) or explore our transparent [fixed-fee monthly IFRS accounting and tax packages from AED 400/month](/pricing).`,
+Want to verify your exact 2026 UAE Corporate Tax, Small Business Relief (0% up to AED 3M), and 5% VAT position? Try our free [2026 UAE Corporate Tax & 5% VAT Calculator](/uae-tax-planner) or explore our transparent [fixed-fee monthly IFRS accounting and tax packages from AED 4,000/year](/pricing).`,
   readTime: "7 min read",
   author: DEFAULT_AUTHOR,
   keywords: [
@@ -95,7 +95,7 @@ Want to verify your exact 2026 UAE Corporate Tax, Small Business Relief (0% up t
     "Free Zone QFZP mistakes",
     "AED 10,000 late registration penalty UAE",
     "Connected Persons UAE corporate tax",
-    "FTA Registered Tax Agent Dubai",
+    "UAE Accounting & Tax Consultant Dubai",
   ],
   isFallback: true,
 };
@@ -259,7 +259,7 @@ function inferPrimaryCategory(categories: string[], title: string): string {
       (c) =>
         !/^diasuae$/i.test(c) &&
         !/^dias accounting$/i.test(c) &&
-        !/^fta tax agent$/i.test(c)
+        !/^UAE Accounting & Tax Consultant$/i.test(c)
     );
     if (preferred) return preferred;
     return categories[0];
@@ -446,7 +446,7 @@ export function parseBloggerFeedEntries(data: unknown): BloggerPost[] {
 
     const summary =
       buildCleanExcerpt(rawHtml, 165) ||
-      `${title} — UAE Corporate Tax, 5% VAT & IFRS compliance briefing by FTA-Registered Tax Agents at DiasUAE.`;
+      `${title} — UAE Corporate Tax, 5% VAT & IFRS compliance briefing by UAE-Licensed Accounting & Tax Consultants at DiasUAE.`;
 
     const featuredImage =
       validateSafeImageUrl(entry?.media$thumbnail?.url) ||
@@ -532,7 +532,7 @@ export function normalizeSnapshotPost(raw: unknown): BloggerPost | null {
   const summary =
     String(item.summary || item.excerpt || "").trim() ||
     buildCleanExcerpt(contentHtml, 165) ||
-    `${title} — UAE Corporate Tax, 5% VAT & IFRS compliance briefing by FTA-Registered Tax Agents at DiasUAE.`;
+    `${title} — UAE Corporate Tax, 5% VAT & IFRS compliance briefing by UAE-Licensed Accounting & Tax Consultants at DiasUAE.`;
 
   const featuredImage = validateSafeImageUrl(
     typeof item.featuredImage === "string"

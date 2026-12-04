@@ -36,9 +36,9 @@ export { DIFC_DTEC_FAQS };
 
 const DIFC_CANONICAL_PATH = "/tax-planning-difc";
 const DIFC_PAGE_URL = `https://diasuae.ae${DIFC_CANONICAL_PATH}`;
-const DIFC_PAGE_TITLE = "Accounting Services DIFC & 0% Free Zone Tax | DiasUAE";
+const DIFC_PAGE_TITLE = "DIFC Tax & Accounting Services | Fixed-Fee · DiasUAE";
 const DIFC_PAGE_DESC =
-  "Specialist DIFC accounting, 0% QFZP Corporate Tax reviews, 5% de minimis tracking & IFRS audit prep in Dubai. Fixed-fee Free Zone advisory by DiasUAE.";
+  "DIFC tax planning, corporate tax compliance & IFRS accounting with unlimited transactions from AED 4,000/yr. 3x Clutch 2026 UAE Leader (SHAMS-licensed).";
 const DIFC_FAQS_HEADING = "DIFC & DTEC Tax Compliance FAQs";
 
 /**
@@ -114,7 +114,7 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
     upsertJsonLd(
       "page-service-jsonld",
       buildServiceSchema({
-        name: "Accounting Services DIFC & 0% Free Zone Tax Advisory",
+        name: DIFC_PAGE_TITLE,
         description: DIFC_PAGE_DESC,
         canonicalPath: DIFC_CANONICAL_PATH,
       })
@@ -343,10 +343,10 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
                     Best DiasUAE Package
                   </td>
                   <td className="px-5 py-4 text-[#475569]">
-                    <strong className="text-[#1B4332] font-semibold">Enterprise &amp; CFO (AED 1,000/mo billed annually)</strong> for 0% QFZP substance, 5% de minimis tracking &amp; statutory audit prep (or Business Starter AED 400/mo for early-stage Free Zone SBR)
+                    <strong className="text-[#1B4332] font-semibold">Enterprise &amp; CFO (AED 10,000/year)</strong> for 0% QFZP substance, 5% de minimis tracking &amp; statutory audit prep (or Business Starter AED 4,000/year for early-stage Free Zone SBR)
                   </td>
                   <td className="px-5 py-4 text-[#475569]">
-                    <strong className="text-[#0D1B2A] font-semibold">Business Starter (AED 400/mo)</strong> for SBR entities under AED 3M, or <strong className="text-[#1B4332] font-semibold">Corporate Growth (AED 600/mo)</strong> for quarterly 5% VAT Form 201 &amp; 9% CT filings
+                    <strong className="text-[#0D1B2A] font-semibold">Business Starter (AED 4,000/year)</strong> for SBR entities under AED 3M, or <strong className="text-[#1B4332] font-semibold">Corporate Growth (AED 6,000/year)</strong> for quarterly 5% VAT Form 201 &amp; 9% CT filings
                   </td>
                 </tr>
               </tbody>
@@ -364,7 +364,7 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
                 }}
                 className="text-[#1B4332] hover:text-[#143326] underline underline-offset-2 font-semibold transition-colors"
               >
-                5-day DIFC &amp; Dubai Statutory Dividends Audit
+                5-Day Statutory Dividends Audit in Dubai
               </a>
               , review our{" "}
               <a
@@ -375,7 +375,7 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
                 }}
                 className="text-[#1B4332] hover:text-[#143326] underline underline-offset-2 font-semibold transition-colors"
               >
-                fixed-fee UAE accounting packages from AED 400/mo
+                fixed-fee UAE accounting packages from AED 4,000/year
               </a>
               , or test your 0% QFZP exposure in the{" "}
               <a
@@ -501,13 +501,13 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
                     DiasUAE Retainer
                   </td>
                   <td className="px-4 py-4 font-semibold text-[#1B4332] whitespace-nowrap">
-                    From AED 400/month
+                    From AED 4,000/year
                   </td>
                   <td className="px-4 py-4 font-semibold text-[#1B4332] whitespace-nowrap">
-                    Enterprise &amp; CFO from AED 1,000/month
+                    Enterprise &amp; CFO from AED 10,000/year
                   </td>
                   <td className="px-4 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
-                    Corporate Growth from AED 600/month
+                    Corporate Growth from AED 6,000/year
                   </td>
                 </tr>
               </tbody>
@@ -539,29 +539,29 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
       currentPath={currentPath}
       breadcrumbName="DIFC & DTEC Accounting & Tax"
       eyebrow="DIFC & DTEC Compliance Practice"
-      title="Accounting Services DIFC & 0% Free Zone Tax Advisory"
+      title="DIFC Tax Planning, Compliance & Accounting Services"
       quickSummary={
         <QuickSummaryBox>
           <strong className="text-[#0D1B2A] font-semibold">
             DiasUAE (Dias Accounting and Tax Consulting LLC)
           </strong>
-          , led by FTA-Registered Tax Agent{" "}
-          <strong className="text-[#856422] font-semibold">Glen Dias</strong> (SHAMS Licence{" "}
-          <span className="tabular-nums">2646813.01</span>) and recognized as a 3x Clutch 2026 UAE Leader, delivers specialist DIFC accounting services, 0% Qualifying Free Zone Person (QFZP) Corporate Tax reviews, 5% de minimis tracking, IFRS audit preparation, and 5-business-day statutory dividend audits. Serving DIFC, DTEC, DMCC, IFZA, SHAMS, and Dubai Mainland, we close books by the 5th business day with fixed monthly retainers starting{" "}
-          <strong className="text-[#0D1B2A] font-semibold">from AED 400/month</strong>.
+          , a SHAMS-Licensed UAE Accounting &amp; Tax Consultancy (Licence{" "}
+          <span className="tabular-nums">2646813.01</span>) led by{" "}
+          <strong className="text-[#856422] font-semibold">Glen Dias</strong>, Founder, DiasUAE (UAE Accounting &amp; Tax Consultant), and recognized as a 3x Clutch 2026 UAE Leader, delivers specialist DIFC tax planning, corporate tax compliance, 0% Qualifying Free Zone Person (QFZP) reviews, 5% de minimis tracking, IFRS audit preparation, and 5-business-day statutory dividend audits. Serving DIFC, DTEC, DMCC, IFZA, SHAMS, and Dubai Mainland, we close books by the 5th business day with fixed-fee retainers and unlimited transactions starting{" "}
+          <strong className="text-[#0D1B2A] font-semibold">from AED 4,000/year</strong>.
         </QuickSummaryBox>
       }
-      subtitle="Specialist DIFC accounting services, 0% Qualifying Free Zone Person (QFZP) Corporate Tax reviews, 5% de minimis monitoring, and IFRS statutory audit preparation for DIFC & DTEC entities."
+      subtitle="Specialist DIFC tax planning, corporate tax compliance, 0% Qualifying Free Zone Person (QFZP) reviews, 5% de minimis monitoring, and IFRS accounting with unlimited transactions for DIFC & DTEC entities."
       metadataStrip={[
         { label: "Qualifying Free Zone Rate", value: "0% QFZP on Qualifying Income" },
         { label: "De Minimis Ceiling", value: "Lower of 5% or AED 5,000,000" },
-        { label: "Monthly Retainers", value: "Fixed Fees From AED 400/month" },
+        { label: "Fixed-Fee Retainers", value: "From AED 4,000/year · Unlimited Txns" },
       ]}
       heroBottomSlot={
         <SameDayQuoteBox
           idPrefix="difc-quote"
           defaultJurisdiction="DIFC"
-          defaultService="Monthly Accounting from AED 400/mo"
+          defaultService="Fixed-Fee Accounting from AED 4,000/year"
         />
       }
       customTopSection={jurisdictionSection}
@@ -649,7 +649,7 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
         law: "Federal Decree-Law No. 47/2022, Cabinet Decision 55/2023 & DIFC Companies Law",
         authority: "FTA EmaraTax, DFSA, DIFC Authority & Dubai Silicon Oasis (DTEC)",
         deadline: "Audited IFRS accounts annually; Corporate Tax return within 9 months of year-end",
-        plan: "Business Starter from AED 400/mo | Enterprise & CFO from AED 1,000/mo",
+        plan: "Business Starter from AED 4,000/year | Enterprise & CFO from AED 10,000/year",
       }}
       faqsHeading={DIFC_FAQS_HEADING}
       customFaqSection={
@@ -665,15 +665,15 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
                 className: "text-[#0D1B2A] font-semibold",
               },
               {
-                phrase: "Business Starter (AED 400/mo)",
+                phrase: "Business Starter (AED 4,000/year)",
                 className: "text-[#1B4332] font-semibold",
               },
               {
-                phrase: "Corporate Growth (AED 600/mo)",
+                phrase: "Corporate Growth (AED 6,000/year)",
                 className: "text-[#1B4332] font-semibold",
               },
               {
-                phrase: "Enterprise & CFO (AED 1,000/mo)",
+                phrase: "Enterprise & CFO (AED 10,000/year)",
                 className: "text-[#1B4332] font-semibold",
               },
             ])}
@@ -699,7 +699,7 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
               }}
               className="text-[#1B4332] hover:text-[#143326] underline underline-offset-2 font-semibold transition-colors"
             >
-              Dubai &amp; DIFC Statutory Dividends Audit
+              5-Day Statutory Dividends Audit in Dubai
             </a>{" "}
             desk.
           </p>
@@ -707,8 +707,8 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
       }
       faqs={DIFC_DTEC_FAQS.slice(1).map((f) => ({ question: f.question, answer: f.answer }))}
       relatedServices={[
-        { label: "Dividends Audit & Certification", path: "/dividends-audit" },
-        { label: "Fixed-Fee Packages From AED 400/mo", path: "/pricing" },
+        { label: "5-Day Statutory Dividends Audit in Dubai", path: "/dividends-audit" },
+        { label: "Fixed-Fee Packages From AED 4,000/year", path: "/pricing" },
         { label: "2026 UAE Tax Calculator", path: "/uae-tax-planner" },
         { label: "Corporate Tax Advisory", path: "/services/corporate-tax-advisory" },
       ]}
@@ -716,7 +716,7 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
         eyebrow: "DIFC & DTEC Specialist Desk",
         title: "Protect Your 0% QFZP Status Before Filing",
         description:
-          "Book a confidential 15-minute review with our FTA-registered tax specialists to verify your De Minimis ratio, IFRS audit readiness, and dividend compliance.",
+          "Book a confidential 15-minute review with our UAE-licensed accounting and tax specialists to verify your De Minimis ratio, IFRS audit readiness, and dividend compliance.",
         ctaLabel: "Book Free Consultation",
       }}
       onNavigate={navigate}

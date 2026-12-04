@@ -469,7 +469,7 @@ Cite official dates and statutory reference numbers where present.
       console.log("[DailyBlogGenerator] Step 2: Synthesizing authoritative blog post with schema markup...");
 
       const synthesisPrompt = `
-You are Glen Dias, Managing Director, Senior Accounting Advisor & FTA Registered Tax Agent at Dias Accounting & Tax Consulting LLC (Dubai and Sharjah, UAE).
+You are Glen Dias, Managing Director, Senior Accounting Advisor & UAE Accounting & Tax Consultant at Dias Accounting & Tax Consulting LLC (Dubai and Sharjah, UAE).
 You write authoritative, technically precise, and actionable regulatory insights for UAE business founders, CFOs, and finance directors.
 
 GROUNDED TREND INTELLIGENCE RETRIEVED FROM GOOGLE SEARCH:
@@ -481,7 +481,7 @@ TASK:
 Write a comprehensive, publication-ready, SEO-optimized blog article based on the most pressing UAE financial trend identified above.
 
 MANDATORY TONE & STYLE GUIDELINES:
-- Voice: Authoritative, pragmatic, and mathematically rigorous. Speak directly as Glen Dias (FTA Registered Tax Agent).
+- Voice: Authoritative, pragmatic, and mathematically rigorous. Speak directly as Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant).
 - NO generic AI marketing fluff or buzzwords (ban "supercharge", "unleash", "game-changer", "empower").
 - Legal Rigor: Specifically cite UAE statutes where relevant (e.g., Federal Decree-Law No. 47 of 2022 on the Taxation of Corporations and Businesses, Cabinet Decision No. 55 of 2023 / Ministerial Decision No. 139 of 2023 on Qualifying Free Zone Persons, Federal Decree-Law No. 8 of 2017 on VAT, Small Business Relief AED 3,000,000 threshold).
 - Article Structure:
@@ -602,10 +602,10 @@ Respond with a strict, valid JSON object only (no extra markdown explanation bef
         tag: parsed.tag || "Corporate Tax",
         author: {
           name: "Glen Dias",
-          role: "Managing Director & FTA Registered Tax Agent",
+          role: "Managing Director & UAE Accounting & Tax Consultant",
           avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200",
         },
-        keywords: parsed.keywords || ["UAE Corporate Tax", "FTA Tax Agent Dubai", "Glen Dias", "UAE VAT"],
+        keywords: parsed.keywords || ["UAE Corporate Tax", "UAE Accounting & Tax Consultant Dubai", "Glen Dias", "UAE VAT"],
         schemaMarkup: finalSchema,
         isAiGenerated: true,
         generatedAt: isoTimestamp,
@@ -863,7 +863,7 @@ function createCuratedFallbackArticle(todayFormatted: string, isoTimestamp: stri
 
 Under **Federal Decree-Law No. 47 of 2022 on the Taxation of Corporations and Businesses**, the Federal Tax Authority (FTA) has commenced rigorous automated audits of corporate tax registrations and return filings. For corporate entities whose financial year matches the calendar year, the 9-month statutory filing deadline requires immediate preparation of audited financial statements, general ledger reconciliations, and related-party disclosure schedules.
 
-As Managing Director and FTA Registered Tax Agent at Dias Accounting & Tax Consulting, I advise our corporate clients that submitting a compliant Corporate Tax return is not merely a bookkeeping submission—it is a legal declaration subject to administrative penalties under **Cabinet Decision No. 75 of 2023**.
+As Managing Director and UAE Accounting & Tax Consultant at Dias Accounting & Tax Consulting, I advise our corporate clients that submitting a compliant Corporate Tax return is not merely a bookkeeping submission—it is a legal declaration subject to administrative penalties under **Cabinet Decision No. 75 of 2023**.
 
 ---
 
@@ -903,7 +903,7 @@ To guarantee seamless compliance before the FTA filing deadline, finance teams m
 1. **Perform Trial Balance Sanitization**: Reconcile bank balances, intercompany loans, and trade receivables against verifiable third-party documentation.
 2. **Review Disallowed Deductions**: Ensure non-deductible expenses (e.g., 50% entertainment expenses under Article 32, penalties, corporate donations to non-qualifying entities) are accurately adjusted in the tax computation.
 3. **Verify Connected Person Remuneration**: Remuneration and compensation paid to company owners, shareholders, and connected persons must reflect arm's-length commercial value under Article 36.
-4. **Finalize EmaraTax User Rights**: Ensure your company's EmaraTax profile is linked to an FTA Registered Tax Agent to avoid portal access lockouts during peak filing traffic.
+4. **Finalize EmaraTax User Rights**: Ensure your company's EmaraTax profile is linked to a UAE Accounting & Tax Consultant to avoid portal access lockouts during peak filing traffic.
 5. **Secure Audited Financial Statements**: Finalize audit sign-offs well in advance of the deadline.
 
 ---
@@ -961,7 +961,7 @@ Contact our advisory desk directly at **+971 52 922 6958** or email **info@diasu
     tag: "Corporate Tax",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200",
     },
     keywords: [
@@ -969,7 +969,7 @@ Contact our advisory desk directly at **+971 52 922 6958** or email **info@diasu
       "FTA Small Business Relief",
       "Qualifying Free Zone Person",
       "EmaraTax Filing",
-      "Glen Dias Tax Agent",
+      "Glen Dias UAE Tax Consultant",
     ],
     schemaMarkup: schema,
     isAiGenerated: true,
@@ -995,7 +995,7 @@ export const DEFAULT_QUEUE_ITEMS: BlogQueueItem[] = [
       "UAE Corporate Tax Group",
       "Article 40 Tax Group",
       "Corporate Tax Consolidation UAE",
-      "FTA Tax Agent Dubai",
+      "UAE Accounting & Tax Consultant Dubai",
       "Dias Accounting & Tax Consulting",
       "Federal Decree-Law No 47 of 2022",
     ],
@@ -1005,7 +1005,7 @@ export const DEFAULT_QUEUE_ITEMS: BlogQueueItem[] = [
     createdAt: "2026-09-17T06:00:00.000Z",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200",
     },
     notes: "Curated technical brief on tax grouping mechanics, statutory parent-subsidiary 95% equity rules, and combined P&L filing.",
@@ -1065,7 +1065,7 @@ At **Dias Accounting & Tax Consulting LLC**, Glen Dias and our team of senior ta
       "FTA VAT Invoicing",
       "Ministry of Finance E-Billing",
       "E-Invoicing Phase 1 Dubai",
-      "Glen Dias Tax Agent",
+      "Glen Dias UAE Tax Consultant",
     ],
     targetDay: "Tuesday",
     priority: 2,
@@ -1073,7 +1073,7 @@ At **Dias Accounting & Tax Consulting LLC**, Glen Dias and our team of senior ta
     createdAt: "2026-09-17T06:00:00.000Z",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200",
     },
     notes: "Technical analysis of DCTCE e-invoicing model, Peppol 5-corner architecture, and UAE business readiness.",
@@ -1134,7 +1134,7 @@ The transition to electronic invoicing represents the most fundamental transform
     createdAt: "2026-09-17T06:00:00.000Z",
     author: {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200",
     },
     notes: "Statutory guide covering Article 55 Local File/Master File limits, TNMM benchmarking, and related party disclosures.",
@@ -1187,7 +1187,7 @@ FTA audit inspections consistently target four specific intercompany areas:
 
 Defending related-party pricing before the Federal Tax Authority requires authoritative economic benchmarking and rigorous legal documentation.
 
-Led by **Glen Dias**, FTA Registered Tax Agent, **Dias Accounting & Tax Consulting LLC** delivers comprehensive Transfer Pricing studies, TP disclosure return filings, and intercompany contract drafting for corporations across Dubai, Abu Dhabi, and the Northern Emirates.`,
+Led by **Glen Dias**, UAE Accounting & Tax Consultant, **Dias Accounting & Tax Consulting LLC** delivers comprehensive Transfer Pricing studies, TP disclosure return filings, and intercompany contract drafting for corporations across Dubai, Abu Dhabi, and the Northern Emirates.`,
   },
 ];
 
@@ -1269,7 +1269,7 @@ export async function addToBlogQueue(
     scheduledDate: itemData.scheduledDate,
     author: itemData.author || {
       name: "Glen Dias",
-      role: "Managing Director & FTA Registered Tax Agent",
+      role: "Managing Director & UAE Accounting & Tax Consultant",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200",
     },
     notes: itemData.notes,
@@ -1501,7 +1501,7 @@ export async function publishScheduledQueueItem(options: {
       author: {
         "@type": "Person",
         name: "Glen Dias",
-        jobTitle: "Managing Director & FTA Registered Tax Agent",
+        jobTitle: "Managing Director & UAE Accounting & Tax Consultant",
         worksFor: {
           "@type": "Organization",
           name: "Dias Accounting & Tax Consulting LLC",
@@ -1533,12 +1533,12 @@ export async function publishScheduledQueueItem(options: {
     tag: targetItem.tag || "Corporate Tax",
     author: {
       name: targetItem.author?.name || "Glen Dias",
-      role: targetItem.author?.role || "Managing Director & FTA Registered Tax Agent",
+      role: targetItem.author?.role || "Managing Director & UAE Accounting & Tax Consultant",
       avatar:
         targetItem.author?.avatar ||
         "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200",
     },
-    keywords: targetItem.keywords || ["UAE Corporate Tax", "FTA Tax Agent Dubai", "Glen Dias", "Accounting UAE"],
+    keywords: targetItem.keywords || ["UAE Corporate Tax", "UAE Accounting & Tax Consultant Dubai", "Glen Dias", "Accounting UAE"],
     schemaMarkup,
     isAiGenerated: false,
     generatedAt: isoTimestamp,

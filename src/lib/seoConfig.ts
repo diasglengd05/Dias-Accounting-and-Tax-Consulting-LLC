@@ -23,10 +23,10 @@ export const BUSINESS_ENTITY = {
   logo: `${SITE_URL}/logo.png`,
   image: DEFAULT_OG_IMAGE,
   description:
-    "FTA-Registered Tax Agency and Chartered Accounting firm in Dubai and Sharjah (SHAMS) led by FTA-Registered Tax Agent Glen Dias. Fixed-fee monthly IFRS bookkeeping, 5% UAE VAT Form 201 returns, 9% Corporate Tax filings, 0% Small Business Relief (SBR) & 0% QFZP compliance, and statutory dividend audits starting from AED 400/month.",
+    "SHAMS-Licensed UAE Accounting & Tax Consultancy and Chartered Accounting firm in Dubai and Sharjah (SHAMS) led by Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant). Fixed-fee monthly IFRS bookkeeping, 5% UAE VAT Form 201 returns, 9% Corporate Tax filings, 0% Small Business Relief (SBR) & 0% QFZP compliance, and statutory dividend audits starting from AED 4,000/year.",
   telephone: "+971-52-922-6958",
   email: "info@diasuae.ae",
-  priceRange: "AED 400 - AED 2,500 / month",
+  priceRange: "AED 4,000 - AED 10,000 / year",
   currenciesAccepted: "AED",
   address: {
     streetAddress: "Sharjah Media City (SHAMS), Al Messaned",
@@ -70,7 +70,7 @@ export const BUSINESS_ENTITY = {
   },
   founder: {
     name: "Glen Dias",
-    jobTitle: "FTA-Registered Tax Agent",
+    jobTitle: "UAE Accounting & Tax Consultant",
     sameAs: ["https://ae.linkedin.com/company/diasaccounting"],
   },
   award: [
@@ -102,7 +102,7 @@ export const BUSINESS_ENTITY = {
     {
       name: "Fixed-Fee IFRS Accounting & Bookkeeping",
       description:
-        "Monthly double-entry IFRS bookkeeping on Zoho Books, Xero, QuickBooks, and Wafeq starting from AED 400/month.",
+        "Monthly double-entry IFRS bookkeeping on Zoho Books, Xero, QuickBooks, and Wafeq starting from AED 4,000/year.",
       url: `${SITE_URL}/services/accounting-bookkeeping`,
     },
     {

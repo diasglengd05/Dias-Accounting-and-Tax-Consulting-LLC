@@ -135,12 +135,12 @@ export const ScopeInstantQuoteBuilder: React.FC<ScopeInstantQuoteBuilderProps> =
 
     return {
       tierName: "Business Starter Retainer",
-      priceDisplay: "From AED 400/month",
-      billingNote: "AED 400/mo billed annually (AED 500/mo monthly) + 5% VAT",
+      priceDisplay: "From AED 4,000/year",
+      billingNote: "AED 4,000/year billed annually (AED 500/mo monthly) + 5% VAT",
       rationale: hasBacklog
         ? "Essential double-entry IFRS bookkeeping plus Backlog Catch-Up (from AED 2,500/FY)."
         : "Essential monthly double-entry IFRS bookkeeping, bank reconciliations, and annual 0% SBR Corporate Tax compliance.",
-      tierKey: "Business Starter (From AED 400/mo)",
+      tierKey: "Business Starter (From AED 4,000/year)",
     };
   }, [jurisdiction, stage, selectedServices]);
 

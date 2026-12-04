@@ -16,7 +16,7 @@ const RESOURCE_CATALOG = {
     eyebrow: "Advisory Practice",
     title: "UAE Corporate Tax Registration & Filing",
     description:
-      "EmaraTax registration, 9% return preparation, and 0% Free Zone QFZP compliance by FTA-Registered Tax Agents.",
+      "EmaraTax registration, 9% return preparation, and 0% Free Zone QFZP compliance by UAE-Licensed Accounting & Tax Consultants.",
     anchorLabel: "Explore UAE Corporate Tax Services",
     path: "/services/corporate-tax-advisory",
   },
@@ -72,7 +72,7 @@ const RESOURCE_CATALOG = {
     eyebrow: "Fixed-Fee Schedule",
     title: "UAE Accounting & Tax Retainer Pricing",
     description:
-      "Transparent monthly bookkeeping, VAT Form 201, and annual Corporate Tax retainers starting from AED 400/month.",
+      "Transparent monthly bookkeeping, VAT Form 201, and annual Corporate Tax retainers starting from AED 4,000/year.",
     anchorLabel: "Compare fixed-fee accounting packages in Dubai",
     path: "/pricing",
   },

@@ -58,7 +58,7 @@ export const PageFooter: React.FC<PageFooterProps> = ({
             <div className="space-y-1.5 text-xs text-[#475569]">
               <div className="flex items-center gap-2 text-[#1B4332] font-semibold">
                 <ShieldCheck className="w-4 h-4 shrink-0" />
-                <span>FTA-Registered Tax Agency · SHAMS Licence 2646813.01</span>
+                <span>SHAMS-Licensed UAE Accounting &amp; Tax Consultancy · Licence 2646813.01</span>
               </div>
               <a
                 href={GOOGLE_BUSINESS_URL}

@@ -107,7 +107,7 @@ export const CORE_HOMEPAGE_FAQS: FAQSchemaItem[] = [
   {
     question: "What accounting and tax packages does Dias Accounting offer in Dubai and Sharjah?",
     answer:
-      "Dias Accounting offers transparent, fixed-fee monthly accounting and tax packages in Dubai and Sharjah from AED 400/month. Packages include a dedicated chartered accountant, IFRS-compliant double-entry bookkeeping (Zoho Books, Xero, QuickBooks, or Wafeq), monthly financial statements, quarterly 5% VAT 201 return filing, and annual 9% or 0% Corporate Tax return submission on EmaraTax.",
+      "Dias Accounting offers transparent, fixed-fee accounting and tax packages in Dubai and Sharjah from AED 4,000/year with unlimited transactions. Packages include a dedicated senior accountant, IFRS-compliant double-entry bookkeeping (Zoho Books, Xero, QuickBooks, or Wafeq), monthly financial statements, quarterly 5% VAT 201 return filing, and annual 9% or 0% Corporate Tax return submission on EmaraTax.",
   },
 ];
 
@@ -461,8 +461,8 @@ export function fitMetaDescription(raw: string, minLen = 120, maxLen = 155): str
   // Short description (< minLen): pad cleanly with authoritative DiasUAE context
   const base = clean ? (/[.!?]$/.test(clean) ? clean : `${clean}.`) : "";
   const padPhrases = [
-    " Fixed-fee UAE IFRS bookkeeping, 5% VAT & 9% Corporate Tax by FTA-Registered Tax Agents at DiasUAE.",
-    " Advised by FTA-Registered Tax Agents in Dubai & SHAMS from AED 400/mo.",
+    " Fixed-fee UAE IFRS bookkeeping, 5% VAT & 9% Corporate Tax by UAE-Licensed Accounting & Tax Consultants at DiasUAE.",
+    " Advised by UAE-Licensed Accounting & Tax Consultants in Dubai & SHAMS from AED 4,000/year.",
   ];
   let padded = base;
   for (const phrase of padPhrases) {

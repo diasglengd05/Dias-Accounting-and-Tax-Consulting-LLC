@@ -10,7 +10,7 @@ export const TaxAgentReviewStrip: React.FC<TaxAgentReviewStripProps> = ({
 }) => {
   return (
     <section
-      aria-label="Tax Agent Verification"
+      aria-label="Editorial Review Attribution"
       className={`bg-[#F8FAFC] border-t border-[#E2E8F0] py-5 ${className}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -21,12 +21,12 @@ export const TaxAgentReviewStrip: React.FC<TaxAgentReviewStripProps> = ({
           />
           <p className="leading-relaxed">
             <span className="font-semibold text-[#0D1B2A]">
-              Reviewed by Glen Dias, FTA-Registered Tax Agent
+              Reviewed by Glen Dias, Founder, DiasUAE (UAE Accounting &amp; Tax Consultant)
             </span>{" "}
             <span className="text-[#C5A059]" aria-hidden="true">·</span>{" "}
-            <span>DiasUAE (Dias Accounting and Tax Consulting LLC)</span>{" "}
+            <span>SHAMS-Licensed UAE Accounting &amp; Tax Consultancy (Licence 2646813.01)</span>{" "}
             <span className="text-[#C5A059]" aria-hidden="true">·</span>{" "}
-            <span className="text-[#64748B]">Last Updated: November 2026</span>
+            <span className="text-[#64748B]">Last Updated: December 2026</span>
           </p>
         </div>
       </div>

@@ -20,7 +20,7 @@ const JURISDICTION_OPTIONS = [
 ] as const;
 
 const SERVICE_OPTIONS = [
-  "Monthly IFRS Bookkeeping + VAT + CT (From AED 400/mo)",
+  "Monthly IFRS Bookkeeping + VAT + CT (From AED 4,000/year)",
   "9% Corporate Tax & 0% SBR Filing",
   "DIFC / DTEC 0% QFZP & Dividend Audit",
   "UAE E-Invoicing & ERP Setup (Zoho/Wafeq/Xero)",
@@ -42,12 +42,12 @@ const VARIANT_COPY: Record<
   }
 > = {
   pricing: {
-    eyebrow: "TRANSPARENT FIXED-FEE RETAINERS · FROM AED 400/MONTH",
+    eyebrow: "TRANSPARENT FIXED-FEE RETAINERS · FROM AED 4,000/year",
     heading: "Get a Custom UAE Accounting & Tax Package Quote in 60 Seconds",
     subtext:
-      "FTA-Registered Tax Agents in Sharjah (SHAMS) & Dubai. Zero hidden hourly fees.",
+      "UAE-Licensed Accounting & Tax Consultants in Sharjah (SHAMS) & Dubai. Zero hidden hourly fees.",
     defaultJurisdiction: "Dubai Mainland",
-    defaultService: "Monthly IFRS Bookkeeping + VAT + CT (From AED 400/mo)",
+    defaultService: "Monthly IFRS Bookkeeping + VAT + CT (From AED 4,000/year)",
     sourceLabel: "Pricing Page (#get-quote)",
   },
   difc: {
@@ -237,7 +237,7 @@ export const LeadQuoteSection: React.FC<LeadQuoteSectionProps> = ({ variant }) =
                 Quote &amp; Tax Check Request Received
               </h3>
               <p className="text-sm text-[#cbd5e1] max-w-xl mx-auto leading-relaxed">
-                Thank you, <strong className="text-[#ffffff]">{fullName}</strong>. Our FTA-registered advisory desk has logged your request for{" "}
+                Thank you, <strong className="text-[#ffffff]">{fullName}</strong>. Our UAE-licensed advisory desk has logged your request for{" "}
                 <strong className="text-[#dec18c]">{service}</strong> ({jurisdiction}) and will message you on{" "}
                 <strong className="text-[#ffffff]">{phone}</strong> within 15 minutes during UAE business hours.
               </p>
@@ -396,7 +396,7 @@ export const LeadQuoteSection: React.FC<LeadQuoteSectionProps> = ({ variant }) =
               <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-1 text-[11px] text-[#cbd5e1]/80">
                 <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#c5a059]" />
-                  <span>FTA Registered Tax Agency</span>
+                  <span>SHAMS-Licensed UAE Accounting & Tax Consultancy</span>
                 </span>
                 <span>•</span>
                 <span>SHAMS HQ &amp; Dubai Advisory</span>

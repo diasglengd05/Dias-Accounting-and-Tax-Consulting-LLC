@@ -30,13 +30,13 @@ export const BlogInstantAdvisorStrip: React.FC<BlogInstantAdvisorStripProps> = (
         <div className="space-y-1.5 max-w-2xl">
           <div className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#856422]">
             <ShieldCheck className="w-3.5 h-3.5 text-[#1B4332] shrink-0" />
-            <span>FTA-REGISTERED TAX AGENCY · SHAMS HQ &amp; DUBAI</span>
+            <span>SHAMS-Licensed UAE Accounting & Tax Consultancy · SHAMS HQ &amp; DUBAI</span>
           </div>
           <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0D1B2A] leading-snug m-0">
-            Need an FTA-Registered Tax Agent in Dubai or Sharjah?
+            Need a UAE Accounting & Tax Consultant in Dubai or Sharjah?
           </h2>
           <p className="text-xs sm:text-sm text-[#475569] leading-relaxed m-0">
-            Fixed-fee IFRS bookkeeping, 5% VAT, 9% Corporate Tax &amp; Dividend Audits starting from AED 400/month.
+            Fixed-fee IFRS bookkeeping, 5% VAT, 9% Corporate Tax &amp; Dividend Audits starting from AED 4,000/year.
           </p>
         </div>
 

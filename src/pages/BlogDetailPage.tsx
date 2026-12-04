@@ -135,7 +135,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
         applyPageSEO({
           title: "Article Not Found | UAE Tax Insights | DiasUAE",
           description:
-            "Browse authoritative UAE Corporate Tax, 5% VAT, DIFC/DTEC audit, and IFRS accounting guides by FTA-Registered Tax Agents in Dubai & Sharjah.",
+            "Browse authoritative UAE Corporate Tax, 5% VAT, DIFC/DTEC audit, and IFRS accounting guides by UAE-Licensed Accounting & Tax Consultants in Dubai & Sharjah.",
           canonicalPath: "/blog",
           ogType: "website",
         });
@@ -349,7 +349,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
             summary={post.summary}
             authorName={post.author?.name || "Glen Dias"}
             authorRole={
-              post.author?.role || "Managing Director & FTA Registered Tax Agent"
+              post.author?.role || "Managing Director & UAE Accounting & Tax Consultant"
             }
             date={post.publishedDate}
             readTime={post.readTime}
@@ -391,7 +391,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
               )}
             </div>
 
-            {/* Bottom Monthly Package Conversion Strip (Business Starter AED 400/mo & Corporate Growth VAT + CT) */}
+            {/* Bottom Monthly Package Conversion Strip (Business Starter AED 4,000/year & Corporate Growth VAT + CT) */}
             <MonthlyPackageConversionStrip onNavigate={onNavigate} compact />
           </ArticleLayout>
         )}

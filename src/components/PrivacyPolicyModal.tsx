@@ -80,7 +80,7 @@ export default function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyMod
 
           {/* Introduction block */}
           <div className="bg-slate-50 border border-slate-100 rounded-2xl p-4 md:p-5 text-xs text-slate-500 italic">
-            At Dias Accounting and Tax Consulting LLC (FTA Registered Tax Agency), we are dedicated to protecting the privacy, confidentiality, and security of our clients&apos; corporate and financial data. This policy outlines our standards for collecting, processing, and safeguarding your information across Dubai, Sharjah, and all UAE jurisdictions.
+            At Dias Accounting and Tax Consulting LLC (SHAMS-Licensed UAE Accounting & Tax Consultancy), we are dedicated to protecting the privacy, confidentiality, and security of our clients&apos; corporate and financial data. This policy outlines our standards for collecting, processing, and safeguarding your information across Dubai, Sharjah, and all UAE jurisdictions.
           </div>
 
           {/* Section 1 */}

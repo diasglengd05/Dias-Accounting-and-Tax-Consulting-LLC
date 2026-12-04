@@ -249,7 +249,7 @@ export const translations: Record<Language, Translations> = {
       dismiss: "Dismiss alert",
     },
     hero: {
-      badge: "FTA-Registered Tax Firm • Dubai & Sharjah, UAE",
+      badge: "UAE-Licensed Tax Firm • Dubai & Sharjah, UAE",
       googleRatingText: "4.2 ★ Google Rating (5 Reviews)",
       companyTitle: "Dias Accounting",
       subheadline1: "Tax and Accounting Services in Dubai & UAE | Corporate Tax, VAT & Planning",
@@ -473,7 +473,7 @@ export const translations: Record<Language, Translations> = {
       pillarsTitle: "Our 4 Pillars of Excellence",
       pillars: [
         {
-          title: "FTA Registered & Authorized",
+          title: "UAE-Licensed & Authorized",
           description: "Our certified consultants ensure your filings adhere 100% to Federal Tax Authority statutory requirements.",
           bullets: ["Certified FTA practices", "Hassle-free audits"],
         },
@@ -737,10 +737,10 @@ export const translations: Record<Language, Translations> = {
       orScheduleCall: "Or Pick a Direct Slot on Our Calendar:",
     },
     footer: {
-      description: "Dias Accounting and Tax Consulting LLC is an FTA-registered accounting and tax advisory firm headquartered at Sharjah Media City (SHAMS), Al Messaned, Sharjah, United Arab Emirates, serving Dubai and UAE-wide clients remotely and on-site.",
+      description: "Dias Accounting and Tax Consulting LLC is a UAE-licensed accounting and tax advisory firm headquartered at Sharjah Media City (SHAMS), Al Messaned, Sharjah, United Arab Emirates, serving Dubai and UAE-wide clients remotely and on-site.",
       quickLinksTitle: "Quick Navigation",
       servicesTitle: "Our Services",
-      ftaRegistrationNotice: "Authorized Tax Agency & Certified Tax Consultants by the Federal Tax Authority (FTA), UAE.",
+      ftaRegistrationNotice: "SHAMS-Licensed UAE Accounting & Tax Consultancy (Licence 2646813.01), United Arab Emirates.",
       rightsReserved: "All rights reserved.",
       privacyPolicy: "Privacy Policy",
       termsOfService: "Terms of Service",
@@ -1001,9 +1001,9 @@ export const translations: Record<Language, Translations> = {
       pillarsTitle: "أركان تميزنا الأربعة",
       pillars: [
         {
-          title: "معتمدون ومسجلون لدى الهيئة الاتحادية",
+          title: "استشارات محاسبية وضريبية مرخصة في الإمارات",
           description: "نضمن مطابقة إقراراتك وسجلاتك بنسبة 100% لمتطلبات وتشريعات الهيئة الاتحادية للضرائب.",
-          bullets: ["ممارسات معتمدة لدى FTA", "تدقيق ضريبي بلا قلق"],
+          bullets: ["ممارسات متوافقة مع FTA", "تدقيق ضريبي بلا قلق"],
         },
         {
           title: "سجلات وقوائم مالية محمية وجاهزة للتدقيق",
@@ -1268,7 +1268,7 @@ export const translations: Record<Language, Translations> = {
       description: "شركة دياز للمحاسبة والاستشارات الضريبية ش.ذ.م.م هي شركة استشارات مالية وضريبية مرخصة مقرها الرئيسي مدينة الشارقة للإعلام (شمس)، المسند، الشارقة، الإمارات العربية المتحدة، وتخدم العملاء في دبي وكافة إمارات الدولة عن بُعد وميدانياً.",
       quickLinksTitle: "روابط سريعة",
       servicesTitle: "خدماتنا",
-      ftaRegistrationNotice: "وكالة ضريبية واستشارات معتمدة ومسجلة لدى الهيئة الاتحادية للضرائب (FTA)، دولة الإمارات.",
+      ftaRegistrationNotice: "مكتب استشارات محاسبية وضريبية مرخص في الإمارات (ترخيص شمس 2646813.01).",
       rightsReserved: "جميع الحقوق محفوظة.",
       privacyPolicy: "سياسة الخصوصية",
       termsOfService: "الشروط والأحكام",

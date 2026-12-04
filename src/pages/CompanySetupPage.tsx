@@ -67,7 +67,7 @@ export const CompanySetupPage: React.FC<CompanySetupPageProps> = ({
     applyPageSEO({
       title: "UAE Mainland & Free Zone Company Setup | Dias Accounting",
       description:
-        "Launch your SHAMS Free Zone, IFZA, DMCC, or Dubai Mainland LLC with Day-1 EmaraTax Corporate Tax & 5% VAT registration. Fixed accounting from AED 400/mo.",
+        "Launch your SHAMS Free Zone, IFZA, DMCC, or Dubai Mainland LLC with Day-1 EmaraTax Corporate Tax & 5% VAT registration. Fixed accounting from AED 4,000/year.",
       canonicalPath,
       keywords:
         "UAE Company Setup, SHAMS free zone formation, Dubai Mainland DET license, 0% QFZP structuring, EmaraTax registration",

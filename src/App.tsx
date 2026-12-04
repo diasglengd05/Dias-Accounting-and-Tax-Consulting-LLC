@@ -958,7 +958,7 @@ function MainApp({
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#856422]">
                     {isAr
                       ? "دياس الإمارات · وكالة ضريبية مسجلة لدى الهيئة · فائز بجائزة كلاتش 2026 ثلاث مرات"
-                      : "DIASUAE · FTA-REGISTERED TAX AGENCY · 3x CLUTCH 2026 UAE LEADER"}
+                      : "DIASUAE · SHAMS-Licensed UAE Accounting & Tax Consultancy · 3x CLUTCH 2026 UAE LEADER"}
                   </p>
 
                   <h1
@@ -980,7 +980,7 @@ function MainApp({
                   <p className="text-base sm:text-lg text-[#475569] leading-[1.65] max-w-[62ch]">
                     {isAr
                       ? "تقدم دياس الإمارات (دياس للمحاسبة والاستشارات الضريبية ذ.م.م) مسك الدفاتر وفق معايير IFRS، والامتثال لضريبة القيمة المضافة 5%، وإقرارات ضريبة الشركات 9% في دبي ومركز دبي المالي العالمي ومدينة الشارقة للإعلام بباقات شهرية ثابتة تبدأ من 400 درهم/شهرياً."
-                      : "DiasUAE (Dias Accounting and Tax Consulting LLC) delivers senior-led IFRS bookkeeping, 5% VAT compliance, and 9% Corporate Tax filings across Dubai, DIFC, and SHAMS—on fixed monthly packages from AED 400/month."}
+                      : "DiasUAE (Dias Accounting and Tax Consulting LLC) delivers senior-led IFRS bookkeeping, 5% VAT compliance, and 9% Corporate Tax filings across Dubai, DIFC, and SHAMS—on fixed monthly packages from AED 4,000/year."}
                   </p>
                 </div>
 
@@ -1013,7 +1013,7 @@ function MainApp({
                 {/* Subtle Single-Line Trust Bar */}
                 <div className="pt-2 flex flex-wrap items-center gap-x-3 gap-y-2.5 text-sm text-[#475569]">
                   <span className="font-medium text-[#0D1B2A]">
-                    {isAr ? "وكالة ضريبية مسجلة لدى الهيئة · رخصة شمس 2646813.01" : "FTA-Registered Tax Agency · SHAMS Licence 2646813.01"}
+                    {isAr ? "وكالة ضريبية مسجلة لدى الهيئة · رخصة شمس 2646813.01" : "SHAMS-Licensed UAE Accounting & Tax Consultancy · SHAMS Licence 2646813.01"}
                   </span>
                   <span aria-hidden="true" className="text-slate-300">•</span>
                   <ClutchRatingWidget />
@@ -1087,7 +1087,7 @@ function MainApp({
                     <div className="py-3.5 flex items-baseline justify-between gap-4">
                       <dt className="text-[#475569]">Fixed Retainers</dt>
                       <dd className="font-semibold text-[#1B4332] text-right tabular-nums">
-                        From AED 400 / month
+                        From AED 4,000/year
                       </dd>
                     </div>
                   </dl>
@@ -1114,7 +1114,7 @@ function MainApp({
               <SameDayQuoteBox
                 idPrefix="home-quote"
                 defaultJurisdiction="Dubai Mainland"
-                defaultService="Monthly Accounting from AED 400/mo"
+                defaultService="Fixed-Fee Accounting from AED 4,000/year"
               />
             </div>
           </div>
@@ -1160,7 +1160,7 @@ function MainApp({
               </div>
               <div>
                 <p className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight tabular-nums">
-                  AED 400
+                  AED 4,000/year
                 </p>
                 <p className="text-sm text-slate-500 mt-1.5">
                   Starting fixed monthly retainer
@@ -1179,10 +1179,10 @@ function MainApp({
                     Statutory Accreditation
                   </p>
                   <p className="text-sm sm:text-base font-bold text-[#0D1B2A]">
-                    FTA Registered Tax Agency · United Arab Emirates
+                    SHAMS-Licensed UAE Accounting & Tax Consultancy · United Arab Emirates
                   </p>
                   <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                    Licensed in Sharjah Media City (Trade Licence SHAMS 2646813.01) and led by FTA-Registered Tax Agent Glen Dias.
+                    Licensed in Sharjah Media City (Trade Licence SHAMS 2646813.01) and led by Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant).
                   </p>
                 </div>
               </div>
@@ -1207,7 +1207,7 @@ function MainApp({
                 <p className="text-base sm:text-lg text-[#475569] leading-[1.6] max-w-[60ch]">
                   {isAr
                     ? "حلول امتثال متكاملة للشركات في دبي والشارقة وكافة المناطق الحرة بإشراف وكلاء ضرائب معتمدين."
-                    : "End-to-end compliance for Dubai Mainland, DIFC, SHAMS, and UAE Free Zone companies, signed off by registered tax agents."}
+                    : "End-to-end compliance for Dubai Mainland, DIFC, SHAMS, and UAE Free Zone companies, signed off by UAE-Licensed Accounting & Tax Consultants."}
                 </p>
               </div>
 
@@ -1268,13 +1268,13 @@ function MainApp({
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div className="space-y-1.5 max-w-2xl">
                   <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#856422]">
-                    FTA-Registered Specialist Desks · Dubai &amp; Sharjah
+                    SHAMS-Licensed Specialist Desks · Dubai &amp; Sharjah
                   </span>
                   <h3 className="text-xl sm:text-2xl font-bold text-[#0D1B2A] tracking-tight">
                     Core UAE Tax &amp; Audit Services
                   </h3>
                   <p className="text-sm text-[#475569] leading-relaxed">
-                    Go straight to our flagship statutory audit, Free Zone 0% QFZP, 5% VAT, 9% Corporate Tax, fixed-fee package, and free 2026 tax calculator hubs.
+                    Go straight to our flagship statutory audit, DIFC &amp; Free Zone 0% QFZP, 5% VAT, 9% Corporate Tax, UAE Tax Residency Certificate (TRC) guide, and fixed-fee package hubs.
                   </p>
                 </div>
               </div>
@@ -1293,7 +1293,7 @@ function MainApp({
                       5-Business-Day Turnaround
                     </span>
                     <span className="text-sm font-bold text-[#0D1B2A] group-hover:text-[#1B4332] transition-colors">
-                      Dubai Statutory Dividends Audit
+                      5-Day Statutory Dividends Audit in Dubai
                     </span>
                   </div>
                   <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0 transition-transform group-hover:translate-x-0.5" />
@@ -1312,7 +1312,26 @@ function MainApp({
                       0% QFZP &amp; 5% De Minimis
                     </span>
                     <span className="text-sm font-bold text-[#0D1B2A] group-hover:text-[#1B4332] transition-colors">
-                      DIFC Accounting &amp; 0% Free Zone Tax
+                      DIFC Tax Planning &amp; Compliance Services
+                    </span>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0 transition-transform group-hover:translate-x-0.5" />
+                </a>
+
+                <a
+                  href="/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo("/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026");
+                  }}
+                  className="group rounded-xl bg-white border border-[#E2E8F0] hover:border-[#1B4332] p-4 flex items-center justify-between gap-3 transition-all shadow-xs"
+                >
+                  <div>
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#856422]">
+                      EmaraTax Treaty Relief · 2026
+                    </span>
+                    <span className="text-sm font-bold text-[#0D1B2A] group-hover:text-[#1B4332] transition-colors">
+                      UAE Tax Residency Certificate (TRC) 2026 Guide
                     </span>
                   </div>
                   <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0 transition-transform group-hover:translate-x-0.5" />
@@ -1366,16 +1385,16 @@ function MainApp({
                 >
                   <div>
                     <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#856422]">
-                      Zero Hidden Fees
+                      Unlimited Transactions · Zero Hidden Fees
                     </span>
                     <span className="text-sm font-bold text-[#0D1B2A] group-hover:text-[#1B4332] transition-colors">
-                      Fixed-Fee UAE Accounting Packages from AED 400/mo
+                      Fixed-Fee UAE Accounting Packages from AED 4,000/year
                     </span>
                   </div>
                   <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0 transition-transform group-hover:translate-x-0.5" />
                 </a>
 
-                <div className="rounded-xl bg-white border border-[#E2E8F0] hover:border-[#1B4332] p-4 flex flex-col justify-between gap-2 transition-all shadow-xs">
+                <div className="sm:col-span-2 lg:col-span-3 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#1B4332] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-all shadow-xs">
                   <div>
                     <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#856422]">
                       Interactive FTA Tools
@@ -1459,7 +1478,7 @@ function MainApp({
 
         {/* 5.25 AI Mode Cost & Governance Comparison: In-House vs. DiasUAE */}
         <section
-          aria-label="In-House UAE Accountant vs. DiasUAE Outsourced Tax Agency"
+          aria-label="In-House UAE Accountant vs. DiasUAE Outsourced Accounting & Tax Consultancy"
           className="bg-gradient-to-b from-[#FFFFFF] via-[#F8FAFC] to-[#FFFFFF] border-y border-[#E2E8F0] py-16 lg:py-22 text-[#0D1B2A]"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -1468,10 +1487,10 @@ function MainApp({
                 2026 UAE Cost &amp; Governance Comparison
               </span>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0D1B2A] tracking-tight">
-                In-House UAE Accountant vs. DiasUAE Outsourced Tax Agency
+                In-House UAE Accountant vs. DiasUAE Outsourced Accounting & Tax Consultancy
               </h2>
               <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-[65ch]">
-                Compare total employer overhead, FTA Tax Agent representation, and year-round continuity when scaling a UAE Mainland, DIFC, DTEC, or Free Zone company.
+                Compare total employer overhead, UAE Accounting & Tax Consultant representation, and year-round continuity when scaling a UAE Mainland, DIFC, DTEC, or Free Zone company.
               </p>
             </div>
 
@@ -1486,7 +1505,7 @@ function MainApp({
                       In-House UAE Accountant
                     </th>
                     <th scope="col" className="px-5 py-4 font-semibold text-[#1B4332]">
-                      DiasUAE Outsourced Tax Agency
+                      DiasUAE Outsourced Accounting & Tax Consultancy
                     </th>
                   </tr>
                 </thead>
@@ -1499,18 +1518,18 @@ function MainApp({
                       AED 8,000–15,000+ / month (base salary + software licenses)
                     </td>
                     <td className="px-5 py-4 font-semibold text-[#1B4332] tabular-nums">
-                      From AED 400/month (fixed all-inclusive IFRS &amp; tax retainer)
+                      From AED 4,000/year (fixed all-inclusive IFRS &amp; tax retainer)
                     </td>
                   </tr>
                   <tr className="hover:bg-[#F8FAFC]/80 transition-colors">
                     <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
-                      FTA Tax Agent Sign-Off
+                      UAE Accounting & Tax Consultant Sign-Off
                     </td>
                     <td className="px-5 py-4 text-[#475569]">
-                      Not included — requires paying an external FTA-registered tax agency separately
+                      Not included — requires paying an external SHAMS-Licensed UAE Accounting & Tax Consultancy separately
                     </td>
                     <td className="px-5 py-4 font-semibold text-[#0D1B2A]">
-                      Included — direct sign-off &amp; FTA representation by Glen Dias, FTA-Registered Tax Agent
+                      Included — direct sign-off &amp; FTA representation by Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant)
                     </td>
                   </tr>
                   <tr className="hover:bg-[#F8FAFC]/80 transition-colors">
@@ -1568,7 +1587,7 @@ function MainApp({
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="space-y-3 max-w-2xl">
                 <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
-                  FTA-Registered Tax Agency · 3x Clutch 2026 UAE Leader
+                  SHAMS-Licensed UAE Accounting & Tax Consultancy · 3x Clutch 2026 UAE Leader
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-bold text-[#0D1B2A] tracking-tight">
                   Verified Client Reviews &amp; UAE Engagement Outcomes
@@ -1875,7 +1894,7 @@ function MainApp({
           </Suspense>
         )}
 
-        {/* E-E-A-T Tax Agent Verification Strip */}
+        {/* E-E-A-T Editorial Review Attribution Strip */}
         <TaxAgentReviewStrip />
       </PageMainTransition>
 

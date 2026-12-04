@@ -69,7 +69,7 @@ export const HomepageInsightsSection: React.FC<HomepageInsightsSectionProps> = (
               UAE Tax &amp; Regulatory Insights
             </h2>
             <p className="text-base sm:text-lg text-[#475569] leading-[1.6] max-w-[60ch]">
-              Practical FTA regulatory updates, Corporate Tax guides, and VAT checklists prepared by our registered tax agents.
+              Practical FTA regulatory updates, Corporate Tax guides, and VAT checklists prepared by our UAE-Licensed Accounting & Tax Consultants.
             </p>
           </div>
 

@@ -40,12 +40,12 @@ export const WhyChooseUsPage: React.FC<WhyChooseUsPageProps> = ({
 }) => {
   useEffect(() => {
     applyPageSEO({
-      title: "Why Choose Dias Accounting | FTA Tax Agency Dubai & UAE",
+      title: "Why Choose Dias Accounting | UAE-Licensed Accounting & Tax Consultancy Dubai & UAE",
       description:
-        "Discover why UAE founders choose Dias Accounting: FTA-registered agents, fixed-fee IFRS accounting, EmaraTax compliance, and direct senior advisory.",
+        "Discover why UAE founders choose Dias Accounting: UAE-Licensed Tax Consultants, fixed-fee IFRS accounting, EmaraTax compliance, and direct senior advisory.",
       canonicalPath: "/why-choose-us",
       keywords:
-        "why dias accounting, fta registered tax agency, certified tax agent glen dias, corporate tax advisory firm dubai",
+        "why dias accounting, SHAMS-Licensed UAE Accounting & Tax Consultancy, certified Glen Dias, Founder, DiasUAE, corporate tax advisory firm dubai",
     });
     upsertJsonLd(
       "page-breadcrumb-jsonld",
@@ -102,7 +102,7 @@ export const WhyChooseUsPage: React.FC<WhyChooseUsPageProps> = ({
                 Why Industry Leaders Choose Dias Accounting
               </h1>
               <p className="text-[#475569] text-base sm:text-lg leading-relaxed mb-8">
-                We combine the rigorous regulatory compliance of an FTA Registered Tax Agency with the responsiveness and modern cloud tech stack that high-growth UAE businesses demand.
+                We combine the rigorous regulatory compliance of a SHAMS-Licensed UAE Accounting & Tax Consultancy with the responsiveness and modern cloud tech stack that high-growth UAE businesses demand.
               </p>
               <div className="flex flex-wrap gap-4">
                 <button
@@ -110,7 +110,7 @@ export const WhyChooseUsPage: React.FC<WhyChooseUsPageProps> = ({
                   onClick={() => onNavigate("/contact")}
                   className="bg-[#1B4332] hover:bg-[#143326] text-white font-display font-semibold px-6 py-3.5 rounded-xl text-sm transition-colors shadow-xs cursor-pointer flex items-center gap-2"
                 >
-                  <span>Consult Glen Dias, FTA Tax Agent</span>
+                  <span>Consult Glen Dias, UAE Accounting & Tax Consultant</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -138,12 +138,12 @@ export const WhyChooseUsPage: React.FC<WhyChooseUsPageProps> = ({
                   Glen Gilbert Dias
                 </h2>
                 <p className="text-xs sm:text-sm text-[#475569] leading-relaxed max-w-2xl">
-                  FTA Registered Tax Agent and Managing Partner at Dias Accounting &amp; Tax Consulting LLC. With over a decade of specialized corporate finance, UAE tax jurisprudence, and IFRS advisory experience, Glen has structured hundreds of mainland and free zone corporate tax entities to achieve complete compliance while eliminating penalty exposure.
+                  UAE Accounting & Tax Consultant and Managing Partner at Dias Accounting &amp; Tax Consulting LLC. With over a decade of specialized corporate finance, UAE tax jurisprudence, and IFRS advisory experience, Glen has structured hundreds of mainland and free zone corporate tax entities to achieve complete compliance while eliminating penalty exposure.
                 </p>
                 <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2 text-xs text-[#0D1B2A] font-medium">
                   <span className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-[#1B4332]" />
-                    FTA Registered Tax Agent
+                    UAE Accounting & Tax Consultant
                   </span>
                   <span className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-[#1B4332]" />
@@ -184,7 +184,7 @@ export const WhyChooseUsPage: React.FC<WhyChooseUsPageProps> = ({
               </thead>
               <tbody className="divide-y divide-slate-100">
                 <tr>
-                  <td className="py-3.5 px-6 font-semibold text-slate-800">FTA Certified Tax Agent Lead</td>
+                  <td className="py-3.5 px-6 font-semibold text-slate-800">Founder-Led UAE Accounting & Tax Consultancy</td>
                   <td className="py-3.5 px-6 text-slate-500">Delegated to juniors</td>
                   <td className="py-3.5 px-6 text-rose-500">Rarely registered</td>
                   <td className="py-3.5 px-6 bg-gold-500/5 border-l border-gold-300 text-emerald-600 font-bold">✓ Direct Agent Oversight</td>

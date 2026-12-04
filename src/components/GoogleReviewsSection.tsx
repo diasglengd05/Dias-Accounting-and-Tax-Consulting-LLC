@@ -142,7 +142,7 @@ export default function GoogleReviewsSection({ testimonials = [] }: GoogleReview
                 </p>
                 <div className="flex items-center gap-1.5 text-[11px] text-emerald-700 font-medium">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>{isAr ? "وكالة ضريبية مسجلة لدى الهيئة" : "FTA-Registered Tax Agency · SHAMS 2646813.01"}</span>
+                  <span>{isAr ? "وكالة ضريبية مسجلة لدى الهيئة" : "SHAMS-Licensed UAE Accounting & Tax Consultancy · SHAMS 2646813.01"}</span>
                 </div>
               </div>
             </div>

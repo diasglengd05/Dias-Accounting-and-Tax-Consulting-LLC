@@ -29,7 +29,7 @@ export const QuickAnswersPricingTable: React.FC<QuickAnswersPricingTableProps> =
             <div className="space-y-2 max-w-3xl">
               <div className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#c5a059]">
                 <ShieldCheck className="w-4 h-4 text-[#c5a059]" />
-                <span>FTA-REGISTERED TAX AGENCY · SHAMS HQ · SERVING DUBAI &amp; ALL UAE EMIRATES</span>
+                <span>SHAMS-Licensed UAE Accounting & Tax Consultancy · SHAMS HQ · SERVING DUBAI &amp; ALL UAE EMIRATES</span>
               </div>
               <h2
                 id="quick-answers-pricing-heading"
@@ -39,8 +39,8 @@ export const QuickAnswersPricingTable: React.FC<QuickAnswersPricingTableProps> =
               </h2>
               <p className="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">
                 Fixed-fee accounting, 5% VAT Form 201, and 9% Corporate Tax compliance by{" "}
-                <strong className="text-[#dec18c]">Dias Accounting and Tax Consulting LLC</strong> (led by FTA-Registered
-                Tax Agent Glen Dias). Zero hidden hourly fees.
+                <strong className="text-[#dec18c]">Dias Accounting and Tax Consulting LLC</strong> (led by UAE-Licensed
+                Glen Dias, Founder, DiasUAE). Zero hidden hourly fees.
               </p>
             </div>
 
@@ -100,7 +100,7 @@ export const QuickAnswersPricingTable: React.FC<QuickAnswersPricingTableProps> =
                     Monthly IFRS Bookkeeping + 5% VAT + 9% Corporate Tax
                   </td>
                   <td className="py-4 px-5 font-mono font-bold text-[#c5a059] whitespace-nowrap">
-                    From AED 400/month
+                    From AED 4,000/year
                   </td>
                   <td className="py-4 px-5 text-xs text-[#cbd5e1] hidden md:table-cell">
                     Fixed-fee monthly retainers for Dubai Mainland, SHAMS, IFZA, DMCC, DTEC &amp; DIFC (zero hidden

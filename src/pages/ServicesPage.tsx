@@ -34,16 +34,22 @@ interface ServicesPageProps {
 
 const SPECIALIZED_HUB_LINKS = [
   {
-    title: "DIFC & DTEC Accounting & 0% QFZP",
+    title: "DIFC Tax Planning & Compliance Services",
     description:
       "Common-law IFRS audits, 0% Qualifying Free Zone Person structuring, and investor reporting for DIFC and DTEC entities.",
     path: "/tax-planning-difc",
   },
   {
-    title: "Dividends Audit & Profit Certification",
+    title: "5-Day Statutory Dividends Audit in Dubai",
     description:
       "Statutory distributable profit verification, 10% legal reserve compliance, and bank remittance audit certificates.",
     path: "/dividends-audit",
+  },
+  {
+    title: "UAE Tax Residency Certificate (TRC) 2026 Guide",
+    description:
+      "Step-by-step EmaraTax eligibility, fees, documentation, and Double Taxation Agreement relief for UAE companies and individuals.",
+    path: "/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026",
   },
   {
     title: "Small Business Tax Relief (0% SBR)",
@@ -63,7 +69,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
     applyPageSEO({
       title: "UAE Corporate Tax, VAT & Accounting Services | Dias",
       description:
-        "FTA-Registered Corporate Tax, 5% VAT filing, fixed-fee IFRS bookkeeping, backlog cleanup, and DIFC/DTEC tax services across Dubai & all 7 UAE Emirates.",
+        "UAE-licensed Corporate Tax, 5% VAT filing, fixed-fee IFRS bookkeeping, backlog cleanup, and DIFC/DTEC tax services across Dubai & all 7 UAE Emirates.",
       canonicalPath: "/services",
       keywords:
         "Corporate Tax UAE, VAT compliance Dubai, IFRS bookkeeping UAE, DIFC tax compliance, backlog accounting Dubai",
@@ -145,7 +151,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 
             <div className="max-w-3xl space-y-5">
               <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#856422]">
-                FTA-Registered Tax Agency · Dubai &amp; Sharjah
+                SHAMS-Licensed UAE Accounting &amp; Tax Consultancy · Dubai &amp; Sharjah
               </span>
               <h1 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#0D1B2A] tracking-tight leading-[1.14]">
                 UAE Tax, VAT &amp; IFRS Accounting Services
@@ -185,7 +191,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-5 py-4">
                 <span className="block text-xs font-medium text-[#64748B] mb-1">Retainer Pricing</span>
                 <span className="block text-sm sm:text-base font-semibold text-[#0D1B2A] tabular-nums">
-                  Fixed Fees From AED 400 / Month
+                  Fixed Fees From AED 4,000 / Year
                 </span>
               </div>
               <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-5 py-4">
@@ -320,12 +326,15 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {SPECIALIZED_HUB_LINKS.map((hub) => (
-                <button
+                <a
                   key={hub.path}
-                  type="button"
-                  onClick={() => onNavigate(hub.path)}
+                  href={hub.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(hub.path);
+                  }}
                   className="text-left rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#0D1B2A] p-6 sm:p-7 transition-colors cursor-pointer flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-2">
@@ -338,7 +347,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     <span>Open Guide</span>
                     <ArrowRight className="w-4 h-4 shrink-0" />
                   </span>
-                </button>
+                </a>
               ))}
             </div>
           </div>
@@ -346,9 +355,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 
         {/* 5. Closing Executive CTA */}
         <ExecutiveClosingCta
-          eyebrow="Managing Partner Advisory"
+          eyebrow="Founder-Led Advisory"
           title="Secure Your UAE Tax & Accounting Position"
-          description="Schedule a confidential 15-minute review with Glen Dias, FTA-Registered Tax Agent. We evaluate your corporate structure, deadlines, and fixed-fee scope."
+          description="Schedule a confidential 15-minute review with Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant). We evaluate your corporate structure, deadlines, and fixed-fee scope."
           ctaLabel="Book Free Consultation"
           onCtaClick={handleBook}
           secondaryLabel="Try 2026 UAE Tax Calculator →"

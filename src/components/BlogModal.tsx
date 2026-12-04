@@ -47,7 +47,7 @@ export const BlogModal: React.FC<BlogModalProps> = ({ blog, onClose, onContact, 
         author: {
           "@type": "Person",
           name: blog.author?.name || "Glen Dias",
-          jobTitle: blog.author?.role || "Managing Director & FTA Registered Tax Agent",
+          jobTitle: blog.author?.role || "Managing Director & UAE Accounting & Tax Consultant",
           worksFor: {
             "@type": "Organization",
             name: "Dias Accounting & Tax Consulting LLC",

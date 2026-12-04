@@ -270,7 +270,7 @@ export function parseBloggerFeed(payload) {
 
     const excerpt =
       buildCleanExcerpt(rawHtml, 165) ||
-      `${title} — UAE Corporate Tax, 5% VAT & IFRS compliance briefing by FTA-Registered Tax Agents at DiasUAE.`;
+      `${title} — UAE Corporate Tax, 5% VAT & IFRS compliance briefing by DiasUAE, a UAE-Licensed Accounting & Tax Consultancy.`;
 
     const image =
       validateSafeImageUrl(entry?.media$thumbnail?.url) ||

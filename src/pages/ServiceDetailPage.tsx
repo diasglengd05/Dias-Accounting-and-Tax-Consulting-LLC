@@ -95,7 +95,7 @@ function splitDeliverableTitle(inclusion: string): { title: string; description:
 const VAT_COMPLIANCE_CANONICAL_PATH = "/services/vat-compliance";
 const VAT_COMPLIANCE_PAGE_URL = `https://diasuae.ae${VAT_COMPLIANCE_CANONICAL_PATH}`;
 const VAT_COMPLIANCE_META_DESC =
-  "FTA-registered UAE 5% VAT registration, quarterly Form 201 returns, Dec 31 refund claims & 2027 Peppol E-Invoicing readiness. Packages from AED 600/mo.";
+  "UAE-licensed UAE 5% VAT registration, quarterly Form 201 returns, Dec 31 refund claims & 2027 Peppol E-Invoicing readiness. Packages from AED 600/mo.";
 const VAT_COMPLIANCE_FAQS_NAME = "Questions About VAT Registration and Returns";
 
 /**
@@ -144,7 +144,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
   useEffect(() => {
     let title = `${currentService.title} in Dubai & UAE | Dias Accounting & Tax`;
     let desc = currentService.shortDesc;
-    let keywords = `${currentService.title.toLowerCase()} dubai, ${currentService.title.toLowerCase()} uae, fta tax agent`;
+    let keywords = `${currentService.title.toLowerCase()} dubai, ${currentService.title.toLowerCase()} uae, UAE Accounting & Tax Consultant`;
 
     if (currentService.id === "corporate-tax-advisory" || serviceId?.includes("corporate-tax")) {
       title = "Corporate Tax Filing UAE | Tax Advisory Dubai | Dias UAE";
@@ -175,11 +175,11 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
     } else if (currentService.id === "corporate-tax-advisory") {
       title = "UAE Corporate Tax Advisory & Filing | Dias Accounting";
       desc =
-        "FTA-Registered Corporate Tax advisory in Dubai & Sharjah. EmaraTax registration, 9% returns, 0% Small Business Relief up to AED 3M & QFZP compliance.";
+        "UAE-Licensed Corporate Tax advisory in Dubai & Sharjah. EmaraTax registration, 9% returns, 0% Small Business Relief up to AED 3M & QFZP compliance.";
     } else if (currentService.id === "accounting-bookkeeping") {
       title = "IFRS Accounting & Bookkeeping UAE | Dias Accounting";
       desc =
-        "Fixed-fee IFRS double-entry bookkeeping in Dubai & Sharjah from AED 400/mo on Zoho Books, Xero, QuickBooks & Wafeq with monthly management reports.";
+        "Fixed-fee IFRS double-entry bookkeeping in Dubai & Sharjah from AED 4,000/year on Zoho Books, Xero, QuickBooks & Wafeq with monthly management reports.";
     } else if (currentService.id === "auditing-assurance") {
       title = "UAE Statutory Auditing & Assurance | Dias Accounting";
       desc =
@@ -267,7 +267,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
           law: "Federal Decree-Law No. 32 of 2021 & IFRS",
           authority: "Ministry of Economy & Federal Tax Authority",
           timeline: "Monthly 5th-day closing & live cloud ledger feeds",
-          pricingTier: "Monthly retainers from AED 400 / month",
+          pricingTier: "Monthly retainers from AED 4,000/year",
         };
       case "corporate-tax-advisory":
         return {
@@ -277,7 +277,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
           law: "Federal Decree-Law No. 47 of 2022 (Corporate Tax)",
           authority: "Federal Tax Authority (FTA EmaraTax)",
           timeline: "Return & payment due within 9 months of tax period end",
-          pricingTier: "Included in retainers from AED 400 / month",
+          pricingTier: "Included in retainers from AED 4,000/year",
         };
       case "vat-compliance":
         return {
@@ -287,7 +287,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
           law: "Federal Decree-Law No. 8 of 2017 (UAE VAT)",
           authority: "Federal Tax Authority (Form VAT 201)",
           timeline: "Due by the 28th day following period close",
-          pricingTier: "Fixed monthly retainers starting from AED 400/month",
+          pricingTier: "Fixed monthly retainers starting from AED 4,000/year",
         };
       case "auditing-assurance":
         return {
@@ -353,11 +353,11 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
         return {
           idealFor: "UAE Mainland & Free Zone Businesses",
           turnaround: "Rapid Fixed-Scope Onboarding",
-          compliance: "FTA-Registered & IFRS Compliant",
+          compliance: "UAE-Licensed & IFRS Compliant",
           law: "UAE Federal Tax & Corporate Regulations",
           authority: "Federal Tax Authority & Ministry of Economy",
           timeline: "Per statutory compliance schedule",
-          pricingTier: "Fixed-fee retainers from AED 400 / month",
+          pricingTier: "Fixed-fee retainers from AED 4,000/year",
         };
     }
   }, [currentService.id]);
@@ -404,7 +404,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
     <ServicePageTemplate
       currentPath={`/services/${currentService.id}`}
       breadcrumbName={currentService.title}
-      eyebrow="FTA-Registered Practice · Dubai & UAE"
+      eyebrow="UAE-Licensed Practice · Dubai & UAE"
       title={heroH1}
       quickSummary={
         currentService.id === "vat-compliance" ? (
@@ -412,10 +412,10 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
             <strong className="text-[#0D1B2A] font-semibold">
               DiasUAE (Dias Accounting and Tax Consulting LLC)
             </strong>
-            , led by FTA-Registered Tax Agent{" "}
+            , led by UAE Accounting & Tax Consultant{" "}
             <strong className="text-[#856422] font-semibold">Glen Dias</strong> (SHAMS Licence{" "}
             <span className="tabular-nums">2646813.01</span>) and recognized as a 3x Clutch 2026 UAE Leader, delivers 5% UAE VAT TRN registration, quarterly Form 201 filings, 2026 FTA Decision 13 input tax recovery reviews, and FTA audit defense. Serving Dubai Mainland, DIFC, DTEC, DMCC, IFZA, and SHAMS, we deliver same-week TRN onboarding and pre-28th VAT returns inside fixed-fee monthly retainers starting{" "}
-            <strong className="text-[#0D1B2A] font-semibold">from AED 400/month</strong>.
+            <strong className="text-[#0D1B2A] font-semibold">from AED 4,000/year</strong>.
           </QuickSummaryBox>
         ) : undefined
       }
@@ -515,7 +515,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                     </h3>
                     <p className="text-sm text-[#475569] leading-relaxed">
                       Businesses carrying unclaimed excess input VAT credits face critical{" "}
-                      <strong className="text-[#0D1B2A] font-semibold">December 31, 2026 Box 14 VAT credit recovery</strong> cutoffs. Our FTA-Registered Tax Agents audit historical tax invoices and execute compliant refund or offset claims before credits lapse.
+                      <strong className="text-[#0D1B2A] font-semibold">December 31, 2026 Box 14 VAT credit recovery</strong> cutoffs. Our UAE-Licensed Accounting & Tax Consultants audit historical tax invoices and execute compliant refund or offset claims before credits lapse.
                     </p>
                   </div>
                 </div>
@@ -550,7 +550,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                     2026 UAE VAT Compliance Checklist
                   </h2>
                   <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-[65ch]">
-                    Key statutory thresholds, Form 201 submission deadlines, 2026 FTA Decision 13 input tax rules, and audit-defense controls managed end-to-end by our FTA-Registered Tax Agents from AED 400/month.
+                    Key statutory thresholds, Form 201 submission deadlines, 2026 FTA Decision 13 input tax rules, and audit-defense controls managed end-to-end by our UAE-Licensed Accounting & Tax Consultants from AED 4,000/year.
                   </p>
                 </div>
 
@@ -618,7 +618,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                           FAF Audit File &amp; Form 211 Ready
                         </td>
                         <td className="px-5 py-4 text-[#475569] leading-relaxed">
-                          Direct FTA-Registered Tax Agent representation led by Glen Dias and penalty reconsideration support.
+                          Direct UAE Accounting & Tax Consultant representation led by Glen Dias and penalty reconsideration support.
                         </td>
                       </tr>
                     </tbody>
@@ -636,14 +636,14 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
                 <div className="max-w-3xl space-y-3">
                   <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
-                    Business Starter Package · From AED 400/Month · MD 131/2026
+                    Business Starter Package · From AED 4,000/Year · MD 131/2026
                   </span>
                   <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0D1B2A] tracking-tight leading-snug">
                     Small Business Corporate Tax Filing &amp; AED 10,000 Penalty Waiver (Business Starter)
                   </h2>
                   <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-[68ch]">
                     Protect your UAE Free Zone or Mainland company from automatic FTA fines while keeping your Corporate Tax rate at 0% legally. DiasUAE&apos;s{" "}
-                    <strong className="text-[#0D1B2A] font-semibold">Business Starter</strong> package (from AED 400/month) combines monthly IFRS bookkeeping with EmaraTax Corporate Tax registration, timely first-return filing, and 0% Small Business Relief elections.
+                    <strong className="text-[#0D1B2A] font-semibold">Business Starter</strong> package (from AED 4,000/year) combines monthly IFRS bookkeeping with EmaraTax Corporate Tax registration, timely first-return filing, and 0% Small Business Relief elections.
                   </p>
                 </div>
                 <a
@@ -715,7 +715,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                   }}
                   className="text-[#1B4332] hover:text-[#143326] font-semibold underline underline-offset-4 transition-colors"
                 >
-                  Start Business Starter (from AED 400/mo) or upgrade to Corporate Growth on our Pricing page →
+                  Start Business Starter (from AED 4,000/year) or upgrade to Corporate Growth on our Pricing page →
                 </a>
               </div>
 
@@ -729,7 +729,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                     Top International Tax Law Firm — United Arab Emirates 2026 (Clutch)
                   </h3>
                   <p className="text-sm text-[#475569] leading-[1.65]">
-                    {CLUTCH_AWARD_CAPTION} Our FTA-registered corporate tax desk advises UAE Mainland LLCs, Free Zone holding companies, and international groups on 9% Corporate Tax, Double Taxation Treaties, Transfer Pricing, and 0% QFZP / Small Business Relief structuring.
+                    {CLUTCH_AWARD_CAPTION} Our UAE-licensed corporate tax desk advises UAE Mainland LLCs, Free Zone holding companies, and international groups on 9% Corporate Tax, Double Taxation Treaties, Transfer Pricing, and 0% QFZP / Small Business Relief structuring.
                   </p>
                 </div>
                 <ClutchAwardBadge size="md" />
@@ -792,7 +792,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
         eyebrow: "Direct Partner Advisory",
         title: `Ready to Streamline Your ${currentService.title}?`,
         description:
-          "Book a confidential 15-minute review with Glen Dias, FTA-Registered Tax Agent, for a clear fixed-fee scope and compliance timeline.",
+          "Book a confidential 15-minute review with Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant), for a clear fixed-fee scope and compliance timeline.",
         ctaLabel: "Book Free Consultation",
       }}
       onNavigate={onNavigate}

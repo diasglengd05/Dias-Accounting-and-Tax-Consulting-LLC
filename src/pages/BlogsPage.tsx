@@ -252,7 +252,7 @@ export const BlogsPage: React.FC<BlogsPageProps> = ({
                 UAE Corporate Tax, 5% VAT &amp; IFRS Accounting Insights
               </h1>
               <p className="text-base sm:text-lg text-[#475569] leading-[1.65] max-w-[60ch] mx-auto">
-                Practical FTA regulatory briefings, Ministerial Decision analysis, and IFRS compliance guides authored by our Dubai and Sharjah FTA-Registered Tax Agents.
+                Practical FTA regulatory briefings, Ministerial Decision analysis, and IFRS compliance guides authored by our Dubai and Sharjah UAE-Licensed Accounting & Tax Consultants.
               </p>
             </div>
 
@@ -514,7 +514,7 @@ export const BlogsPage: React.FC<BlogsPageProps> = ({
             {/* Discreet General Information Notice */}
             <p className="pt-4 border-t border-[#E2E8F0] text-xs text-[#64748B] leading-relaxed">
               <strong className="text-[#0D1B2A]">General Information Notice:</strong>{" "}
-              Articles published on diasuae.ae provide general UAE regulatory information and do not constitute entity-specific legal or tax advice. Consult an FTA-Registered Tax Agent before making statutory filings.
+              Articles published on diasuae.ae provide general UAE regulatory information and do not constitute entity-specific legal or tax advice. Consult a UAE Accounting & Tax Consultant before making statutory filings.
             </p>
           </div>
         </section>
@@ -525,7 +525,7 @@ export const BlogsPage: React.FC<BlogsPageProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
                 <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#856422] mb-1.5">
-                  FTA-Registered Execution Desks
+                  UAE-Licensed Execution Desks
                 </span>
                 <h2 className="font-display text-2xl font-bold text-[#0D1B2A] tracking-tight">
                   Explore Our Core 2026 UAE Tax &amp; Statutory Audit Services
@@ -539,7 +539,7 @@ export const BlogsPage: React.FC<BlogsPageProps> = ({
                 }}
                 className="text-sm font-semibold text-[#1B4332] hover:text-[#143326] transition-colors inline-flex items-center gap-1"
               >
-                <span>Compare fixed-fee retainers from AED 400/mo</span>
+                <span>Compare fixed-fee retainers from AED 4,000/year</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
@@ -549,7 +549,7 @@ export const BlogsPage: React.FC<BlogsPageProps> = ({
                 {
                   eyebrow: "5% VAT · Form 201",
                   title: "UAE VAT Compliance & FTA Audit Support",
-                  desc: "AED 375k TRN registration, quarterly Form 201 returns, 2026 FTA Decision 13 input tax recovery, and VAT-to-Corporate-Tax reconciliation from AED 400/mo.",
+                  desc: "AED 375k TRN registration, quarterly Form 201 returns, 2026 FTA Decision 13 input tax recovery, and VAT-to-Corporate-Tax reconciliation from AED 4,000/year.",
                   href: "/services/vat-compliance",
                   cta: "View 2026 VAT Checklist",
                 },
@@ -603,7 +603,7 @@ export const BlogsPage: React.FC<BlogsPageProps> = ({
           variant="navy"
           eyebrow="2026 UAE Tax Readiness"
           title="Need clarity on how these rules apply to your company?"
-          description="Model your 2026 Corporate Tax and Small Business Relief position in 60 seconds, or book a confidential review with our FTA-Registered Tax Agents."
+          description="Model your 2026 Corporate Tax and Small Business Relief position in 60 seconds, or book a confidential review with our UAE-Licensed Accounting & Tax Consultants."
           ctaLabel="Open 2026 Tax Calculator"
           onCtaClick={() => onNavigate("/uae-tax-planner")}
           secondaryLabel="Book Free Consultation →"

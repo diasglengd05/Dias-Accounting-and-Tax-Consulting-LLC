@@ -36,7 +36,7 @@ const SERVICES_MENU: DropdownLink[] = [
   },
   {
     label: "Monthly IFRS Bookkeeping",
-    description: "Dedicated chartered accountants from AED 400/mo",
+    description: "Dedicated chartered accountants from AED 4,000/year",
     path: "/services/accounting-bookkeeping",
   },
   {

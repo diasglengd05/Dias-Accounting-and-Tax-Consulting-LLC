@@ -179,7 +179,7 @@ export const FAQS_PAGE_ITEMS: StructuredFaq[] = [
     id: "pr-1",
     category: "Pricing",
     question: "How do your fixed-fee accounting packages work?",
-    answer: "We offer transparent fixed-fee accounting packages from AED 4,000/year (or AED 500/month billed monthly) + 5% VAT. All fixed-fee retainers include unlimited transactions with zero hidden fees, hourly invoices, or overage surcharges—plan selection depends only on your licensing jurisdiction and tax filing requirements. Book a free consultation on WhatsApp (+971 52 922 6958) for an accurate quote.",
+    answer: "We offer transparent fixed-fee accounting packages from AED 4,000/year (or AED 500/month billed monthly) + 5% VAT. All fixed-fee retainers include unlimited transactions with zero hidden fees, hourly invoices, or transaction surcharges—plan selection depends only on your licensing jurisdiction and tax filing requirements. Book a free consultation on WhatsApp (+971 52 922 6958) for an accurate quote.",
   },
   {
     id: "pr-2",
@@ -434,7 +434,7 @@ export const FaqsPage: React.FC<FaqsPageProps> = ({
                   No matching answers found
                 </h2>
                 <p className="text-[#475569] text-sm max-w-sm mx-auto">
-                  Speak directly with our FTA-registered tax advisors for guidance tailored to your entity.
+                  Speak directly with our UAE-licensed tax advisors for guidance tailored to your entity.
                 </p>
                 <div className="pt-2">
                   <button
@@ -454,7 +454,7 @@ export const FaqsPage: React.FC<FaqsPageProps> = ({
         <SectionCTA
           eyebrow="Direct Advisory Support"
           title="Have a specific UAE tax question not covered here?"
-          description="Speak directly with Glen Dias and our FTA-registered tax agents for clear guidance on Corporate Tax, VAT, and IFRS compliance."
+          description="Speak directly with Glen Dias and our UAE-Licensed Accounting & Tax Consultants for clear guidance on Corporate Tax, VAT, and IFRS compliance."
           ctaLabel="Book Free Consultation"
           onCtaClick={() => onNavigate("/contact")}
           secondaryLabel="Try 2026 Tax Calculator"

@@ -8,7 +8,7 @@ interface MonthlyPackageConversionStripProps {
 }
 
 const WHATSAPP_PACKAGES_URL =
-  "https://wa.me/971529226958?text=Hi%20DiasUAE%2C%20I%20would%20like%20to%20discuss%20your%20Business%20Starter%20%28AED%20400%2Fmo%29%20and%20Corporate%20Growth%20%28VAT%20%2B%20CT%29%20packages.";
+  "https://wa.me/971529226958?text=Hi%20DiasUAE%2C%20I%20would%20like%20to%20discuss%20your%20Business%20Starter%20%28AED%204%2C000%2Fyear%29%20and%20Corporate%20Growth%20%28VAT%20%2B%20CT%29%20packages.";
 
 export const MonthlyPackageConversionStrip: React.FC<MonthlyPackageConversionStripProps> = ({
   onNavigate,
@@ -41,7 +41,7 @@ export const MonthlyPackageConversionStrip: React.FC<MonthlyPackageConversionStr
             <div className="space-y-3 max-w-3xl">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
                 <ShieldCheck className="w-4 h-4 text-[#1B4332] shrink-0" />
-                <span>DiasUAE Fixed-Fee Monthly Retainers · FTA-Registered Tax Agents</span>
+                <span>DiasUAE Fixed-Fee Monthly Retainers · UAE-Licensed Accounting & Tax Consultants</span>
               </div>
 
               <h2 className="font-display text-2xl sm:text-[26px] font-bold text-[#0D1B2A] tracking-tight leading-snug">
@@ -51,7 +51,7 @@ export const MonthlyPackageConversionStrip: React.FC<MonthlyPackageConversionStr
               <p className="text-sm sm:text-[15px] text-[#475569] leading-relaxed">
                 Choose{" "}
                 <strong className="text-[#0D1B2A] font-semibold tabular-nums">
-                  Business Starter (AED 400/mo)
+                  Business Starter (AED 4,000/year)
                 </strong>{" "}
                 or scale seamlessly with{" "}
                 <strong className="text-[#0D1B2A] font-semibold">
@@ -104,7 +104,7 @@ export const MonthlyPackageConversionStrip: React.FC<MonthlyPackageConversionStr
               onClick={(e) => handleLinkClick(e, "/pricing")}
               className="inline-flex items-center gap-1.5 text-[#0D1B2A] hover:text-[#1B4332] font-semibold transition-colors no-underline"
             >
-              <span>Business Starter (AED 400/mo) &amp; Corporate Growth (VAT + CT)</span>
+              <span>Business Starter (AED 4,000/year) &amp; Corporate Growth (VAT + CT)</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#1B4332]" />
             </a>
             <span className="hidden sm:inline text-slate-300" aria-hidden="true">

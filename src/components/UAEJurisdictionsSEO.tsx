@@ -77,7 +77,7 @@ const JURISDICTIONS: JurisdictionInfo[] = [
     qfzpEligible: true,
     keyHighlight: "Our registered corporate home jurisdiction. Fast-track company setup, cost-effective licensing, and 0% tax structuring.",
     keyHighlightAr: "مقرنا الرئيسي المرخص. تأسيس شركات سريع، تكاليف تنافسية، وهيكلة ضريبية متوافقة بنسبة 0%.",
-    description: "Centrally located at Sharjah Media City (SHAMS License: 2646813.01), we provide specialized local tax agency services, corporate bank account setup, and annual audit certification for SHAMS, SAIF Zone, and SPC entities.",
+    description: "Centrally located at Sharjah Media City (SHAMS License: 2646813.01), we provide specialized local UAE accounting and tax consultancy services, corporate bank account setup, and annual audit certification for SHAMS, SAIF Zone, and SPC entities.",
     descriptionAr: "بصفتنا مرخصين في مدينة الشارقة للإعلام، نوفر خدمات وكيل الضريبة المعتمد، فتح الحسابات البنكية، والتدقيق المالي السنوي المعتمد.",
     coverageAreas: ["SHAMS Media City", "SAIF Zone Sharjah", "Sharjah Publishing City (SPC)", "Al Messaned", "Sharjah Industrial Areas"]
   },

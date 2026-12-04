@@ -45,7 +45,7 @@ export const DIFC_DTEC_FAQS: FAQSchemaItem[] = [
   {
     question: "What is included in DiasUAE's DIFC accounting services and monthly retainers?",
     answer:
-      "DiasUAE's DIFC accounting services include monthly IFRS double-entry bookkeeping, multi-currency bank reconciliations, DFSA and DIFC Companies Law financial reporting packs, quarterly 5% UAE VAT Form 201 returns, and annual EmaraTax Corporate Tax filing—available on fixed-fee packages starting from Business Starter (AED 400/mo), Corporate Growth (AED 600/mo), and Enterprise & CFO (AED 1,000/mo) billed annually.",
+      "DiasUAE's DIFC accounting services include monthly IFRS double-entry bookkeeping, unlimited multi-currency bank reconciliations, DFSA and DIFC Companies Law financial reporting packs, quarterly 5% UAE VAT Form 201 returns, and annual EmaraTax Corporate Tax filing—available on fixed-fee packages starting from Business Starter (AED 4,000/year), Corporate Growth (AED 6,000/year), and Enterprise & CFO (AED 10,000/year).",
   },
   {
     question: "Are audited IFRS financial statements mandatory to keep 0% QFZP Free Zone tax status?",
@@ -67,7 +67,7 @@ export const DIFC_DTEC_FAQS: FAQSchemaItem[] = [
 export const VAT_COMPLIANCE_FEATURED_FAQ: FAQSchemaItem = {
   question: "What is included in 5% UAE VAT compliance services at Dias Accounting?",
   answer:
-    "DiasUAE's (Dias Accounting and Tax Consulting LLC) 5% UAE VAT compliance services include FTA TRN registration, quarterly Form 201 return filing, 2026 FTA Decision 13 input tax recovery reviews, tax invoice compliance audits, and VAT-to-Corporate-Tax ledger reconciliation, bundled inside transparent fixed monthly retainers starting from AED 400/month with zero hourly surprises.",
+    "DiasUAE's (Dias Accounting and Tax Consulting LLC) 5% UAE VAT compliance services include FTA TRN registration, quarterly Form 201 return filing, 2026 FTA Decision 13 input tax recovery reviews, tax invoice compliance audits, and VAT-to-Corporate-Tax ledger reconciliation, bundled inside transparent fixed-fee retainers starting from AED 4,000/year with unlimited transactions and zero hourly surprises.",
 };
 
 export const VAT_COMPLIANCE_ACCORDION_FAQS: FAQSchemaItem[] = [
@@ -153,7 +153,7 @@ export function getServiceDetailFaqParts(
         {
           question: "Is bookkeeping included in Dias Accounting's monthly retainers?",
           answer:
-            "Yes. Every monthly retainer includes double-entry IFRS bookkeeping, monthly bank and card reconciliations, and monthly Balance Sheet and Profit & Loss statements at fixed rates starting from AED 400/month billed annually.",
+            "Yes. Every fixed-fee retainer includes double-entry IFRS bookkeeping, unlimited bank and corporate card reconciliations, and monthly Balance Sheet and Profit & Loss statements starting from AED 4,000/year.",
         },
         {
           question: "Do Free Zone companies need to maintain IFRS accounting books?",
@@ -188,12 +188,12 @@ export function getServiceDetailFaqParts(
         {
           question: `How do I get started with ${serviceTitle}?`,
           answer:
-            "Book a confidential 15-minute consultation with our FTA-registered team. We conduct an initial compliance review and share a fixed-fee engagement scope within 2 business hours.",
+            "Book a confidential 15-minute consultation with our UAE-licensed accounting and tax team. We conduct an initial compliance review and share a fixed-fee engagement scope within 2 business hours.",
         },
         {
           question: "Is the initial advisory consultation confidential?",
           answer:
-            "Yes. All client discussions and financial documents are handled under strict NDA protocols and led directly by Glen Dias, Managing Partner & FTA-Registered Tax Agent.",
+            "Yes. All client discussions and financial documents are handled under strict NDA protocols and led directly by Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant).",
         },
       ];
       return { featuredFaq: null, accordionFaqs, allFaqs: accordionFaqs };

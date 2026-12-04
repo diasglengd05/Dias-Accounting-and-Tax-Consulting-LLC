@@ -24,15 +24,15 @@ interface PricingPageProps {
 const FEATURED_PRICING_FAQS: FAQSchemaItem[] = [
   {
     question:
-      "What is the best affordable monthly accounting package for a small business in Dubai & UAE?",
+      "What is the best affordable fixed-fee accounting package for a small business in Dubai & UAE?",
     answer:
-      "DiasUAE's Business Starter package (AED 4,000/year billed annually, or AED 500/month billed monthly, plus 5% VAT) is built specifically for startups, solo founders, and micro-SMEs under AED 3,000,000 in annual revenue. Managed by FTA-Registered Tax Agent Glen Dias (Dias Accounting and Tax Consulting LLC, SHAMS Licence 2646813.01), it bundles monthly IFRS double-entry bookkeeping, unlimited bank and corporate card reconciliations, monthly Balance Sheet and Profit & Loss statements, and annual Corporate Tax filing with 0% Small Business Relief election.",
+      "DiasUAE's Business Starter package (AED 4,000/year billed annually, or AED 500/month billed monthly, plus 5% VAT) is built specifically for startups, solo founders, and micro-SMEs under AED 3,000,000 in annual revenue. Managed by Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant), at our SHAMS-Licensed UAE Accounting & Tax Consultancy (Licence 2646813.01), it bundles monthly IFRS double-entry bookkeeping, unlimited bank and corporate card reconciliations, monthly Balance Sheet and Profit & Loss statements, and annual Corporate Tax filing with 0% Small Business Relief election.",
   },
   {
     question:
       "What is the difference between DiasUAE's Business Starter and Corporate Growth packages?",
     answer:
-      "Business Starter (AED 4,000/year billed annually or AED 500/month monthly, plus 5% VAT) covers monthly IFRS double-entry bookkeeping, unlimited bank and corporate card reconciliations, monthly Balance Sheet and Profit & Loss statements, and annual Corporate Tax filing with 0% Small Business Relief election. Corporate Growth (AED 6,000/year billed annually or AED 750/month monthly, plus 5% VAT) is our recommended tier for active UAE SMEs with VAT and 9% Corporate Tax—including everything in Business Starter with unlimited transactions plus quarterly VAT Form 201 preparation and EmaraTax filing, input VAT recovery checks, 9% statutory Corporate Tax adjustments, UAE E-Invoicing 2027 readiness, and priority advisory access with FTA tax specialists.",
+      "Business Starter (AED 4,000/year billed annually or AED 500/month monthly, plus 5% VAT) covers monthly IFRS double-entry bookkeeping, unlimited bank and corporate card reconciliations, monthly Balance Sheet and Profit & Loss statements, and annual Corporate Tax filing with 0% Small Business Relief election. Corporate Growth (AED 6,000/year billed annually or AED 750/month monthly, plus 5% VAT) is our recommended tier for active UAE SMEs with VAT and 9% Corporate Tax—including everything in Business Starter with unlimited transactions plus quarterly VAT Form 201 preparation and EmaraTax filing, input VAT recovery checks, 9% statutory Corporate Tax adjustments, UAE E-Invoicing 2027 readiness, and priority advisory access with UAE tax specialists.",
   },
 ];
 
@@ -40,17 +40,17 @@ const PRICING_FAQS: FAQSchemaItem[] = [
   {
     question: "What is included in Dias Accounting's fixed-fee accounting packages in Dubai?",
     answer:
-      "Our fixed-fee retainers (AED 4,000/year, AED 6,000/year, and AED 10,000/year billed annually, or AED 500 to AED 1,250/month billed monthly, plus 5% VAT) include unlimited bank and corporate card reconciliations with zero transaction caps or overage fees, dedicated Senior Accountant support, monthly IFRS double-entry bookkeeping, monthly Balance Sheet and Profit & Loss statements, quarterly VAT Form 201 filings on Corporate Growth and Enterprise & CFO tiers, and annual Corporate Tax return filing on EmaraTax.",
+      "Our fixed-fee retainers (AED 4,000/year, AED 6,000/year, and AED 10,000/year billed annually, or AED 500 to AED 1,250/month billed monthly, plus 5% VAT) include unlimited bank and corporate card reconciliations with zero hidden fees, dedicated Senior Accountant support, monthly IFRS double-entry bookkeeping, monthly Balance Sheet and Profit & Loss statements, quarterly VAT Form 201 filings on Corporate Growth and Enterprise & CFO tiers, and annual Corporate Tax return filing on EmaraTax.",
   },
   {
     question: "How much does corporate tax filing cost for UAE Mainland and Free Zone companies?",
     answer:
-      "For businesses maintaining clean monthly books with Dias Accounting, annual Corporate Tax return filing is bundled into our monthly retainers. For standalone filings without monthly bookkeeping, our MicroBiz CT Filing (0% SBR) is a flat AED 500 one-time (+ 5% VAT), and our QFZP 0% Free Zone Review is AED 1,499 per annual review (+ 5% VAT).",
+      "For businesses maintaining clean monthly books with Dias Accounting, annual Corporate Tax return filing is bundled into our fixed-fee retainers. For standalone filings without ongoing bookkeeping, our MicroBiz CT Filing (0% SBR) is a flat AED 500 one-time (+ 5% VAT), and our QFZP 0% Free Zone Review is AED 1,499 per annual review (+ 5% VAT).",
   },
   {
-    question: "Are Corporate Tax returns (9%) and VAT 201 filings included in the monthly fee?",
+    question: "Are Corporate Tax returns (9%) and VAT 201 filings included in the fixed-fee retainer?",
     answer:
-      "Yes. Our Corporate Growth (AED 600/month annual or AED 750/month monthly) and Enterprise & CFO (AED 1,000/month annual or AED 1,250/month monthly) retainers include quarterly VAT Form 201 preparation and EmaraTax filing alongside annual Corporate Tax return filing. Business Starter (AED 400/month annual or AED 500/month monthly) includes monthly IFRS bookkeeping and annual Corporate Tax filing with 0% SBR election.",
+      "Yes. Our Corporate Growth (AED 6,000/year billed annually or AED 750/month monthly) and Enterprise & CFO (AED 10,000/year billed annually or AED 1,250/month monthly) retainers include quarterly VAT Form 201 preparation and EmaraTax filing alongside annual Corporate Tax return filing with unlimited transactions. Business Starter (AED 4,000/year billed annually or AED 500/month monthly) includes monthly IFRS bookkeeping, unlimited bank reconciliations, and annual Corporate Tax filing with 0% SBR election.",
   },
   {
     question: "What are the penalties if my UAE company delays historical backlog bookkeeping?",
@@ -60,7 +60,7 @@ const PRICING_FAQS: FAQSchemaItem[] = [
   {
     question: "Can DIFC, DTEC, and Free Zone companies use these fixed-fee packages?",
     answer:
-      "Yes. Our Enterprise & CFO tier (AED 1,000/month annual or AED 1,250/month monthly, plus 5% VAT) and standalone QFZP 0% Free Zone Review (AED 1,499 annual review + 5% VAT) are built for DIFC, DMCC, IFZA, DTEC, and SHAMS Free Zone entities requiring 0% QFZP substance and de minimis compliance, statutory audit file preparation, and Transfer Pricing alignment.",
+      "Yes. Our Enterprise & CFO tier (AED 10,000/year billed annually or AED 1,250/month monthly, plus 5% VAT) and standalone QFZP 0% Free Zone Review (AED 1,499 annual review + 5% VAT) are built for DIFC, DMCC, IFZA, DTEC, and SHAMS Free Zone entities requiring 0% QFZP substance and de minimis compliance, statutory audit file preparation, and Transfer Pricing alignment.",
   },
 ];
 
@@ -76,12 +76,12 @@ export const PricingPage: React.FC<PricingPageProps> = ({
 
   useEffect(() => {
     applyPageSEO({
-      title: "UAE Accounting Packages From AED 400/Month | DiasUAE",
+      title: "UAE Accounting Packages From AED 4,000/Year | DiasUAE",
       description:
-        "Fixed-fee UAE accounting & tax packages: Business Starter AED 400/mo, Corporate Growth AED 600/mo & Enterprise CFO AED 1,000/mo. Zero hidden fees.",
+        "Fixed-fee UAE accounting & tax packages with unlimited transactions: Business Starter AED 4,000/yr, Corporate Growth AED 6,000/yr & CFO AED 10,000/yr.",
       canonicalPath: "/pricing",
       keywords:
-        "UAE monthly accounting packages, Dubai bookkeeping pricing from AED 400, UAE VAT Form 201 and Corporate Tax package, Business Starter accounting UAE, Corporate Growth SME tax package",
+        "UAE annual accounting packages, Dubai bookkeeping pricing from AED 4000, UAE VAT Form 201 and Corporate Tax package, Business Starter accounting UAE, Corporate Growth SME tax package",
     });
     upsertJsonLd("page-pricing-offers-jsonld", PRICING_OFFER_CATALOG_JSONLD);
     upsertJsonLd(
@@ -156,13 +156,13 @@ export const PricingPage: React.FC<PricingPageProps> = ({
             <div className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-xs">
               <div className="space-y-1.5 max-w-2xl">
                 <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
-                  3x Clutch 2026 UAE Leader · FTA-Registered Tax Agency
+                  3x Clutch 2026 UAE Leader · SHAMS-Licensed UAE Accounting &amp; Tax Consultancy
                 </span>
                 <h2 className="font-display text-lg sm:text-xl font-bold text-[#0D1B2A] tracking-tight">
                   Award-Winning UAE Accounting, International Tax &amp; Advisory
                 </h2>
                 <p className="text-sm text-[#475569] leading-[1.6]">
-                  {CLUTCH_AWARD_CAPTION} Every fixed-fee package is overseen by FTA-Registered Tax Agent Glen Dias (SHAMS Licence 2646813.01).
+                  {CLUTCH_AWARD_CAPTION} Every fixed-fee package is overseen by Glen Dias, Founder, DiasUAE (UAE Accounting &amp; Tax Consultant), under SHAMS Licence 2646813.01.
                 </p>
               </div>
               <ClutchAwardBadge size="md" />
@@ -257,7 +257,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
               Need a Custom or Multi-Entity Fee Schedule?
             </h2>
             <p className="text-[#475569] text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-              Holding multiple UAE trade licenses or unsure which tier fits? Speak directly with an FTA-registered specialist for a fixed written proposal.
+              Holding multiple UAE trade licenses or unsure which tier fits? Speak directly with our UAE-licensed accounting and tax specialists for a fixed written proposal.
             </p>
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
               <button

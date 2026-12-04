@@ -32,7 +32,7 @@ interface PartnersPageProps {
 }
 
 const EMBED_SNIPPET =
-  '<a href="https://diasuae.ae/uae-tax-planner" target="_blank" rel="noopener">Free 2026 UAE Corporate Tax &amp; 5% VAT Calculator by Dias Accounting (FTA-Registered Tax Agents)</a>';
+  '<a href="https://diasuae.ae/uae-tax-planner" target="_blank" rel="noopener">Free 2026 UAE Corporate Tax &amp; 5% VAT Calculator by Dias Accounting (UAE-Licensed Accounting & Tax Consultants)</a>';
 
 const PARTNER_WHATSAPP_URL =
   "https://wa.me/971529226958?text=Hi%20Dias%20Accounting%2C%20we%20would%20like%20to%20partner%20and%20feature%20your%202026%20UAE%20Tax%20Calculator%20on%20our%20website.";
@@ -47,13 +47,13 @@ const ECOSYSTEM_PILLARS = [
   {
     title: "PRO & Corporate Services Agencies",
     description:
-      "Pair annual license renewals with fixed-fee IFRS bookkeeping from AED 400/month, quarterly 5% VAT Form 201 returns, and backlog ledger catch-up.",
+      "Pair annual license renewals with fixed-fee IFRS bookkeeping from AED 4,000/year, quarterly 5% VAT Form 201 returns, and backlog ledger catch-up.",
     icon: FileCheck2,
   },
   {
     title: "Legal Advisors & Corporate Counsel",
     description:
-      "Collaborate directly with FTA-Registered Tax Agents on 0% QFZP structuring, statutory interim and final dividend audits, and Transfer Pricing disclosures.",
+      "Collaborate directly with UAE-Licensed Accounting & Tax Consultants on 0% QFZP structuring, statutory interim and final dividend audits, and Transfer Pricing disclosures.",
     icon: Scale,
   },
   {
@@ -167,7 +167,7 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({
               <div className="pt-3 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-sm text-[#475569]">
                 <span className="inline-flex items-center gap-2 font-medium text-[#0D1B2A]">
                   <ShieldCheck className="w-4 h-4 text-[#1B4332] shrink-0" />
-                  <span>FTA-Registered Tax Agency</span>
+                  <span>SHAMS-Licensed UAE Accounting & Tax Consultancy</span>
                 </span>
                 <span className="text-[#CBD5E1] hidden sm:inline" aria-hidden="true">
                   ·
@@ -176,7 +176,7 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({
                 <span className="text-[#CBD5E1] hidden sm:inline" aria-hidden="true">
                   ·
                 </span>
-                <span>Fixed Retainers From AED 400/mo</span>
+                <span>Fixed Retainers From AED 4,000/year</span>
               </div>
             </div>
           </div>
@@ -240,7 +240,7 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({
                     rel="noopener"
                     className="text-sm font-semibold text-[#1B4332] hover:text-[#143326] underline underline-offset-2 transition-colors"
                   >
-                    Free 2026 UAE Corporate Tax &amp; 5% VAT Calculator by Dias Accounting (FTA-Registered Tax Agents)
+                    Free 2026 UAE Corporate Tax &amp; 5% VAT Calculator by Dias Accounting (UAE-Licensed Accounting & Tax Consultants)
                   </a>
                 </div>
                 <a

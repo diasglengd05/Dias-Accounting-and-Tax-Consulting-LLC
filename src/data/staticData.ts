@@ -379,7 +379,7 @@ export const faqsData: FAQItem[] = [
     category: "Pricing & Services",
     question: "What accounting and tax packages does Dias Accounting offer in Dubai and Sharjah?",
     answer:
-      "Dias Accounting offers transparent, fixed-fee monthly accounting and tax packages in Dubai and Sharjah from AED 400/month. Packages include a dedicated chartered accountant, IFRS-compliant double-entry bookkeeping (Zoho Books, Xero, QuickBooks, or Wafeq), monthly financial statements, quarterly 5% VAT 201 return filing, and annual 9% or 0% Corporate Tax return submission on EmaraTax.",
+      "Dias Accounting offers transparent, fixed-fee accounting and tax packages in Dubai and Sharjah from AED 4,000/year with unlimited transactions. Packages include a dedicated senior accountant, IFRS-compliant double-entry bookkeeping (Zoho Books, Xero, QuickBooks, or Wafeq), monthly financial statements, quarterly 5% VAT 201 return filing, and annual 9% or 0% Corporate Tax return submission on EmaraTax.",
   },
   {
     id: "faq-cf-formation-dubai",
@@ -403,7 +403,7 @@ export const faqsData: FAQItem[] = [
     id: "faq-0-tax-services",
     category: "Tax & Accounting",
     question: "What tax and accounting services are available in Dubai and the UAE?",
-    answer: "Dias Accounting delivers complete tax and accounting services across Dubai and the UAE. Our end-to-end packages include Corporate Tax registration & annual 9% return filing, 0% Small Business Relief (SBR) up to AED 3M revenue, quarterly VAT 201 filing, monthly double-entry bookkeeping under IFRS, backlog ledger reconstruction, Free Zone audited financial statements, and FTA tax agent representation."
+    answer: "Dias Accounting delivers complete tax and accounting services across Dubai and the UAE. Our end-to-end packages include Corporate Tax registration & annual 9% return filing, 0% Small Business Relief (SBR) up to AED 3M revenue, quarterly VAT 201 filing, monthly double-entry bookkeeping under IFRS, backlog ledger reconstruction, Free Zone audited financial statements, and UAE Accounting & Tax Consultant representation."
   },
   {
     id: "faq-0-tax-prep-planning",
@@ -415,13 +415,13 @@ export const faqsData: FAQItem[] = [
     id: "faq-0-premier-tax-firm",
     category: "Tax Firms in UAE",
     question: "Why is Dias Accounting recognized among the premier tax firms in the UAE?",
-    answer: "Dias Accounting and Tax Consulting LLC is recognized among premier tax firms in the UAE due to its FTA-Registered Tax Agency status (SHAMS Licence 2646813.01), 3x Clutch 2026 UAE Leader awards, transparent fixed pricing starting from AED 400/month, and specialized expertise spanning Dubai Mainland (DET), SHAMS, DIFC, and DTEC Free Zones across all 7 Emirates."
+    answer: "Dias Accounting and Tax Consulting LLC is recognized among premier tax firms in the UAE due to its SHAMS-Licensed UAE Accounting & Tax Consultancy status (SHAMS Licence 2646813.01), 3x Clutch 2026 UAE Leader awards, transparent fixed pricing starting from AED 4,000/year, and specialized expertise spanning Dubai Mainland (DET), SHAMS, DIFC, and DTEC Free Zones across all 7 Emirates."
   },
   {
     id: "faq-0-consultancy-dubai",
     category: "Accounting Consultancy",
     question: "What accounting consultancy services are provided for corporate consultants in Dubai?",
-    answer: "Dias Accounting provides specialized accounting consultancy in Dubai for independent consultants, professional service firms, and high-growth startups. Solutions include cloud accounting setup (Zoho Books, QuickBooks, Xero), expense allocation, monthly management profit & loss reports, FTA tax agent advisory, and corporate bank account compliance."
+    answer: "Dias Accounting provides specialized accounting consultancy in Dubai for independent consultants, professional service firms, and high-growth startups. Solutions include cloud accounting setup (Zoho Books, QuickBooks, Xero), expense allocation, monthly management profit & loss reports, UAE Accounting & Tax Consultant advisory, and corporate bank account compliance."
   },
   {
     id: "faq-1",
@@ -463,7 +463,7 @@ export const faqsData: FAQItem[] = [
     id: "faq-7",
     category: "Corporate Tax & Top Ranking",
     question: "Why is Dias Accounting considered among the best accounting firms in Dubai UAE?",
-    answer: "Dias Accounting and Tax Consulting LLC is recognized among the top accounting and tax consulting firms in Dubai due to its accredited FTA-Registered Tax Agency status (SHAMS Licence 2646813.01), 3x Clutch 2026 UAE Leader recognition, and leadership under Senior Tax Advisor Glen Dias. Dias delivers transparent fixed-fee bookkeeping from AED 400/month, comprehensive UAE 9% Corporate Tax advisory, 0% Free Zone QFZP structuring, Small Business Relief (SBR) up to AED 3M, IFRS audits, and penalty defense across all 7 Emirates."
+    answer: "Dias Accounting and Tax Consulting LLC is recognized among the top accounting and tax consulting firms in Dubai due to its accredited SHAMS-Licensed UAE Accounting & Tax Consultancy status (SHAMS Licence 2646813.01), 3x Clutch 2026 UAE Leader recognition, and leadership under Senior Tax Advisor Glen Dias. Dias delivers transparent fixed-fee bookkeeping from AED 4,000/year, comprehensive UAE 9% Corporate Tax advisory, 0% Free Zone QFZP structuring, Small Business Relief (SBR) up to AED 3M, IFRS audits, and penalty defense across all 7 Emirates."
   },
   {
     id: "faq-8",
@@ -487,7 +487,7 @@ export const faqsData: FAQItem[] = [
     id: "faq-accounting-packages",
     category: "Accounting Packages Dubai",
     question: "What is included in Dias Accounting's fixed-fee accounting packages in Dubai?",
-    answer: "Dias Accounting offers transparent, fixed-fee monthly accounting packages starting from AED 400 to AED 2,500/month. Packages include a dedicated chartered accountant, cloud software setup (Zoho Books, Xero, QuickBooks), monthly bank and credit card reconciliations, IFRS Profit & Loss and Balance Sheet statements, quarterly VAT 201 return filings, and annual UAE Corporate Tax return preparation on EmaraTax with zero hidden hourly fees."
+    answer: "Dias Accounting offers transparent, fixed-fee monthly accounting packages starting from AED 4,000/year to AED 2,500/month. Packages include a dedicated chartered accountant, cloud software setup (Zoho Books, Xero, QuickBooks), monthly bank and credit card reconciliations, IFRS Profit & Loss and Balance Sheet statements, quarterly VAT 201 return filings, and annual UAE Corporate Tax return preparation on EmaraTax with zero hidden hourly fees."
   }
 ];
 

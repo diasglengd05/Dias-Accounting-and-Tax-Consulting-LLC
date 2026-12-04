@@ -71,7 +71,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                 <BookOpen className="w-10 h-10 text-slate-300 mx-auto" />
                 <h3 className="font-display text-lg font-bold text-navy-950">No articles available</h3>
                 <p className="text-slate-500 text-xs sm:text-sm max-w-md mx-auto">
-                  New corporate tax briefings and FTA regulatory guides are being prepared by our chartered tax agents.
+                  New corporate tax briefings and FTA regulatory guides are being prepared by our senior UAE tax consultants.
                 </p>
               </div>
             ) : (

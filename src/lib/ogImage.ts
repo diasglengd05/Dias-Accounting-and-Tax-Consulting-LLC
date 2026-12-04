@@ -41,7 +41,7 @@ export function getDefaultOgImageUrl(baseUrl?: string): string {
   const params = new URLSearchParams({
     title: "Corporate Tax, VAT & Bookkeeping Experts Dubai UAE",
     author: "Glen Dias",
-    role: "FTA Registered Tax Agent & Senior Advisor",
+    role: "UAE Accounting & Tax Consultant & Senior Advisor",
     tag: "UAE Tax Compliance",
     date: "2025/2026 Regulations",
     readTime: "FTA Certified",

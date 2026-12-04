@@ -108,7 +108,7 @@ export default function StickyActionCtaBar({
             <Lock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
             <span className="font-semibold text-white">256-Bit SSL</span>
             <span className="text-slate-500">·</span>
-            <span className="text-gold-400">FTA Registered Agency</span>
+            <span className="text-gold-400">UAE-Licensed Agency</span>
           </div>
 
           {/* Action 1: Book a Free Consultation */}

@@ -98,10 +98,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     applyPageSEO({
       title: "Contact Dias Accounting | Book Free UAE Tax Consultation",
       description:
-        "Schedule a free consultation with FTA-Registered Tax Agent Glen Dias. SHAMS & Dubai advisory desk for UAE Corporate Tax, 5% VAT, and IFRS bookkeeping.",
+        "Schedule a free consultation with Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant). SHAMS & Dubai advisory desk for UAE Corporate Tax, 5% VAT, and IFRS bookkeeping.",
       canonicalPath: "/contact",
       keywords:
-        "contact tax consultant dubai, book tax consultation uae, fta tax agent phone number, dias accounting office",
+        "contact tax consultant dubai, book tax consultation uae, UAE Accounting & Tax Consultant phone number, dias accounting office",
     });
     upsertJsonLd(
       "page-breadcrumb-jsonld",
@@ -235,7 +235,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               <div className="lg:col-span-5 space-y-10">
                 <div className="space-y-4">
                   <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#856422]">
-                    FTA-Registered Tax Agency · UAE
+                    SHAMS-Licensed UAE Accounting & Tax Consultancy · UAE
                   </span>
                   <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-[#0D1B2A] tracking-tight leading-[1.12]">
                     Book Your Free Consultation

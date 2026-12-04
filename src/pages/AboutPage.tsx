@@ -37,13 +37,13 @@ const OPERATING_PRINCIPLES = [
     icon: UserCheck,
     title: "Direct Senior Access",
     description:
-      "Every engagement is led by experienced UAE chartered accountants and FTA tax agents—never delegated to junior offshore call centres.",
+      "Every engagement is led by experienced UAE chartered accountants and UAE Accounting & Tax Consultants—never delegated to junior offshore call centres.",
   },
   {
     icon: Scale,
     title: "Fixed-Fee Clarity",
     description:
-      "Predictable monthly retainers starting from AED 400/month with upfront scope agreements and zero hourly billing surprises.",
+      "Predictable monthly retainers starting from AED 4,000/year with upfront scope agreements and zero hourly billing surprises.",
   },
   {
     icon: ShieldCheck,
@@ -55,7 +55,7 @@ const OPERATING_PRINCIPLES = [
 
 const CREDENTIALS_ROW = [
   { icon: Award, label: "Chartered Accountant (CA) · B.Com" },
-  { icon: ShieldCheck, label: "FTA Registered Tax Agent" },
+  { icon: ShieldCheck, label: "UAE Accounting & Tax Consultant" },
   { icon: Building2, label: "SHAMS License 2646813.01" },
   { icon: CalendarClock, label: "15+ Years UAE Practice" },
 ];
@@ -77,7 +77,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
     applyPageSEO({
       title: "About Dias Accounting | FTA Tax Consultants Dubai & UAE",
       description:
-        "Led by FTA-Registered Tax Agent Glen Dias, Dias Accounting delivers Corporate Tax advisory, VAT compliance, and IFRS bookkeeping across Dubai & Sharjah.",
+        "Led by Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant), Dias Accounting delivers Corporate Tax advisory, VAT compliance, and IFRS bookkeeping across Dubai & Sharjah.",
       canonicalPath: "/about",
       keywords:
         "Glen Dias tax advisor, Dias Accounting LLC, certified tax consultant Dubai, tax consulting services in uae, tax advisory services in dubai",
@@ -207,7 +207,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                         Glen Gilbert Dias
                       </p>
                       <p className="text-sm text-[#475569] mt-1">
-                        Senior Tax Advisor &amp; FTA Registered Tax Agent
+                        Senior Tax Advisor &amp; UAE Accounting & Tax Consultant
                       </p>
                     </div>
 
@@ -287,7 +287,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   </li>
                 </ul>
                 <p className="text-sm text-[#475569] leading-[1.65] max-w-[65ch]">
-                  {CLUTCH_AWARD_CAPTION} Alongside our Federal Tax Authority (FTA) Registered Tax Agency status, these distinctions reflect our partner-led rigor across cross-border UAE tax structuring, cash-flow modeling, financial risk governance, IFRS reporting, and Fractional CFO advisory.
+                  {CLUTCH_AWARD_CAPTION} Alongside our SHAMS-Licensed UAE Accounting & Tax Consultancy credentials (Licence 2646813.01), these distinctions reflect our partner-led rigor across cross-border UAE tax structuring, cash-flow modeling, financial risk governance, IFRS reporting, and Fractional CFO advisory.
                 </p>
               </div>
             </div>
@@ -411,7 +411,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         <SectionCTA
           variant="navy"
           eyebrow="Direct Partner Advisory"
-          title="Speak directly with an FTA-Registered Tax Agent."
+          title="Speak directly with a UAE Accounting & Tax Consultant."
           description="Schedule a confidential 15-minute review of your UAE accounting, VAT, or Corporate Tax position, or compare our transparent fixed-fee monthly plans."
           ctaLabel="Book Free Consultation"
           onCtaClick={() => onNavigate("/contact")}

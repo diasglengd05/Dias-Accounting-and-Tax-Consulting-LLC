@@ -71,7 +71,7 @@ export const SmallBusinessTaxReliefPage: React.FC<PageProps> = ({
     applyPageSEO({
       title: "UAE Small Business Tax Relief (AED 3M) | Dias Accounting",
       description:
-        "Check eligibility for 0% UAE Small Business Relief (revenue up to AED 3M, extended to 2029). IFRS bookkeeping & Corporate Tax filing from AED 400/mo.",
+        "Check eligibility for 0% UAE Small Business Relief (revenue up to AED 3M, extended to 2029). IFRS bookkeeping & Corporate Tax filing from AED 4,000/year.",
       canonicalPath,
       keywords:
         "Small Business Corporate Tax Relief Dubai, UAE small business relief 2029, 0% corporate tax UAE, Ministerial Decision 73 of 2023, EmaraTax SBR election",
@@ -113,12 +113,12 @@ export const SmallBusinessTaxReliefPage: React.FC<PageProps> = ({
         { value: "Article 21", label: "EmaraTax Election Basis" },
       ]}
       tocItems={TOC_ITEMS}
-      guidancePrompt="Want an FTA-registered agent to verify your revenue ceiling and file your Article 21 SBR election cleanly?"
+      guidancePrompt="Want a UAE-Licensed Tax Consultant to verify your revenue ceiling and file your Article 21 SBR election cleanly?"
       closingCta={{
         eyebrow: "MicroBiz CT & Retainers",
         title: "File Your 0% Small Business Relief Return Properly",
         description:
-          "Standalone SBR EmaraTax filing is available from a flat AED 500, or bundled with monthly IFRS bookkeeping from AED 400/month.",
+          "Standalone SBR EmaraTax filing is available from a flat AED 500, or bundled with monthly IFRS bookkeeping from AED 4,000/year.",
         ctaLabel: "Book Free Consultation",
       }}
       onNavigate={navigate}
@@ -237,7 +237,7 @@ export const SmallBusinessTaxReliefPage: React.FC<PageProps> = ({
             How Dias Accounting Secures Your SBR Election
           </h2>
           <p className="text-sm sm:text-base text-[#475569] leading-[1.65] max-w-[68ch]">
-            Our FTA-registered agents handle revenue verification, EmaraTax submission, and statutory archival end to end.
+            Our UAE-Licensed Tax Consultants handle revenue verification, EmaraTax submission, and statutory archival end to end.
           </p>
         </div>
 

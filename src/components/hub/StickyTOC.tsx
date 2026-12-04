@@ -109,7 +109,7 @@ export const StickyTOC: React.FC<StickyTOCProps & { activeId: string; onJump: (i
   activeId,
   onJump,
   onBookConsultation,
-  guidancePrompt = "Speak directly with an FTA-registered specialist for tailored UAE compliance advice.",
+  guidancePrompt = "Speak directly with a UAE-licensed specialist for tailored UAE compliance advice.",
 }) => {
   return (
     <aside className="hidden lg:block lg:sticky lg:top-24 space-y-6">
