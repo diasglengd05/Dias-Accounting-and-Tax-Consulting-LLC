@@ -20,7 +20,9 @@ import {
 
 // Imports from our modular files
 import { Service, BlogPost } from "./types";
-import { type BloggerPost, normalizeSlugParam } from "./utils/bloggerFeed";
+import type { BloggerPost } from "./utils/bloggerFeed";
+import type { BloggerPostPreview } from "./utils/bloggerPreviews";
+import { normalizeSlugParam } from "./utils/slugUtils";
 import {
   ANONYMIZED_CLIENT_ENGAGEMENTS,
   faqsData,
@@ -28,7 +30,6 @@ import {
   GOOGLE_BUSINESS_URL,
   GOOGLE_RATING_STATS,
 } from "./data/staticData";
-import { blogsData } from "./data/blogsData";
 import PageNavigation from "./components/PageNavigation";
 import PageFooter from "./components/PageFooter";
 import useDynamicSEO from "./hooks/useDynamicSEO";
@@ -36,11 +37,13 @@ import { LanguageProvider, useLanguage } from "./i18n/LanguageContext";
 import LazyMount from "./components/LazyMount";
 import { ClutchAwardBadge, ClutchRatingWidget } from "./components/ClutchBadges";
 import OfficialRecognitionSection from "./components/OfficialRecognitionSection";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import TaxAgentReviewStrip from "./components/TaxAgentReviewStrip";
 import PageMainTransition, { RouteTransitionProvider } from "./components/PageMainTransition";
+import PricingSection from "./components/PricingSection";
+import SameDayQuoteBox from "./components/SameDayQuoteBox";
+import { CLIENT_LAZY_PAGES, type RoutePageRegistry } from "./routes/lazyRoutePages";
 
-// Lazy-loaded components for fast mobile JS execution & small initial bundle size
+// Lazy-loaded below-the-fold & modal components for minimal initial mobile JS bundle
 const GoogleOfficeMap = React.lazy(() => import("./components/GoogleOfficeMap"));
 const GooglePreferredSourceModal = React.lazy(() => import("./components/GooglePreferredSourceModal"));
 const BlogModal = React.lazy(() => import("./components/BlogModal"));
@@ -56,31 +59,8 @@ const CookieConsentBanner = React.lazy(() => import("./components/CookieConsentB
 const MonthlyPackageConversionStrip = React.lazy(
   () => import("./components/MonthlyPackageConversionStrip")
 );
-// Route pages imported directly so build-time SSG renderToString outputs full HTML & <h1> with zero Suspense fallback
-import { SmallBusinessTaxReliefPage } from "./pages/SmallBusinessTaxReliefPage";
-import { DifcDtecAccountingPage } from "./pages/DifcDtecAccountingPage";
-import { DividendsAuditPage } from "./pages/DividendsAuditPage";
-import ServicesPage from "./pages/ServicesPage";
-import CompanySetupPage from "./pages/CompanySetupPage";
-import PricingPage from "./pages/PricingPage";
-import WhyChooseUsPage from "./pages/WhyChooseUsPage";
-import AboutPage from "./pages/AboutPage";
-import TermsPage from "./pages/TermsPage";
-import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
-import BlogsPage from "./pages/BlogsPage";
-import BlogDetailPage from "./pages/BlogDetailPage";
-import TestimonialsPage from "./pages/TestimonialsPage";
 const HomepageInsightsSection = React.lazy(() => import("./components/HomepageInsightsSection"));
-import FaqsPage from "./pages/FaqsPage";
-import ContactPage from "./pages/ContactPage";
-import TaxPlannerPage from "./pages/TaxPlannerPage";
-import ServiceDetailPage from "./pages/ServiceDetailPage";
-import VatPlannerPage from "./pages/VatPlannerPage";
-import FtaDeadlinesPage from "./pages/FtaDeadlinesPage";
-import PartnersPage from "./pages/PartnersPage";
-import PricingSection from "./components/PricingSection";
-import ScopeInstantQuoteBuilder from "./components/ScopeInstantQuoteBuilder";
-import SameDayQuoteBox from "./components/SameDayQuoteBox";
+const ScopeInstantQuoteBuilder = React.lazy(() => import("./components/ScopeInstantQuoteBuilder"));
 
 const normalizeAppPath = (rawPath: string): string => {
   const pathOnly = (rawPath || "/").split("?")[0];
@@ -197,10 +177,15 @@ const SOFTWARE_ECOSYSTEM = [
 function MainApp({
   initialPath,
   initialBloggerPosts,
+  initialBloggerPreviews,
+  routePages,
 }: {
   initialPath?: string;
   initialBloggerPosts?: BloggerPost[];
+  initialBloggerPreviews?: BloggerPostPreview[];
+  routePages?: RoutePageRegistry;
 }) {
+  const Pages = routePages ?? CLIENT_LAZY_PAGES;
   const { language } = useLanguage();
   const isAr = language === "ar";
 
@@ -306,9 +291,9 @@ function MainApp({
     return () => window.removeEventListener("popstate", syncAndConsolidateHome);
   }, []);
 
-  // Reset scroll cleanly right after the outgoing route finishes its exit animation
-  const handleRouteExitComplete = () => {
-    if (typeof window === "undefined") return;
+  // Reset scroll cleanly when navigating between routes
+  useEffect(() => {
+    if (!hasNavigated || typeof window === "undefined") return;
 
     const targetHash =
       pendingHashRef.current ||
@@ -321,17 +306,17 @@ function MainApp({
     pendingHashRef.current = null;
 
     if (targetHash) {
-      window.setTimeout(() => {
+      const timer = window.setTimeout(() => {
         const el = document.getElementById(targetHash);
         if (el) {
           el.scrollIntoView({ behavior: "smooth" });
         }
       }, 80);
-      return;
+      return () => window.clearTimeout(timer);
     }
 
     window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
-  };
+  }, [normalizedRouteKey, hasNavigated]);
 
   const navigateTo = (path: string) => {
     if (typeof window !== "undefined") {
@@ -389,7 +374,6 @@ function MainApp({
   // Selected details for modals
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [selectedBlog, setSelectedBlog] = useState<BlogPost | null>(null);
-  const [allBlogs, setAllBlogs] = useState<BlogPost[]>(blogsData);
   const [seoDashboardOpen, setSeoDashboardOpen] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
 
@@ -499,47 +483,6 @@ function MainApp({
 
   // Deep-linking support for SEO Blog articles (#blog-[id]) & SEO Engine (#seo-engine)
   useEffect(() => {
-    // Fetch latest dynamic blog posts from server feed and merge with static blogs
-    fetch("/api/blogs")
-      .then((r) => r.json())
-      .then((data) => {
-        if (data && data.success && Array.isArray(data.blogs) && data.blogs.length > 0) {
-          const normTitle = (t: string) =>
-            (t || "")
-              .toLowerCase()
-              .replace(/&amp;/g, "and")
-              .replace(/[^\w\s]/g, " ")
-              .replace(/\s+/g, " ")
-              .trim();
-          const seenIds = new Set<string>();
-          const seenTitles = new Set<string>();
-          let hasAuditThresholds = false;
-          let hasEnforcement = false;
-
-          const deduped: BlogPost[] = [];
-          for (const item of [...data.blogs, ...blogsData]) {
-            if (!item || !item.id || !item.title) continue;
-            const norm = normTitle(item.title);
-            const isAuditThresholds =
-              norm.includes("uae corporate tax return preparation") && norm.includes("audit threshold");
-            const isEnforcement = norm.includes("uae corporate tax enforcement");
-            if (seenIds.has(item.id) || seenTitles.has(norm)) continue;
-            if (isAuditThresholds && hasAuditThresholds) continue;
-            if (isEnforcement && hasEnforcement) continue;
-            seenIds.add(item.id);
-            seenTitles.add(norm);
-            if (isAuditThresholds) hasAuditThresholds = true;
-            if (isEnforcement) hasEnforcement = true;
-            deduped.push(item);
-          }
-          deduped.sort((a, b) => (new Date(b.date).getTime() || 0) - (new Date(a.date).getTime() || 0));
-          setAllBlogs(deduped);
-        }
-      })
-      .catch((err) => {
-        console.warn("Failed to fetch dynamic blogs, using static fallback:", err);
-      });
-
     const handleHashChange = () => {
       const hash = window.location.hash;
 
@@ -591,286 +534,343 @@ function MainApp({
   );
 
   const renderRouteView = (): React.ReactNode => {
-    // Dedicated Landing Page Routes
+    // Dedicated Landing Page Routes (all lazy-loaded in client bundle; synchronous in SSG)
     if (currentPath === "/small-business-tax-relief") {
+      const Page = Pages.SmallBusinessTaxReliefPage;
       return (
         <Suspense fallback={renderPageFallback("Loading Small Business Relief Hub...")}>
-          <SmallBusinessTaxReliefPage onNavigate={navigateTo} />
+          <Page onNavigate={navigateTo} />
         </Suspense>
       );
     }
 
-  if (
-    currentPath === "/difc-dtec-accounting" ||
-    currentPath === "/dtec-accounting" ||
-    currentPath === "/accounting-services-in-dtec" ||
-    currentPath === "/tax-planning-difc" ||
-    currentPath === "/tax-planning-difc.html"
-  ) {
-    return <DifcDtecAccountingPage onNavigate={navigateTo} />;
-  }
-
-  if (
-    currentPath === "/dividends-audit" ||
-    currentPath === "/dividends-audit-dubai" ||
-    currentPath === "/dividends-audit-uae"
-  ) {
-    return (
-      <Suspense fallback={renderPageFallback("Loading Dividend Audit Hub...")}>
-        <DividendsAuditPage onNavigate={navigateTo} />
-      </Suspense>
-    );
-  }
-
-  const normalizedCurrentPath = currentPath.toLowerCase().replace(/\/+$/, "") || "/";
-
-  if (
-    normalizedCurrentPath === "/services/business-incorporation" ||
-    normalizedCurrentPath === "/services/business-incorporation-services" ||
-    normalizedCurrentPath === "/business-incorporation-services" ||
-    normalizedCurrentPath === "/business-incorporation"
-  ) {
-    return (
-      <Suspense fallback={renderPageFallback("Loading Business Incorporation Services...")}>
-        <ServiceDetailPage
-          serviceId="business-incorporation"
-          onNavigate={navigateTo}
-          onOpenAudit={() => setTaxHealthModalOpen(true)}
-          onOpenPrivacy={() => setPrivacyOpen(true)}
-          onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
-        />
-      </Suspense>
-    );
-  }
-
-  if (currentPath === "/services") {
-    return (
-      <Suspense fallback={renderPageFallback("Loading Services...")}>
-        <ServicesPage
-          onNavigate={navigateTo}
-          onOpenAudit={() => setTaxHealthModalOpen(true)}
-          onOpenPrivacy={() => setPrivacyOpen(true)}
-          onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
-        />
-      </Suspense>
-    );
-  }
-
-  if (currentPath.startsWith("/services/") || currentPath.startsWith("/service/")) {
-    const rawServiceId = currentPath.replace(/^\/(services|service)\//, "").split("/")[0].split("?")[0].split("#")[0];
-    return (
-      <Suspense fallback={renderPageFallback("Loading Service Details...")}>
-        <ServiceDetailPage
-          serviceId={rawServiceId}
-          onNavigate={navigateTo}
-          onOpenAudit={() => setTaxHealthModalOpen(true)}
-          onOpenPrivacy={() => setPrivacyOpen(true)}
-          onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
-        />
-      </Suspense>
-    );
-  }
-
-  if (currentPath === "/company-setup") {
-    return (
-      <CompanySetupPage
-        onNavigate={navigateTo}
-        onOpenAudit={() => setTaxHealthModalOpen(true)}
-        onOpenPrivacy={() => setPrivacyOpen(true)}
-        onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
-      />
-    );
-  }
-
-  if (currentPath === "/pricing") {
-    return (
-      <PricingPage
-        onNavigate={navigateTo}
-        onOpenAudit={() => setTaxHealthModalOpen(true)}
-        onOpenPrivacy={() => setPrivacyOpen(true)}
-        onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
-      />
-    );
-  }
-
-  if (currentPath === "/partners") {
-    return (
-      <Suspense fallback={renderPageFallback("Loading UAE Business Ecosystem & Partners...")}>
-        <PartnersPage
-          onNavigate={navigateTo}
-          onOpenAudit={() => setTaxHealthModalOpen(true)}
-          onOpenPrivacy={() => setPrivacyOpen(true)}
-          onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
-        />
-      </Suspense>
-    );
-  }
-
-  if (
-    currentPath === "/uae-tax-planner" ||
-    currentPath === "/tax-planner" ||
-    currentPath === "/tax-calculator" ||
-    currentPath === "/calculator" ||
-    currentPath === "/corporate-tax-calculator" ||
-    currentPath === "/tax-savings" ||
-    currentPath === "/tax-savings-assessment"
-  ) {
-    return (
-      <TaxPlannerPage
-        onNavigate={navigateTo}
-        onOpenAudit={() => setTaxHealthModalOpen(true)}
-        onOpenPrivacy={() => setPrivacyOpen(true)}
-        onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
-      />
-    );
-  }
-
-  if (currentPath === "/uae-vat-calculator" || currentPath === "/vat-calculator" || currentPath === "/vat-planner") {
-    return (
-      <Suspense fallback={renderPageFallback("Loading UAE VAT Calculator...")}>
-        <VatPlannerPage
-          onNavigate={navigateTo}
-          onOpenAudit={() => setTaxHealthModalOpen(true)}
-          onOpenPrivacy={() => setPrivacyOpen(true)}
-          onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
-        />
-      </Suspense>
-    );
-  }
-
-  if (currentPath === "/fta-deadlines" || currentPath === "/tax-deadlines" || currentPath === "/deadline-calculator") {
-    return (
-      <Suspense fallback={renderPageFallback("Loading FTA Deadlines Calendar...")}>
-        <FtaDeadlinesPage
-          onNavigate={navigateTo}
-          onOpenAudit={() => setTaxHealthModalOpen(true)}
-          onOpenPrivacy={() => setPrivacyOpen(true)}
-          onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
-        />
-      </Suspense>
-    );
-  }
-
-  if (currentPath === "/about") {
-    return (
-      <Suspense fallback={renderPageFallback("Loading About Dias...")}>
-        <AboutPage
-          onNavigate={navigateTo}
-          onOpenAudit={() => setTaxHealthModalOpen(true)}
-          onOpenPrivacy={() => navigateTo("/privacy-policy")}
-          onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
-        />
-      </Suspense>
-    );
-  }
-
-  if (currentPath === "/why-choose-us") {
-    return (
-      <Suspense fallback={renderPageFallback("Loading Why Dias Hub...")}>
-        <WhyChooseUsPage
-          onNavigate={navigateTo}
-          onOpenAudit={() => setTaxHealthModalOpen(true)}
-          onOpenPrivacy={() => setPrivacyOpen(true)}
-          onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
-        />
-      </Suspense>
-    );
-  }
-
-  if (currentPath === "/privacy-policy" || currentPath === "/privacy") {
-    return (
-      <Suspense fallback={renderPageFallback("Loading Privacy Policy...")}>
-        <PrivacyPolicyPage
-          onNavigate={navigateTo}
-          onOpenAudit={() => setTaxHealthModalOpen(true)}
-        />
-      </Suspense>
-    );
-  }
-
-  if (currentPath === "/terms" || currentPath === "/terms-of-service" || currentPath === "/terms-and-conditions") {
-    return (
-      <Suspense fallback={renderPageFallback("Loading Terms of Engagement...")}>
-        <TermsPage
-          onNavigate={navigateTo}
-          onOpenAudit={() => setTaxHealthModalOpen(true)}
-        />
-      </Suspense>
-    );
-  }
-
-  if (currentPath.startsWith("/blog/") || currentPath.startsWith("/blogs/")) {
-    const blogSlug = normalizeSlugParam(currentPath);
-    if (!blogSlug) {
+    if (
+      currentPath === "/difc-dtec-accounting" ||
+      currentPath === "/dtec-accounting" ||
+      currentPath === "/accounting-services-in-dtec" ||
+      currentPath === "/tax-planning-difc" ||
+      currentPath === "/tax-planning-difc.html"
+    ) {
+      const Page = Pages.DifcDtecAccountingPage;
       return (
-        <BlogsPage
-          initialPosts={initialBloggerPosts}
-          onNavigate={navigateTo}
-          onOpenAudit={() => setTaxHealthModalOpen(true)}
-          onOpenPrivacy={() => setPrivacyOpen(true)}
-          onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
-        />
+        <Suspense fallback={renderPageFallback("Loading DIFC & DTEC Tax Planning...")}>
+          <Page onNavigate={navigateTo} />
+        </Suspense>
       );
     }
-    return (
-      <BlogDetailPage
-        blogSlug={blogSlug}
-        initialPosts={initialBloggerPosts}
-        allBlogs={allBlogs}
-        onNavigate={navigateTo}
-        onOpenAudit={() => setTaxHealthModalOpen(true)}
-        onOpenPrivacy={() => setPrivacyOpen(true)}
-        onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
-      />
-    );
-  }
 
-  if (currentPath === "/blog" || currentPath === "/blogs" || currentPath === "/insights") {
-    return (
-      <BlogsPage
-        initialPosts={initialBloggerPosts}
-        onNavigate={navigateTo}
-        onOpenAudit={() => setTaxHealthModalOpen(true)}
-        onOpenPrivacy={() => setPrivacyOpen(true)}
-        onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
-      />
-    );
-  }
+    if (
+      currentPath === "/dividends-audit" ||
+      currentPath === "/dividends-audit-dubai" ||
+      currentPath === "/dividends-audit-uae"
+    ) {
+      const Page = Pages.DividendsAuditPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading Dividend Audit Hub...")}>
+          <Page onNavigate={navigateTo} />
+        </Suspense>
+      );
+    }
 
-  if (currentPath === "/testimonials" || currentPath === "/reviews") {
-    return (
-      <TestimonialsPage
-        onNavigate={navigateTo}
-        onOpenAudit={() => setTaxHealthModalOpen(true)}
-        onOpenPrivacy={() => setPrivacyOpen(true)}
-        onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
-      />
-    );
-  }
+    const normalizedCurrentPath = currentPath.toLowerCase().replace(/\/+$/, "") || "/";
 
-  if (currentPath === "/faqs" || currentPath === "/faq") {
-    return (
-      <FaqsPage
-        onNavigate={navigateTo}
-        onOpenAudit={() => setTaxHealthModalOpen(true)}
-        onOpenPrivacy={() => setPrivacyOpen(true)}
-        onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
-      />
-    );
-  }
+    if (
+      normalizedCurrentPath === "/services/business-incorporation" ||
+      normalizedCurrentPath === "/services/business-incorporation-services" ||
+      normalizedCurrentPath === "/business-incorporation-services" ||
+      normalizedCurrentPath === "/business-incorporation"
+    ) {
+      const Page = Pages.ServiceDetailPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading Business Incorporation Services...")}>
+          <Page
+            serviceId="business-incorporation"
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
 
-  if (currentPath === "/contact" || currentPath === "/book-consultation") {
-    return (
-      <Suspense fallback={renderPageFallback("Loading Contact Desk...")}>
-        <ContactPage
-          onNavigate={navigateTo}
-          onOpenAudit={() => setTaxHealthModalOpen(true)}
-          onOpenPrivacy={() => setPrivacyOpen(true)}
-          onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
-        />
-      </Suspense>
-    );
-  }
+    if (currentPath === "/services") {
+      const Page = Pages.ServicesPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading Services...")}>
+          <Page
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
+
+    if (currentPath.startsWith("/services/") || currentPath.startsWith("/service/")) {
+      const rawServiceId = currentPath
+        .replace(/^\/(services|service)\//, "")
+        .split("/")[0]
+        .split("?")[0]
+        .split("#")[0];
+      const Page = Pages.ServiceDetailPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading Service Details...")}>
+          <Page
+            serviceId={rawServiceId}
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
+
+    if (currentPath === "/company-setup") {
+      const Page = Pages.CompanySetupPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading UAE Company Setup...")}>
+          <Page
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
+
+    if (currentPath === "/pricing") {
+      const Page = Pages.PricingPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading Fixed-Fee Pricing...")}>
+          <Page
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
+
+    if (currentPath === "/partners") {
+      const Page = Pages.PartnersPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading UAE Business Ecosystem & Partners...")}>
+          <Page
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
+
+    if (
+      currentPath === "/uae-tax-planner" ||
+      currentPath === "/tax-planner" ||
+      currentPath === "/tax-calculator" ||
+      currentPath === "/calculator" ||
+      currentPath === "/corporate-tax-calculator" ||
+      currentPath === "/tax-savings" ||
+      currentPath === "/tax-savings-assessment"
+    ) {
+      const Page = Pages.TaxPlannerPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading 2026 UAE Tax Calculator...")}>
+          <Page
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
+
+    if (
+      currentPath === "/uae-vat-calculator" ||
+      currentPath === "/vat-calculator" ||
+      currentPath === "/vat-planner"
+    ) {
+      const Page = Pages.VatPlannerPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading UAE VAT Calculator...")}>
+          <Page
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
+
+    if (
+      currentPath === "/fta-deadlines" ||
+      currentPath === "/tax-deadlines" ||
+      currentPath === "/deadline-calculator"
+    ) {
+      const Page = Pages.FtaDeadlinesPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading FTA Deadlines Calendar...")}>
+          <Page
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
+
+    if (currentPath === "/about") {
+      const Page = Pages.AboutPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading About Dias...")}>
+          <Page
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+            onOpenPrivacy={() => navigateTo("/privacy-policy")}
+            onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
+
+    if (currentPath === "/why-choose-us") {
+      const Page = Pages.WhyChooseUsPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading Why Dias Hub...")}>
+          <Page
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
+
+    if (currentPath === "/privacy-policy" || currentPath === "/privacy") {
+      const Page = Pages.PrivacyPolicyPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading Privacy Policy...")}>
+          <Page
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
+
+    if (
+      currentPath === "/terms" ||
+      currentPath === "/terms-of-service" ||
+      currentPath === "/terms-and-conditions"
+    ) {
+      const Page = Pages.TermsPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading Terms of Engagement...")}>
+          <Page
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
+
+    if (currentPath.startsWith("/blog/") || currentPath.startsWith("/blogs/")) {
+      const blogSlug = normalizeSlugParam(currentPath);
+      if (!blogSlug) {
+        const Page = Pages.BlogsPage;
+        return (
+          <Suspense fallback={renderPageFallback("Loading Tax & IFRS Insights...")}>
+            <Page
+              initialPosts={initialBloggerPosts}
+              onNavigate={navigateTo}
+              onOpenAudit={() => setTaxHealthModalOpen(true)}
+              onOpenPrivacy={() => setPrivacyOpen(true)}
+              onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+            />
+          </Suspense>
+        );
+      }
+      const DetailPage = Pages.BlogDetailPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading Article...")}>
+          <DetailPage
+            blogSlug={blogSlug}
+            initialPosts={initialBloggerPosts}
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
+
+    if (currentPath === "/blog" || currentPath === "/blogs" || currentPath === "/insights") {
+      const Page = Pages.BlogsPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading Tax & IFRS Insights...")}>
+          <Page
+            initialPosts={initialBloggerPosts}
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
+
+    if (currentPath === "/testimonials" || currentPath === "/reviews") {
+      const Page = Pages.TestimonialsPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading Verified Client Reviews...")}>
+          <Page
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
+
+    if (currentPath === "/faqs" || currentPath === "/faq") {
+      const Page = Pages.FaqsPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading UAE Tax FAQs...")}>
+          <Page
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
+
+    if (currentPath === "/contact" || currentPath === "/book-consultation") {
+      const Page = Pages.ContactPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading Contact Desk...")}>
+          <Page
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
 
   if (currentPath === "/admin" || currentPath === "/inquiry-sheet" || currentPath === "/admin/sheet" || currentPath === "/inquiries") {
     return (
@@ -957,7 +957,7 @@ function MainApp({
                 <div className="space-y-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#856422]">
                     {isAr
-                      ? "دياس الإمارات · وكالة ضريبية مسجلة لدى الهيئة · فائز بجائزة كلاتش 2026 ثلاث مرات"
+                      ? "دياس الإمارات · استشارات محاسبية وضريبية مرخصة في شمس · فائز بجائزة كلاتش 2026 ثلاث مرات"
                       : "DIASUAE · SHAMS-Licensed UAE Accounting & Tax Consultancy · 3x CLUTCH 2026 UAE LEADER"}
                   </p>
 
@@ -979,7 +979,7 @@ function MainApp({
 
                   <p className="text-base sm:text-lg text-[#475569] leading-[1.65] max-w-[62ch]">
                     {isAr
-                      ? "تقدم دياس الإمارات (دياس للمحاسبة والاستشارات الضريبية ذ.م.م) مسك الدفاتر وفق معايير IFRS، والامتثال لضريبة القيمة المضافة 5%، وإقرارات ضريبة الشركات 9% في دبي ومركز دبي المالي العالمي ومدينة الشارقة للإعلام بباقات شهرية ثابتة تبدأ من 400 درهم/شهرياً."
+                      ? "تقدم دياس الإمارات (دياس للمحاسبة والاستشارات الضريبية ذ.م.م) مسك الدفاتر وفق معايير IFRS بمعاملات غير محدودة، والامتثال لضريبة القيمة المضافة 5%، وإقرارات ضريبة الشركات 9% في دبي ومركز دبي المالي العالمي ومدينة الشارقة للإعلام بباقات سنوية ثابتة تبدأ من 4,000 درهم سنوياً."
                       : "DiasUAE (Dias Accounting and Tax Consulting LLC) delivers senior-led IFRS bookkeeping, 5% VAT compliance, and 9% Corporate Tax filings across Dubai, DIFC, and SHAMS—on fixed monthly packages from AED 4,000/year."}
                   </p>
                 </div>
@@ -1013,7 +1013,7 @@ function MainApp({
                 {/* Subtle Single-Line Trust Bar */}
                 <div className="pt-2 flex flex-wrap items-center gap-x-3 gap-y-2.5 text-sm text-[#475569]">
                   <span className="font-medium text-[#0D1B2A]">
-                    {isAr ? "وكالة ضريبية مسجلة لدى الهيئة · رخصة شمس 2646813.01" : "SHAMS-Licensed UAE Accounting & Tax Consultancy · SHAMS Licence 2646813.01"}
+                    {isAr ? "استشارات محاسبية وضريبية مرخصة · رخصة شمس 2646813.01" : "SHAMS-Licensed UAE Accounting & Tax Consultancy · SHAMS Licence 2646813.01"}
                   </span>
                   <span aria-hidden="true" className="text-slate-300">•</span>
                   <ClutchRatingWidget />
@@ -1571,12 +1571,22 @@ function MainApp({
           </div>
         </section>
 
-        {/* 5.5 Step-by-Step Guided Scope Selector Underneath Pricing */}
-        <ScopeInstantQuoteBuilder
-          id="instant-quote"
-          onNavigate={navigateTo}
-          onSelectScopeForBooking={(summary) => handlePreselectedCallBooking(summary)}
-        />
+        {/* 5.5 Step-by-Step Guided Scope Selector Underneath Pricing (lazy-mounted below the fold) */}
+        <LazyMount minHeight={480} sectionId="instant-quote">
+          <React.Suspense
+            fallback={
+              <div className="py-16 min-h-[480px] bg-white border-t border-slate-200 flex items-center justify-center text-sm text-slate-400">
+                Loading instant quote builder...
+              </div>
+            }
+          >
+            <ScopeInstantQuoteBuilder
+              id="instant-quote"
+              onNavigate={navigateTo}
+              onSelectScopeForBooking={(summary) => handlePreselectedCallBooking(summary)}
+            />
+          </React.Suspense>
+        </LazyMount>
 
         {/* 6. Verified Client Feedback & Anonymized Engagement Snapshots */}
         <section
@@ -1681,18 +1691,17 @@ function MainApp({
           </div>
         </section>
 
-        {/* 7. Insights Preview */}
+        {/* 7. Insights Preview (Metadata only — zero full blog HTML on /) */}
         <LazyMount minHeight={360} sectionId="blogs">
           <React.Suspense
             fallback={
-              <div className="py-20 text-center text-sm text-slate-400">
+              <div className="py-20 min-h-[360px] text-center text-sm text-slate-400">
                 Loading insights...
               </div>
             }
           >
             <HomepageInsightsSection
-              initialPosts={initialBloggerPosts}
-              onSelectBlog={(blog) => navigateTo(`/blog/${blog.id}`)}
+              initialPreviews={initialBloggerPreviews}
               onNavigate={navigateTo}
             />
           </React.Suspense>
@@ -1970,9 +1979,6 @@ function MainApp({
           <SeoEngineDashboardModal
             isOpen={seoDashboardOpen}
             onClose={() => setSeoDashboardOpen(false)}
-            onPostPublished={(newPost) => {
-              setAllBlogs((prev) => [newPost, ...prev.filter((b) => b.id !== newPost.id)]);
-            }}
           />
         )}
       </React.Suspense>
@@ -1995,22 +2001,16 @@ function MainApp({
           <div className="h-full w-1/3 bg-gradient-to-r from-transparent via-[#c5a059] to-transparent route-progress-bar" />
         </div>
       )}
-      <AnimatePresence
-        mode="wait"
-        initial={false}
-        onExitComplete={handleRouteExitComplete}
+      <div
+        key={normalizedRouteKey}
+        className={
+          hasNavigated
+            ? "page-view-enter flex-1 flex flex-col"
+            : "flex-1 flex flex-col"
+        }
       >
-        <motion.div
-          key={normalizedRouteKey}
-          className={
-            hasNavigated
-              ? "page-view-enter flex-1 flex flex-col"
-              : "flex-1 flex flex-col"
-          }
-        >
-          {renderRouteView()}
-        </motion.div>
-      </AnimatePresence>
+        {renderRouteView()}
+      </div>
 
       {/* Deferred Mobile Footer & Conversion Bars — loaded only after main hero finishes hydrating */}
       {isHeroHydrated && (
@@ -2029,17 +2029,24 @@ function MainApp({
 export interface AppProps {
   initialPath?: string;
   initialBloggerPosts?: BloggerPost[];
+  initialBloggerPreviews?: BloggerPostPreview[];
+  routePages?: RoutePageRegistry;
 }
 
-export default function App({ initialPath, initialBloggerPosts }: AppProps = {}) {
+export default function App({
+  initialPath,
+  initialBloggerPosts,
+  initialBloggerPreviews,
+  routePages,
+}: AppProps = {}) {
   return (
-    <MotionConfig reducedMotion="user">
-      <LanguageProvider>
-        <MainApp
-          initialPath={initialPath}
-          initialBloggerPosts={initialBloggerPosts}
-        />
-      </LanguageProvider>
-    </MotionConfig>
+    <LanguageProvider>
+      <MainApp
+        initialPath={initialPath}
+        initialBloggerPosts={initialBloggerPosts}
+        initialBloggerPreviews={initialBloggerPreviews}
+        routePages={routePages}
+      />
+    </LanguageProvider>
   );
 }

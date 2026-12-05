@@ -8,6 +8,7 @@ interface DiasLogoProps {
   textColor?: string;
   subLabelColor?: string;
   isLoading?: boolean;
+  lazy?: boolean;
 }
 
 export default function DiasLogo({
@@ -18,6 +19,7 @@ export default function DiasLogo({
   textColor = "text-navy-950",
   subLabelColor = "text-slate-500",
   isLoading = false,
+  lazy = false,
 }: DiasLogoProps) {
   return (
     <div className="flex items-center gap-2.5 sm:gap-3 select-none">
@@ -25,6 +27,9 @@ export default function DiasLogo({
         <img
           src="/logo.png"
           alt="DiasUAE — Dias Accounting and Tax Consulting LLC"
+          width={40}
+          height={40}
+          loading={lazy ? "lazy" : "eager"}
           decoding="async"
           className={`object-contain shrink-0 transition-transform duration-300 ${className} ${
             isLoading ? "brand-emblem-loading" : ""

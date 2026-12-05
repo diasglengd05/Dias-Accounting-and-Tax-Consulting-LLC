@@ -142,7 +142,23 @@ async function loadFreshUnifiedBloggerPosts(
   }
 
   const normalized = normalizeSnapshotPosts(rawSnapshot);
-  return mergeWithFallbackPosts(normalized);
+  const unified = mergeWithFallbackPosts(normalized);
+
+  // Write lightweight metadata-only preview file (~2 KB, ZERO contentHtml) for Homepage cards
+  const previews = unified.slice(0, 6).map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    publishedIso: post.publishedIso || "",
+    publishedDate: post.publishedDate || "Recent",
+    primaryCategory: post.primaryCategory || "UAE Corporate Tax",
+    summary: post.summary || "",
+    ...(post.featuredImage ? { featuredImage: post.featuredImage } : {}),
+  }));
+  const previewsJson = `${JSON.stringify(previews, null, 2)}\n`;
+  fs.writeFileSync(path.join(PUBLIC_DIR, "blogger-previews.json"), previewsJson, "utf-8");
+  fs.writeFileSync(path.join(DIST_DIR, "blogger-previews.json"), previewsJson, "utf-8");
+
+  return unified;
 }
 
 /**
@@ -188,7 +204,7 @@ function writeUnifiedSitemap(routes, bloggerPosts) {
   return entries.length;
 }
 
-function buildRouteDocument(template, appHtml, head, hydratedPosts) {
+function buildRouteDocument(template, appHtml, head, hydratedPosts, hydratedPreviews) {
   let doc = template;
 
   // 1. Update <title> and primary <meta> tags
@@ -284,10 +300,13 @@ function buildRouteDocument(template, appHtml, head, hydratedPosts) {
     );
   }
 
-  const hydrationSnippet =
-    Array.isArray(hydratedPosts) && hydratedPosts.length > 0
-      ? `\n    <script>window.__DIAS_BLOGGER_POSTS__=${serializeJsonLd(hydratedPosts)};</script>`
-      : "";
+  let hydrationSnippet = "";
+  if (Array.isArray(hydratedPosts) && hydratedPosts.length > 0) {
+    hydrationSnippet += `\n    <script>window.__DIAS_BLOGGER_POSTS__=${serializeJsonLd(hydratedPosts)};</script>`;
+  }
+  if (Array.isArray(hydratedPreviews) && hydratedPreviews.length > 0) {
+    hydrationSnippet += `\n    <script>window.__DIAS_BLOGGER_PREVIEWS__=${serializeJsonLd(hydratedPreviews)};</script>`;
+  }
 
   doc = doc.replace(
     rootDivPattern,
@@ -358,9 +377,20 @@ async function runPrerender() {
       );
     }
 
-    // Hydrate the active post on /blog/:slug pages to prevent any client flash
+    // Hydrate the active post on /blog/:slug pages, or ONLY tiny preview metadata on `/`
     let hydratedPosts = undefined;
-    if (route.startsWith("/blog/")) {
+    let hydratedPreviews = undefined;
+    if (route === "/") {
+      hydratedPreviews = bloggerPosts.slice(0, 3).map((p) => ({
+        slug: p.slug,
+        title: p.title,
+        publishedIso: p.publishedIso || "",
+        publishedDate: p.publishedDate || "Recent",
+        primaryCategory: p.primaryCategory || "UAE Corporate Tax",
+        summary: p.summary || "",
+        ...(p.featuredImage ? { featuredImage: p.featuredImage } : {}),
+      }));
+    } else if (route.startsWith("/blog/")) {
       const slug = route.replace(/^\/blog\//, "").trim().toLowerCase();
       const activePost = postBySlug.get(slug);
       if (activePost) {
@@ -368,7 +398,13 @@ async function runPrerender() {
       }
     }
 
-    const finalDocument = buildRouteDocument(template, appHtml, head, hydratedPosts);
+    const finalDocument = buildRouteDocument(
+      template,
+      appHtml,
+      head,
+      hydratedPosts,
+      hydratedPreviews
+    );
 
     // Strict Bing & Google Webmaster Tools audit: exactly 1 <meta name="description"> within 120–160 chars
     const descMatches = [

@@ -1,5 +1,4 @@
 import React, { createContext, useContext } from "react";
-import { motion, useReducedMotion, type HTMLMotionProps } from "motion/react";
 
 interface RouteTransitionContextValue {
   routeKey: string;
@@ -27,52 +26,32 @@ export const RouteTransitionProvider: React.FC<{
 export const useRouteTransition = () => useContext(RouteTransitionContext);
 
 export interface PageMainTransitionProps
-  extends Omit<HTMLMotionProps<"main">, "children"> {
+  extends React.HTMLAttributes<HTMLElement> {
   children: React.ReactNode;
 }
 
 /**
- * Applies a Framer Motion slide-up entrance (0.3s) and clean exit dissolve
- * specifically to the primary <main id="main-content"> container during route
- * navigation. Works with <AnimatePresence mode="wait" initial={false}> so
- * initial cold page loads paint immediately (zero LCP delay) while respecting
- * prefers-reduced-motion.
+ * Lightweight CSS-only route entrance for <main id="main-content">.
+ * Zero Framer Motion / `motion/react` runtime overhead on initial load so LCP
+ * paints immediately (no opacity-0 delay on cold loads) while client-side
+ * route transitions animate smoothly via CSS and respect prefers-reduced-motion.
  */
 export const PageMainTransition: React.FC<PageMainTransitionProps> = ({
   children,
   id = "main-content",
-  className,
+  className = "",
   ...rest
 }) => {
-  const prefersReducedMotion = useReducedMotion();
+  const { hasNavigated } = useRouteTransition();
 
   return (
-    <motion.main
+    <main
       id={id}
-      className={className}
-      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={
-        prefersReducedMotion
-          ? { opacity: 0, transition: { duration: 0.01 } }
-          : {
-              opacity: 0,
-              y: -8,
-              transition: { duration: 0.16, ease: [0.4, 0, 1, 1] },
-            }
-      }
-      transition={
-        prefersReducedMotion
-          ? { duration: 0.01 }
-          : {
-              duration: 0.3,
-              ease: [0.22, 1, 0.36, 1],
-            }
-      }
+      className={`${hasNavigated ? "page-main-enter " : ""}${className}`.trim()}
       {...rest}
     >
       {children}
-    </motion.main>
+    </main>
   );
 };
 

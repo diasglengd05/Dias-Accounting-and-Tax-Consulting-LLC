@@ -124,13 +124,24 @@ body {
   width: 100%;
 }
 
-/* Subtle CSS fades for route fallbacks & footer (main slide-up is handled by Framer Motion) */
+/* Subtle CSS fades for route navigation (zero JS animation runtime on initial load) */
 @keyframes page-shell-fade-in {
   0% {
     opacity: 0;
   }
   100% {
     opacity: 1;
+  }
+}
+
+@keyframes page-main-slide-up {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -141,6 +152,10 @@ body {
   100% {
     transform: translateX(350%);
   }
+}
+
+.page-main-enter {
+  animation: page-main-slide-up 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .page-view-enter [data-page-transition="content"] {
@@ -179,6 +194,7 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .page-main-enter,
   .page-view-enter footer,
   .page-view-enter [data-page-transition="content"],
   .brand-emblem-loading {

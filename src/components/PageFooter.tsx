@@ -48,6 +48,7 @@ export const PageFooter: React.FC<PageFooterProps> = ({
                 textSize="text-lg"
                 textColor="text-[#0D1B2A]"
                 subLabelColor="text-[#64748B]"
+                lazy={true}
               />
             </a>
 

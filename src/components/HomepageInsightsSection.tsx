@@ -1,59 +1,40 @@
 import React, { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { BlogPost } from "../types";
 import {
-  BloggerPost,
-  bloggerPostToBlogPost,
-  getInitialBloggerPosts,
-  mergeWithFallbackPosts,
-  syncUnifiedBloggerPosts,
-} from "../utils/bloggerFeed";
+  BloggerPostPreview,
+  getInitialHomepagePreviews,
+  loadHomepageBloggerPreviews,
+} from "../utils/bloggerPreviews";
 
 interface HomepageInsightsSectionProps {
-  initialPosts?: BloggerPost[];
-  onSelectBlog?: (blog: BlogPost) => void;
+  initialPreviews?: BloggerPostPreview[];
   onNavigate: (path: string) => void;
 }
 
 export const HomepageInsightsSection: React.FC<HomepageInsightsSectionProps> = ({
-  initialPosts,
-  onSelectBlog,
+  initialPreviews,
   onNavigate,
 }) => {
-  const [articles, setArticles] = useState<BloggerPost[]>(() => {
-    const seed =
-      initialPosts && initialPosts.length > 0
-        ? mergeWithFallbackPosts(initialPosts)
-        : getInitialBloggerPosts();
-    return seed.slice(0, 3);
-  });
+  const [articles, setArticles] = useState<BloggerPostPreview[]>(() =>
+    getInitialHomepagePreviews(initialPreviews)
+  );
 
   useEffect(() => {
+    // Skip network fetch when SSR already hydrated 3 fresh preview cards
+    if (articles.length >= 3) return;
     let active = true;
-
-    syncUnifiedBloggerPosts({
-      maxResults: 100,
-      onSnapshot: (snapshot) => {
-        if (!active || snapshot.length === 0) return;
-        setArticles(snapshot.slice(0, 3));
-      },
-    }).then((livePosts) => {
-      if (!active || livePosts.length === 0) return;
-      setArticles(livePosts.slice(0, 3));
+    loadHomepageBloggerPreviews().then((previews) => {
+      if (!active || previews.length === 0) return;
+      setArticles(previews.slice(0, 3));
     });
-
     return () => {
       active = false;
     };
-  }, []);
+  }, [articles.length]);
 
-  const openArticle = (e: React.MouseEvent, post: BloggerPost) => {
+  const openArticle = (e: React.MouseEvent, post: BloggerPostPreview) => {
     e.preventDefault();
-    if (onSelectBlog) {
-      onSelectBlog(bloggerPostToBlogPost(post));
-    } else {
-      onNavigate(`/blog/${post.slug}`);
-    }
+    onNavigate(`/blog/${post.slug}`);
   };
 
   return (
@@ -69,7 +50,7 @@ export const HomepageInsightsSection: React.FC<HomepageInsightsSectionProps> = (
               UAE Tax &amp; Regulatory Insights
             </h2>
             <p className="text-base sm:text-lg text-[#475569] leading-[1.6] max-w-[60ch]">
-              Practical FTA regulatory updates, Corporate Tax guides, and VAT checklists prepared by our UAE-Licensed Accounting & Tax Consultants.
+              Practical FTA regulatory updates, Corporate Tax guides, and VAT checklists prepared by our UAE-Licensed Accounting &amp; Tax Consultants.
             </p>
           </div>
 
@@ -88,7 +69,7 @@ export const HomepageInsightsSection: React.FC<HomepageInsightsSectionProps> = (
           </div>
         </div>
 
-        {/* 3 Clean Editorial Cards — All Native to diasuae.ae/blog/<slug> */}
+        {/* 3 Clean Editorial Preview Cards — Metadata Only (Zero Full Blog HTML on /) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {articles.map((item) => {
             const href = `/blog/${item.slug}`;

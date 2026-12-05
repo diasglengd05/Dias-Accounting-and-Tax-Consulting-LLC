@@ -22,10 +22,14 @@ export default defineConfig(({ isSsrBuild }) => {
         ? {}
         : {
             modulePreload: {
-              resolveDependencies(filename, deps) {
-                // Do not preload heavy non-critical vendors on initial page load
+              resolveDependencies(_filename, deps) {
+                // Never preload heavy optional vendors (charts, pdf, motion, firebase) on initial `/` load
                 return deps.filter(
-                  (dep) => !dep.includes('vendor-pdf') && !dep.includes('vendor-charts')
+                  (dep) =>
+                    !dep.includes('vendor-pdf') &&
+                    !dep.includes('vendor-charts') &&
+                    !dep.includes('vendor-motion') &&
+                    !dep.includes('vendor-firebase')
                 );
               },
             },
@@ -35,6 +39,7 @@ export default defineConfig(({ isSsrBuild }) => {
                   if (
                     id.includes('/node_modules/react/') ||
                     id.includes('/node_modules/react-dom/') ||
+                    id.includes('/node_modules/react-router-dom/') ||
                     id.includes('/node_modules/scheduler/')
                   ) {
                     return 'vendor-react';
@@ -60,6 +65,12 @@ export default defineConfig(({ isSsrBuild }) => {
                     id.includes('/node_modules/html2canvas/')
                   ) {
                     return 'vendor-pdf';
+                  }
+                  if (
+                    id.includes('/node_modules/firebase/') ||
+                    id.includes('/node_modules/@firebase/')
+                  ) {
+                    return 'vendor-firebase';
                   }
                 },
               },

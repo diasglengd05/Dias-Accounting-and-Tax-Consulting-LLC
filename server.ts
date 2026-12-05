@@ -42,7 +42,7 @@ import {
   removeBlogQueueItem,
   publishScheduledQueueItem,
 } from "./server/dailyBlogGenerator.ts";
-import { blogsData } from "./src/data/staticData.ts";
+import { blogsData } from "./src/data/blogsData.ts";
 
 // Silence internal Firestore SDK logs
 setLogLevel("silent");

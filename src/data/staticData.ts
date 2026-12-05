@@ -197,8 +197,6 @@ export const servicesData: Service[] = [
   }
 ];
 
-export { blogsData } from "./blogsData";
-
 
 export const pricingTiers: PricingTier[] = [
   {
