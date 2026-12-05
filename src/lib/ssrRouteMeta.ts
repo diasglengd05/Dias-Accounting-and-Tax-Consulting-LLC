@@ -167,16 +167,16 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/pricing") {
-    const title = "UAE Accounting Packages From AED 4,000/Year | DiasUAE";
+    const title = "UAE Accounting & Tax Pricing | Unlimited Txns From AED 4k/Yr";
     const description =
-      "Fixed-fee UAE accounting & tax packages with unlimited transactions: Business Starter AED 4,000/yr, Corporate Growth AED 6,000/yr & CFO AED 10,000/yr.";
+      "Transparent fixed-fee UAE accounting & Corporate Tax plans with unlimited transactions: AED 4,000/yr Starter, AED 6,000/yr Growth & AED 10,000/yr CFO (+5% VAT).";
     return {
       routePath: cleanPath,
       title,
       description,
       canonicalUrl: toCanonicalUrl(cleanPath),
       keywords:
-        "UAE annual accounting packages, Dubai bookkeeping pricing from AED 4000, UAE VAT Form 201 and Corporate Tax package, Business Starter accounting UAE, Corporate Growth SME tax package",
+        "UAE annual accounting packages, unlimited transactions bookkeeping Dubai, Dubai bookkeeping pricing from AED 4000, UAE VAT Form 201 and Corporate Tax package, Business Starter accounting UAE, Corporate Growth SME tax package",
       robots: DEFAULT_ROBOTS,
       ogType: "website",
       ogImage: DEFAULT_OG_IMAGE,
@@ -500,16 +500,16 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/services") {
-    const title = "UAE Corporate Tax, VAT & Accounting Services | Dias";
+    const title = "UAE Accounting, Corporate Tax & DIFC Services | DiasUAE";
     const description =
-      "UAE-licensed Corporate Tax, 5% VAT filing, fixed-fee IFRS bookkeeping, backlog cleanup, and DIFC/DTEC tax services across Dubai & all 7 UAE Emirates.";
+      "Fixed-fee UAE accounting, 9% Corporate Tax, 5% VAT, DIFC 0% QFZP & 5-day dividend audits. Unlimited transactions from AED 4,000/yr (+5% VAT). WhatsApp Glen.";
     return {
       routePath: cleanPath,
       title,
       description,
       canonicalUrl: toCanonicalUrl(cleanPath),
       keywords:
-        "Corporate Tax UAE, VAT compliance Dubai, IFRS bookkeeping UAE, DIFC tax compliance, backlog accounting Dubai",
+        "Corporate Tax UAE, VAT compliance Dubai, IFRS bookkeeping UAE, DIFC tax compliance, dividend audit Dubai, unlimited transactions accounting UAE",
       robots: DEFAULT_ROBOTS,
       ogType: "website",
       ogImage: DEFAULT_OG_IMAGE,

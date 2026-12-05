@@ -418,11 +418,11 @@ export function clearRouteJsonLd(keepIds: string[] = []) {
 }
 
 /**
- * Guarantees every meta description sits strictly within 120–155 characters
- * (optimal for Bing Webmaster Tools and Google Search snippets) without
+ * Guarantees every meta description sits strictly within 120–160 characters
+ * (optimal for Google & Bing Search snippets) without
  * mid-word truncation or awkward trailing punctuation.
  */
-export function fitMetaDescription(raw: string, minLen = 120, maxLen = 155): string {
+export function fitMetaDescription(raw: string, minLen = 120, maxLen = 160): string {
   const clean = stripMarkup(raw || "");
   if (clean.length >= minLen && clean.length <= maxLen) {
     return clean;

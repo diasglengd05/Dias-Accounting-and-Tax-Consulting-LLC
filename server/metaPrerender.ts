@@ -546,7 +546,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
           "name": "How much do accounting and tax services cost for a small business in Dubai & UAE in 2026?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In 2026, fixed-fee monthly IFRS bookkeeping, 5% UAE VAT Form 201 returns, and EmaraTax Corporate Tax filings start from AED 4,000/year (Starter), AED 600–750/month (Growth VAT + CT), and AED 1,250/month (QFZP Audit-Ready), all managed by UAE-Licensed Accounting & Tax Consultants with zero hourly surprises."
+            "text": "In 2026, fixed-fee monthly IFRS bookkeeping with unlimited transactions, 5% UAE VAT Form 201 returns, and EmaraTax Corporate Tax filings start at AED 4,000/year (Business Starter), AED 6,000/year (Corporate Growth), and AED 10,000/year (Enterprise & CFO), all + 5% VAT, managed by SHAMS-Licensed UAE Accounting & Tax Consultants with zero surprise hourly billing."
           }
         },
         {
@@ -554,7 +554,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
           "name": "What is included in Dias Accounting's AED 4,000/year package?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Dias Accounting's AED 4,000/year Starter package includes monthly IFRS double-entry bookkeeping, bank and card reconciliation, monthly Profit & Loss and Balance Sheet statements, 0% Small Business Relief (SBR) election for revenue up to AED 3,000,000, and annual Corporate Tax return filing on EmaraTax."
+            "text": "Dias Accounting's AED 4,000/year (+ 5% VAT) Business Starter package includes monthly IFRS double-entry bookkeeping, unlimited bank and corporate card reconciliations, monthly Profit & Loss and Balance Sheet statements, 0% Small Business Relief (SBR) election for revenue up to AED 3,000,000, and annual Corporate Tax return filing on EmaraTax."
           }
         },
         {
@@ -562,7 +562,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
           "name": "What is included in Dias Accounting's fixed-fee accounting packages in Dubai?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Our monthly retainers (starting from AED 4,000/year to AED 1,250/month) cover a dedicated chartered accountant, cloud software setup (Zoho Books, QuickBooks, Xero), monthly bank and card reconciliations, IFRS Profit & Loss and Balance Sheet statements, quarterly VAT 201 return filings on applicable tiers, and annual Corporate Tax return preparation on EmaraTax. There are zero hourly fees or surprise billing charges."
+            "text": "Our fixed-fee annual plans (AED 4,000/year, AED 6,000/year, and AED 10,000/year, all + 5% VAT) include unlimited transactions, dedicated senior accounting support, cloud software setup (Zoho Books, QuickBooks, Xero), monthly bank and card reconciliations, IFRS Profit & Loss and Balance Sheet statements, quarterly VAT 201 return filings on applicable tiers, and annual Corporate Tax return preparation on EmaraTax. There are zero per-entry surcharges or surprise invoices."
           }
         },
         {
@@ -570,15 +570,15 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
           "name": "How much does corporate tax filing cost for UAE Mainland and Free Zone companies?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For businesses maintaining clean monthly books with Dias Accounting, annual Corporate Tax return filing is bundled into our monthly retainers. For standalone filings without monthly bookkeeping, our MicroBiz SBR filing is a flat AED 500, and our QFZP Shield Pro Free Zone structuring review is AED 1,499."
+            "text": "For businesses maintaining clean monthly books with Dias Accounting, annual Corporate Tax return filing is bundled into our retainers. For standalone filings without monthly bookkeeping, our MicroBiz SBR filing is a flat AED 500 (+ 5% VAT), and our QFZP 0% Free Zone Review is AED 1,499 (+ 5% VAT)."
           }
         },
         {
           "@type": "Question",
-          "name": "Are Corporate Tax returns (9%) and VAT 201 filings included in the monthly fee?",
+          "name": "Are Corporate Tax returns (9%) and VAT 201 filings included in the fixed-fee retainer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our Corporate Growth and Enterprise plans include full quarterly VAT 201 return submissions and annual Corporate Tax return filing on the FTA EmaraTax portal. Business Starter (from AED 4,000/year billed annually) covers ongoing IFRS bookkeeping and annual Corporate Tax filing, with quarterly VAT available as an add-on."
+            "text": "Yes. Our Corporate Growth (AED 6,000/year + 5% VAT) and Enterprise & CFO (AED 10,000/year + 5% VAT) plans include full quarterly VAT 201 return submissions and annual Corporate Tax return filing on the FTA EmaraTax portal with unlimited transactions. Business Starter (AED 4,000/year + 5% VAT) covers ongoing IFRS bookkeeping, unlimited reconciliations, and annual Corporate Tax filing with 0% SBR election."
           }
         },
         {
@@ -586,7 +586,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
           "name": "What are the penalties if my UAE company delays historical backlog bookkeeping?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Under Cabinet Decision No. 75 of 2023, failing to register for Corporate Tax on time incurs an automatic AED 10,000 fine, and failing to maintain proper accounting records triggers penalties starting at AED 10,000. Our Backlog Catch-Up packages (from AED 2,500/year) reconstruct missing ledgers within 5 to 7 business days."
+            "text": "Under Cabinet Decision No. 75 of 2023, failing to register for Corporate Tax on time incurs an automatic AED 10,000 fine, and failing to maintain proper accounting records triggers penalties starting at AED 10,000. Our Backlog Catch-Up packages (from AED 2,500/year + 5% VAT) reconstruct missing ledgers within 5 to 7 business days."
           }
         },
         {
@@ -594,21 +594,21 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
           "name": "Can DIFC, DTEC, and Free Zone companies use these fixed-fee packages?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our Enterprise & CFO Advisory tier and QFZP Shield Pro package are built for Free Zone, DIFC, and DTEC entities requiring annual IFRS audited financial statements, 0% QFZP De Minimis monitoring, and Transfer Pricing compliance."
+            "text": "Yes. Our Enterprise & CFO tier (AED 10,000/year + 5% VAT) and QFZP 0% Free Zone Review (AED 1,499 + 5% VAT) are built for Free Zone, DIFC, and DTEC entities requiring annual IFRS audited financial statements, 0% QFZP De Minimis monitoring, and Transfer Pricing compliance."
           }
         }
       ]
     });
     return {
-      title: "UAE Accounting Packages From AED 4,000/Year | DiasUAE",
-      description: "Fixed-fee UAE accounting & tax packages: Business Starter AED 4,000/year, Corporate Growth AED 600/mo & Enterprise CFO AED 1,000/mo. Zero hidden fees.",
-      keywords: "Corporate Tax, accounting packages dubai, monthly accounting package dubai, fixed fee bookkeeping uae, corporate tax return fee, corporate tax consultants in difc, accounting solutions in uae",
+      title: "UAE Accounting & Tax Pricing | Unlimited Txns From AED 4k/Yr",
+      description: "Transparent fixed-fee UAE accounting & Corporate Tax plans with unlimited transactions: AED 4,000/yr Starter, AED 6,000/yr Growth & AED 10,000/yr CFO (+5% VAT).",
+      keywords: "Corporate Tax, accounting packages dubai, unlimited transactions accounting uae, fixed fee bookkeeping uae, corporate tax return fee, corporate tax consultants in difc, accounting solutions in uae",
       url: `${baseUrl}/pricing`,
       ogImage: DEFAULT_OG_IMAGE,
       ogType: "website",
       isArabic,
       schemaMarkup: pricingFaqSchema,
-      h1: "UAE Accounting & Tax Packages From AED 4,000/Year",
+      h1: "UAE Accounting & Tax Pricing — Unlimited Transactions",
     };
   }
 
@@ -764,13 +764,14 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
 
   if (pathname === "/services") {
     return {
-      title: "UAE Corporate Tax, VAT & Accounting Services | Dias UAE",
-      description: "Certified UAE Corporate Tax, 5% VAT filing, IFRS bookkeeping, audit readiness, and DIFC tax compliance across Dubai and Sharjah. Book a free review.",
-      keywords: "Corporate Tax, Tax Services in Dubai, DIFC Tax Compliance, tax consulting services in uae, vat returns dubai, ifrs bookkeeping uae",
+      title: "UAE Accounting, Corporate Tax & DIFC Services | DiasUAE",
+      description: "Fixed-fee UAE accounting, 9% Corporate Tax, 5% VAT, DIFC 0% QFZP & 5-day dividend audits. Unlimited transactions from AED 4,000/yr (+5% VAT). WhatsApp Glen.",
+      keywords: "Corporate Tax, Tax Services in Dubai, DIFC Tax Compliance, tax consulting services in uae, vat returns dubai, ifrs bookkeeping uae, dividend audit dubai",
       url: `${baseUrl}/services`,
       ogImage: DEFAULT_OG_IMAGE,
       ogType: "website",
       isArabic,
+      h1: "UAE Accounting, Corporate Tax & DIFC Services",
     };
   }
 

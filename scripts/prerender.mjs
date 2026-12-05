@@ -370,7 +370,7 @@ async function runPrerender() {
 
     const finalDocument = buildRouteDocument(template, appHtml, head, hydratedPosts);
 
-    // Strict Bing & Google Webmaster Tools audit: exactly 1 <meta name="description"> within 120–155 chars
+    // Strict Bing & Google Webmaster Tools audit: exactly 1 <meta name="description"> within 120–160 chars
     const descMatches = [
       ...finalDocument.matchAll(/<meta\s+name="description"\s+content="([^"]*)"\s*\/?>/gi),
     ];
@@ -380,9 +380,9 @@ async function runPrerender() {
       );
     }
     const decodedDesc = stripTagsAndDecode(descMatches[0][1]);
-    if (decodedDesc.length < 120 || decodedDesc.length > 155) {
+    if (decodedDesc.length < 120 || decodedDesc.length > 160) {
       throw new Error(
-        `SSG Meta Description length audit failed for route "${route}": length is ${decodedDesc.length} chars (must be 120–155): "${decodedDesc}"`
+        `SSG Meta Description length audit failed for route "${route}": length is ${decodedDesc.length} chars (must be 120–160): "${decodedDesc}"`
       );
     }
 

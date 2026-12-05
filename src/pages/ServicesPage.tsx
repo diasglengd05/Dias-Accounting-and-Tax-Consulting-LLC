@@ -8,6 +8,7 @@ import {
   ChevronRight,
   Clock,
   FileCheck,
+  MessageCircle,
   Percent,
   ShieldCheck,
   Sparkles,
@@ -67,12 +68,12 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 }) => {
   useEffect(() => {
     applyPageSEO({
-      title: "UAE Corporate Tax, VAT & Accounting Services | Dias",
+      title: "UAE Accounting, Corporate Tax & DIFC Services | DiasUAE",
       description:
-        "UAE-licensed Corporate Tax, 5% VAT filing, fixed-fee IFRS bookkeeping, backlog cleanup, and DIFC/DTEC tax services across Dubai & all 7 UAE Emirates.",
+        "Fixed-fee UAE accounting, 9% Corporate Tax, 5% VAT, DIFC 0% QFZP & 5-day dividend audits. Unlimited transactions from AED 4,000/yr (+5% VAT). WhatsApp Glen.",
       canonicalPath: "/services",
       keywords:
-        "Corporate Tax UAE, VAT compliance Dubai, IFRS bookkeeping UAE, DIFC tax compliance, backlog accounting Dubai",
+        "Corporate Tax UAE, VAT compliance Dubai, IFRS bookkeeping UAE, DIFC tax compliance, dividend audit Dubai, unlimited transactions accounting UAE",
     });
     upsertJsonLd(
       "page-breadcrumb-jsonld",
@@ -149,34 +150,45 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               <span className="text-[#0D1B2A] font-semibold">Services</span>
             </nav>
 
-            <div className="max-w-3xl space-y-5">
+            <div className="max-w-4xl space-y-5">
               <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#856422]">
-                SHAMS-Licensed UAE Accounting &amp; Tax Consultancy · Dubai &amp; Sharjah
+                3x Clutch 2026 UAE Leader · SHAMS Licence 2646813.01
               </span>
               <h1 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#0D1B2A] tracking-tight leading-[1.14]">
-                UAE Tax, VAT &amp; IFRS Accounting Services
+                UAE Accounting, Corporate Tax &amp; DIFC Services
               </h1>
-              <p className="text-[#475569] text-base sm:text-lg leading-[1.65] max-w-[65ch]">
-                Senior-led Corporate Tax compliance, quarterly VAT Form 201 filings, monthly IFRS bookkeeping, and DIFC audit readiness across all seven UAE Emirates.
-              </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-5">
-                <button
-                  type="button"
-                  onClick={handleBook}
-                  className="min-h-[48px] px-6 py-3 rounded-xl bg-[#1B4332] hover:bg-[#143326] text-white text-sm font-semibold transition-colors cursor-pointer inline-flex items-center gap-2 shadow-xs"
-                >
-                  <span>Book Free Consultation</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate("/pricing")}
-                  className="min-h-[44px] px-1 text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors cursor-pointer inline-flex items-center gap-1.5"
-                >
-                  <span>See Fixed-Fee Pricing</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </button>
+              {/* Top-of-page Opening Hook Block */}
+              <div className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 sm:p-8 space-y-4">
+                <p className="font-display text-lg sm:text-xl font-bold text-[#0D1B2A] leading-snug">
+                  Stop overpaying hourly billing for routine UAE accounting and tax filings.
+                </p>
+                <p className="text-[#475569] text-base sm:text-[17px] leading-[1.65] max-w-[70ch]">
+                  Led by Founder Glen Dias, DiasUAE (Dias Accounting and Tax Consulting LLC, SHAMS Licence 2646813.01) is a 3x Clutch 2026 UAE Leader delivering fixed-fee monthly IFRS bookkeeping with unlimited transactions, 9% Corporate Tax &amp; 0% QFZP compliance, 5% VAT returns, and 5-day statutory dividend audits across Dubai, DIFC, and the UAE—starting from AED 4,000/year (+ 5% VAT).
+                </p>
+
+                <div className="pt-2 flex flex-wrap items-center gap-4">
+                  <a
+                    href="https://wa.me/971529226958?text=Hi%20Glen%2C%20I%20am%20on%20the%20DiasUAE%20Services%20page%20and%20would%20like%20a%20quick%2015-minute%20review%20for%20our%20UAE%20company."
+                    target="_blank"
+                    rel="noopener"
+                    className="min-h-[48px] px-6 py-3 rounded-xl bg-[#1B4332] hover:bg-[#143326] text-white text-sm font-semibold transition-colors inline-flex items-center gap-2 shadow-xs"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0" />
+                    <span>WhatsApp Glen Dias (+971 52 922 6958)</span>
+                  </a>
+                  <a
+                    href="/pricing"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate("/pricing");
+                    }}
+                    className="min-h-[48px] px-5 py-3 rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#0D1B2A] text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors inline-flex items-center gap-1.5"
+                  >
+                    <span>See Fixed-Fee Plans</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -191,13 +203,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-5 py-4">
                 <span className="block text-xs font-medium text-[#64748B] mb-1">Retainer Pricing</span>
                 <span className="block text-sm sm:text-base font-semibold text-[#0D1B2A] tabular-nums">
-                  Fixed Fees From AED 4,000 / Year
+                  From AED 4,000/Year (+ 5% VAT) · Unlimited Transactions
                 </span>
               </div>
               <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-5 py-4">
                 <span className="block text-xs font-medium text-[#64748B] mb-1">Compliance Standard</span>
                 <span className="block text-sm sm:text-base font-semibold text-[#0D1B2A]">
-                  FTA EmaraTax &amp; Full IFRS Compliant
+                  EmaraTax &amp; Full IFRS Compliant
                 </span>
               </div>
             </div>

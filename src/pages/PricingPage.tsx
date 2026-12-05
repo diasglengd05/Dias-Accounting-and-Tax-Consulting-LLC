@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ArrowRight, ChevronRight, Minus, Plus } from "lucide-react";
+import { ArrowRight, ChevronRight, MessageCircle, Minus, Plus } from "lucide-react";
 import PageNavigation from "../components/PageNavigation";
 import PageFooter from "../components/PageFooter";
 import PageMainTransition from "../components/PageMainTransition";
@@ -76,12 +76,12 @@ export const PricingPage: React.FC<PricingPageProps> = ({
 
   useEffect(() => {
     applyPageSEO({
-      title: "UAE Accounting Packages From AED 4,000/Year | DiasUAE",
+      title: "UAE Accounting & Tax Pricing | Unlimited Txns From AED 4k/Yr",
       description:
-        "Fixed-fee UAE accounting & tax packages with unlimited transactions: Business Starter AED 4,000/yr, Corporate Growth AED 6,000/yr & CFO AED 10,000/yr.",
+        "Transparent fixed-fee UAE accounting & Corporate Tax plans with unlimited transactions: AED 4,000/yr Starter, AED 6,000/yr Growth & AED 10,000/yr CFO (+5% VAT).",
       canonicalPath: "/pricing",
       keywords:
-        "UAE annual accounting packages, Dubai bookkeeping pricing from AED 4000, UAE VAT Form 201 and Corporate Tax package, Business Starter accounting UAE, Corporate Growth SME tax package",
+        "UAE annual accounting packages, unlimited transactions bookkeeping Dubai, Dubai bookkeeping pricing from AED 4000, UAE VAT Form 201 and Corporate Tax package, Business Starter accounting UAE, Corporate Growth SME tax package",
     });
     upsertJsonLd("page-pricing-offers-jsonld", PRICING_OFFER_CATALOG_JSONLD);
     upsertJsonLd(
@@ -120,12 +120,12 @@ export const PricingPage: React.FC<PricingPageProps> = ({
       />
 
       <PageMainTransition id="main-content">
-        {/* Quiet Breadcrumb Bar */}
-        <div className="bg-[#FFFFFF] pt-8 pb-0">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Top-of-Page Opening Hook Block & Breadcrumb */}
+        <section className="bg-[#FFFFFF] pt-10 pb-12 lg:pt-14 lg:pb-14 border-b border-[#E2E8F0]">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <nav
               aria-label="Breadcrumb"
-              className="flex items-center justify-center gap-1.5 text-xs font-medium text-[#475569]"
+              className="flex items-center justify-center gap-1.5 text-xs font-medium text-[#475569] mb-6"
             >
               <button
                 type="button"
@@ -137,12 +137,58 @@ export const PricingPage: React.FC<PricingPageProps> = ({
               <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
               <span className="text-[#0D1B2A] font-semibold">Pricing</span>
             </nav>
-          </div>
-        </div>
 
-        {/* Single-Source-of-Truth Shared Pricing Section (Identical to Homepage, H1 on /pricing) */}
+            <div className="text-center space-y-5">
+              <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#856422]">
+                3x Clutch 2026 UAE Leader · SHAMS Licence 2646813.01
+              </span>
+              <h1
+                className="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#0D1B2A] tracking-tight leading-[1.14]"
+                style={{ textWrap: "balance" } as React.CSSProperties}
+              >
+                UAE Accounting &amp; Tax Pricing — Unlimited Transactions
+              </h1>
+
+              <div className="max-w-4xl mx-auto rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 sm:p-8 space-y-4 text-center">
+                <p className="font-display text-lg sm:text-xl font-bold text-[#0D1B2A] leading-snug">
+                  Every DiasUAE annual plan includes unlimited transactions—no per-entry surcharges or surprise invoices.
+                </p>
+                <p className="text-[#475569] text-base sm:text-[17px] leading-[1.65] max-w-[68ch] mx-auto">
+                  Choose Business Starter at AED 4,000/year, Corporate Growth at AED 6,000/year, or Enterprise &amp; CFO at AED 10,000/year (all + 5% VAT), backed by DiasUAE (SHAMS Licence 2646813.01), a 3x Clutch 2026 UAE Leader.
+                </p>
+
+                <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
+                  <a
+                    href="https://wa.me/971529226958?text=Hi%20Glen%2C%20I%20am%20reviewing%20the%20DiasUAE%20pricing%20plans%20and%20want%20help%20picking%20the%20right%20tier%20for%20our%20business."
+                    target="_blank"
+                    rel="noopener"
+                    className="min-h-[48px] px-6 py-3 rounded-xl bg-[#1B4332] hover:bg-[#143326] text-white text-sm font-semibold transition-colors inline-flex items-center gap-2 shadow-xs"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0" />
+                    <span>Ask Glen on WhatsApp (+971 52 922 6958)</span>
+                  </a>
+                  <a
+                    href="/uae-tax-planner"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate("/uae-tax-planner");
+                    }}
+                    className="min-h-[48px] px-5 py-3 rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#0D1B2A] text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors inline-flex items-center gap-1.5"
+                  >
+                    <span>Estimate 2026 Tax First</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Single-Source-of-Truth Shared Pricing Section (Identical tiers to Homepage) */}
         <PricingSection
-          headingLevel="h1"
+          headingLevel="h2"
+          hideHeader
+          showFullPricingLink={false}
           onNavigate={onNavigate}
           onPreselectedCallBooking={handlePlanBooking}
         />

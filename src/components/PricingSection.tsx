@@ -12,6 +12,7 @@ export interface PricingSectionProps {
   language?: "en" | "ar";
   onPreselectedCallBooking?: (serviceTitle?: string) => void;
   showFullPricingLink?: boolean;
+  hideHeader?: boolean;
 }
 
 type PricingTab = "retainers" | "backlog" | "standalone";
@@ -78,7 +79,7 @@ export const PRICING_OFFER_CATALOG_JSONLD = {
         "@type": "Offer",
         name: "Corporate Growth",
         description:
-          "Best for active UAE SMEs with VAT & 9% Corporate Tax. Includes everything in Business Starter (with unlimited transactions) plus quarterly 5% VAT Form 201 filing on EmaraTax, input VAT recovery checks, annual 9% Corporate Tax statutory adjustments, UAE E-Invoicing 2027 readiness & ASP guidance (SME ASP deadline March 31, 2027), and priority FTA tax specialist access.",
+          "Best for active UAE SMEs with VAT & 9% Corporate Tax. Includes everything in Business Starter (with unlimited transactions) plus quarterly 5% VAT Form 201 filing on EmaraTax, input VAT recovery checks, annual 9% Corporate Tax statutory adjustments, UAE E-Invoicing 2027 readiness & ASP guidance (SME ASP deadline March 31, 2027), and priority UAE tax specialist access.",
         price: "6000",
         priceCurrency: "AED",
         url: `${SITE_URL}/pricing`,
@@ -183,6 +184,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   language = "en",
   onPreselectedCallBooking,
   showFullPricingLink,
+  hideHeader = false,
 }) => {
   const isAr = language === "ar";
   const [internalBillingPeriod, setInternalBillingPeriod] = useState<"monthly" | "annual">(
@@ -308,7 +310,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             "Input VAT recovery & tax invoice compliance checks",
             "Annual 9% Corporate Tax return & statutory adjustments",
             "UAE E-Invoicing 2027 readiness & ASP guidance (SME ASP deadline March 31, 2027)",
-            "Priority advisory access with FTA tax specialists",
+            "Priority advisory access with UAE tax specialists",
           ],
       ctaLabel: isAr ? "اختر باقة النمو" : "Choose Growth",
       bookingTitle: `Corporate Growth (${billingPeriod === "annual" ? "AED 6,000/year" : "AED 750/month"})`,
@@ -556,32 +558,36 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   return (
     <section
       id="pricing"
-      className="py-20 lg:py-28 bg-white border-t border-slate-200 scroll-mt-20"
+      className={`${
+        hideHeader ? "pt-10 pb-20 lg:pt-12 lg:pb-24 bg-[#F8FAFC]" : "py-20 lg:py-28 bg-white border-t border-slate-200"
+      } scroll-mt-20`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 lg:space-y-12">
         {/* Section Heading */}
-        <div className="max-w-2xl mx-auto text-center space-y-4">
-          {headingLevel === "h1" ? (
-            <h1
-              className="text-3xl sm:text-4xl font-bold text-[#0D1B2A] tracking-tight"
-              style={{ textWrap: "balance" } as React.CSSProperties}
-            >
-              {headingText}
-            </h1>
-          ) : (
-            <h2
-              className="text-3xl sm:text-4xl font-bold text-[#0D1B2A] tracking-tight"
-              style={{ textWrap: "balance" } as React.CSSProperties}
-            >
-              {headingText}
-            </h2>
-          )}
-          <p className="text-base sm:text-lg text-[#475569] leading-[1.6] max-w-[60ch] mx-auto">
-            {isAr
-              ? "رسوم سنوية أو شهرية واضحة بمعاملات غير محدودة وبدون فواتير ساعات مفاجئة. تبدأ باقاتنا من 4,000 درهم سنوياً."
-              : "Predictable retainers and standalone filings with unlimited transactions and zero surprise hourly billing. Packages start from AED 4,000/year."}
-          </p>
-        </div>
+        {!hideHeader && (
+          <div className="max-w-2xl mx-auto text-center space-y-4">
+            {headingLevel === "h1" ? (
+              <h1
+                className="text-3xl sm:text-4xl font-bold text-[#0D1B2A] tracking-tight"
+                style={{ textWrap: "balance" } as React.CSSProperties}
+              >
+                {headingText}
+              </h1>
+            ) : (
+              <h2
+                className="text-3xl sm:text-4xl font-bold text-[#0D1B2A] tracking-tight"
+                style={{ textWrap: "balance" } as React.CSSProperties}
+              >
+                {headingText}
+              </h2>
+            )}
+            <p className="text-base sm:text-lg text-[#475569] leading-[1.6] max-w-[60ch] mx-auto">
+              {isAr
+                ? "رسوم سنوية أو شهرية واضحة بمعاملات غير محدودة وبدون فواتير ساعات مفاجئة. تبدأ باقاتنا من 4,000 درهم سنوياً."
+                : "Predictable retainers and standalone filings with unlimited transactions and zero surprise hourly billing. Packages start from AED 4,000/year."}
+            </p>
+          </div>
+        )}
 
         {/* Clean Tab Toggles + Billing Switch */}
         <div className="flex flex-col items-center gap-5">
