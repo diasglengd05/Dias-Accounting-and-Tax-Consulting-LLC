@@ -202,7 +202,7 @@ const KNOWN_SERVICES: Record<string, { title: string; desc: string; keywords?: s
   },
   "vat-compliance": {
     title: "UAE 5% VAT Compliance, Form 201 & E-Invoicing | DiasUAE",
-    desc: "UAE-licensed UAE 5% VAT registration, quarterly Form 201 returns, Dec 31 refund claims & 2027 Peppol E-Invoicing readiness. Packages from AED 600/mo.",
+    desc: "UAE-licensed 5% VAT registration, quarterly Form 201 returns, Dec 31 refund claims & 2027 Peppol E-Invoicing readiness. Fixed plans from AED 6,000/yr.",
     keywords: "uae 5% vat compliance, vat form 201 filing dubai, uae 2027 peppol e-invoicing readiness, dec 31 vat refund claims, fta decision 13 input tax recovery, vat registration threshold aed 375000",
   },
   "auditing-assurance": {
@@ -495,8 +495,8 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       ],
     });
     return {
-      title: "2026 UAE Corporate Tax & VAT Calculator | Dias Accounting",
-      description: "Free 2026 UAE Corporate Tax (9%, 0% Small Business Relief & Free Zone QFZP) and 5% VAT calculator built by UAE-Licensed Accounting & Tax Consultants in Dubai.",
+      title: "UAE Corporate Tax Calculator 2026–2027 (9% & 0% SBR)",
+      description: "Free 2026–2027 UAE Corporate Tax calculator: compare standard 9% CT above AED 375k, Small Business Relief (AED 3M cap to 2029) & 0% QFZP.",
       keywords: "UAE Corporate Tax Calculator 2026, 5% UAE VAT Calculator, Free Zone QFZP Calculator, Small Business Relief AED 3M, UAE VAT Input Recovery Tool, Dias Accounting",
       url: `${baseUrl}/uae-tax-planner`,
       ogImage: DEFAULT_OG_IMAGE,
@@ -509,8 +509,8 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
 
   if (pathname === "/uae-vat-calculator" || pathname === "/vat-calculator" || pathname === "/vat-planner") {
     return {
-      title: "UAE 5% VAT Hub & Form 201 Compliance Guide | Dias UAE",
-      description: "Calculate net UAE 5% VAT payable or refundable for your quarterly FTA Form 201 return. Check AED 375,000 mandatory VAT registration thresholds.",
+      title: "UAE 5% VAT Calculator (Inclusive & Exclusive AED) | DiasUAE",
+      description: "Instant UAE 5% VAT calculator for Form 201 invoices, reverse charge & net/gross AED conversions by DiasUAE. Check AED 375,000 VAT thresholds.",
       keywords: "UAE VAT calculator, 5% VAT planner Dubai, FTA Form 201 calculator, VAT registration threshold UAE AED 375k",
       url: `${baseUrl}/uae-vat-calculator`,
       ogImage: DEFAULT_OG_IMAGE,
@@ -600,8 +600,8 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       ]
     });
     return {
-      title: "UAE Accounting & Tax Pricing | Unlimited Txns From AED 4k/Yr",
-      description: "Transparent fixed-fee UAE accounting & Corporate Tax plans with unlimited transactions: AED 4,000/yr Starter, AED 6,000/yr Growth & AED 10,000/yr CFO (+5% VAT).",
+      title: "UAE Accounting Packages & Monthly Pricing (2026) | DiasUAE",
+      description: "Fixed-fee UAE accounting packages with unlimited transactions: Starter AED 4,000/yr, Growth AED 6,000/yr, Enterprise & CFO AED 10,000/yr (+5% VAT).",
       keywords: "Corporate Tax, accounting packages dubai, unlimited transactions accounting uae, fixed fee bookkeeping uae, corporate tax return fee, corporate tax consultants in difc, accounting solutions in uae",
       url: `${baseUrl}/pricing`,
       ogImage: DEFAULT_OG_IMAGE,
@@ -644,9 +644,9 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
     pathname === "/dtec-accounting" ||
     pathname === "/accounting-services-in-dtec"
   ) {
-    const difcTitle = "Accounting Services DIFC & 0% Free Zone Tax | DiasUAE";
+    const difcTitle = "DIFC Tax Planning & 0% QFZP Compliance Services | DiasUAE";
     const difcDesc =
-      "Specialist DIFC accounting, 0% QFZP Corporate Tax reviews, 5% de minimis tracking & IFRS audit prep in Dubai. Fixed-fee Free Zone advisory by DiasUAE.";
+      "DIFC corporate tax planning, 0% QFZP substance, 5% de minimis checks & mandatory IFRS audit readiness for DIFC & Free Zones. WhatsApp +971 52 922 6958.";
     const difcSchema = JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
@@ -724,7 +724,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
   ) {
     const dividendsUrl = `${baseUrl}/dividends-audit`;
     const dividendsDesc =
-      "Need a Statutory Dividends Audit in Dubai or DIFC? UAE-licensed DiasUAE delivers compliant IFRS interim & final dividend audit reports in 5 days.";
+      "Fast-track 5-day statutory dividends audit & distributable profit verification for Dubai, DIFC & Free Zones. Fixed-fee IFRS accounting from AED 4,000/yr.";
     const dividendsFaqSchema = JSON.stringify(
       buildFAQPageSchema(ALL_DIVIDEND_SCHEMA_FAQS, `${dividendsUrl}#faqs`, {
         url: dividendsUrl,
@@ -733,7 +733,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       })
     );
     return {
-      title: "Dividends Audit Dubai: 5-Day Statutory Reports | DiasUAE",
+      title: "Dividends Audit Dubai & UAE (5-Day Turnaround) | DiasUAE",
       description: dividendsDesc,
       keywords: "dividends audit dubai, interim and final dividends audit, DIFC statutory dividends audit, UAE mainland dividends audit, dividend distribution certification",
       url: `${baseUrl}/dividends-audit`,
@@ -802,8 +802,8 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
 
   if (pathname === "/about") {
     return {
-      title: "About Dias Accounting | FTA Tax Consultants Dubai & UAE",
-      description: "Led by Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant), Dias Accounting delivers Corporate Tax advisory, VAT compliance, and IFRS bookkeeping across Dubai & Sharjah.",
+      title: "About DiasUAE | SHAMS-Licensed Tax & Accounting Consultancy",
+      description: "Dias Accounting and Tax Consulting LLC (SHAMS Licence 2646813.01), 3x Clutch 2026 UAE Leader led by Founder Glen Dias. Fixed-fee IFRS, VAT & Corporate Tax.",
       keywords: "Glen Dias tax advisor, Dias Accounting LLC, certified tax consultant Dubai, tax consulting services in uae",
       url: `${baseUrl}/about`,
       ogImage: DEFAULT_OG_IMAGE,
@@ -938,7 +938,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       ogImage: DEFAULT_OG_IMAGE,
       ogType: "website",
       isArabic,
-      robots: "index, follow",
+      robots: "noindex, follow",
     };
   }
 
@@ -958,10 +958,10 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
   return {
     title: isArabic
       ? "استشارات ضريبة الشركات والمحاسبة في دبي | دياس للمحاسبة الإمارات"
-      : "UAE Corporate Tax, 5% VAT & Accounting · From AED 4,000/year",
+      : "UAE Accounting & Tax Consultancy | Fixed-Fee IFRS | DiasUAE",
     description: isArabic
-      ? "استشارات ضريبة الشركات، والامتثال لضريبة القيمة المضافة، والخدمات المحاسبية في دبي والإمارات. باقات محاسبية واضحة تبدأ من 400 درهم/شهرياً."
-      : "UAE-licensed UAE Corporate Tax, 5% VAT & IFRS accounting in Dubai & Sharjah. Fixed monthly packages from AED 4,000/year. Talk to Glen Dias, Founder, DiasUAE today.",
+      ? "شركة محاسبة واستشارات ضريبية مرخصة في الإمارات (شمس 2646813.01). باقات محاسبة وفق معايير IFRS بمعاملات غير محدودة تبدأ من 4,000 درهم/سنوياً + 5% ضريبة القيمة المضافة."
+      : "UAE-licensed accounting & tax consultancy (3x Clutch 2026 UAE Leader). Fixed-fee IFRS bookkeeping with unlimited transactions from AED 4,000/yr + 5% VAT.",
     keywords: isArabic
       ? "ضريبة الشركات, خدمات المحاسبة والضرائب في دبي, شركات الضرائب في الإمارات, تسجيل ضريبة القيمة المضافة"
       : "UAE Corporate Tax, Tax Services in Dubai, DIFC Tax Compliance, Accounting Services UAE, VAT Filing Dubai, UAE Accounting & Tax Consultant",

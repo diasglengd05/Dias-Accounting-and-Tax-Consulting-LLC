@@ -83,9 +83,9 @@ export const VatPlannerPage: React.FC<VatPlannerPageProps> = ({
   useEffect(() => {
     const canonicalPath = "/uae-vat-calculator";
     applyPageSEO({
-      title: "UAE 5% VAT Hub & Form 201 Calculator | Dias Accounting",
+      title: "UAE 5% VAT Calculator (Inclusive & Exclusive AED) | DiasUAE",
       description:
-        "Calculate net UAE 5% VAT payable or refundable for FTA Form 201 returns. Check AED 375,000 mandatory registration thresholds and blocked input VAT rules.",
+        "Instant UAE 5% VAT calculator for Form 201 invoices, reverse charge & net/gross AED conversions by DiasUAE. Check AED 375,000 VAT thresholds.",
       canonicalPath,
       keywords:
         "UAE VAT calculator, 5% VAT planner Dubai, FTA Form 201 calculator, VAT registration threshold UAE AED 375k",
@@ -214,7 +214,7 @@ export const VatPlannerPage: React.FC<VatPlannerPageProps> = ({
         eyebrow: "FTA Form 201 & Audit Defense",
         title: "Eliminate UAE VAT Filing Errors & Penalties",
         description:
-          "Our Corporate Growth retainer (from AED 600/month billed annually) bundles monthly IFRS bookkeeping, quarterly Form VAT 201 filing, and input tax recovery verification.",
+          "Our Corporate Growth retainer (AED 6,000/year + 5% VAT with unlimited transactions) bundles monthly IFRS bookkeeping, quarterly Form VAT 201 filing, and input tax recovery verification.",
         ctaLabel: "Book Free Consultation",
       }}
       onNavigate={onNavigate}

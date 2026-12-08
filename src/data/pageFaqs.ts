@@ -43,24 +43,24 @@ export const ALL_DIVIDEND_SCHEMA_FAQS: FAQSchemaItem[] = [
 
 export const DIFC_DTEC_FAQS: FAQSchemaItem[] = [
   {
-    question: "What is included in DiasUAE's DIFC accounting services and monthly retainers?",
+    question: "What tax compliance DIFC companies must complete in 2026–2027?",
     answer:
-      "DiasUAE's DIFC accounting services include monthly IFRS double-entry bookkeeping, unlimited multi-currency bank reconciliations, DFSA and DIFC Companies Law financial reporting packs, quarterly 5% UAE VAT Form 201 returns, and annual EmaraTax Corporate Tax filing—available on fixed-fee packages starting from Business Starter (AED 4,000/year), Corporate Growth (AED 6,000/year), and Enterprise & CFO (AED 10,000/year).",
+      "DIFC companies must register for UAE Corporate Tax on EmaraTax, maintain adequate UAE economic substance, separate Qualifying vs. Excluded Activities under Ministerial Decision No. 229 of 2025, stay within the 5% / AED 5,000,000 de minimis cap, prepare mandatory audited IFRS financial statements under Ministerial Decision No. 84 of 2025, and file annual returns within 9 months of financial year-end.",
   },
   {
-    question: "Are audited IFRS financial statements mandatory to keep 0% QFZP Free Zone tax status?",
+    question: "What tax services for DIFC companies does DiasUAE provide?",
     answer:
-      "Yes. Under UAE Federal Decree-Law No. 47 of 2022 and Ministerial Decision No. 82 of 2023, every Qualifying Free Zone Person (QFZP) in DIFC or another UAE Free Zone claiming the 0% Corporate Tax rate must prepare and maintain annual audited IFRS financial statements regardless of annual revenue size, alongside meeting DIFC Companies Law audit filing mandates.",
+      "DiasUAE (Dias Accounting and Tax Consulting LLC, SHAMS Licence 2646813.01) delivers fixed-fee DIFC accounting and tax services with unlimited transactions: monthly IFRS bookkeeping, 0% QFZP eligibility and 5% de minimis monitoring, quarterly 5% UAE VAT Form 201 filing, mandatory IFRS audit file preparation, 5-day statutory dividends audits, and annual EmaraTax Corporate Tax returns—starting from Business Starter (AED 4,000/year), Corporate Growth (AED 6,000/year), and Enterprise & CFO (AED 10,000/year), all + 5% VAT.",
   },
   {
-    question: "How does the 5% de minimis rule cause 5-year 0% QFZP disqualification?",
+    question: "Why hire corporate tax consultants in DIFC before closing your financial year?",
     answer:
-      "Under Cabinet Decision No. 55 of 2023, a DIFC or Free Zone company loses its 0% QFZP Corporate Tax status if non-qualifying revenue exceeds the lower of 5% of total annual revenue or AED 5,000,000. Breaching the 5% de minimis cap or skipping mandatory audited IFRS statements triggers automatic disqualification into the 9% Corporate Tax regime for the current period and the next 4 consecutive tax periods.",
+      "Breaching any single QFZP condition—such as exceeding the 5% / AED 5,000,000 de minimis cap, earning Excluded Activity revenue, or skipping audited IFRS financial statements under MD 84/2025—automatically disqualifies a DIFC company from 0% Corporate Tax for the current year and the next 4 consecutive tax periods (5 tax periods total at 9%). Year-round monitoring by corporate tax consultants prevents irreversible 5-year disqualification.",
   },
   {
-    question: "When does a DIFC company require a statutory dividends audit before payout?",
+    question: "How do DIFC tax planning services optimize 0% QFZP vs. 9% Corporate Tax?",
     answer:
-      "Under DIFC Companies Law and UAE Commercial Companies Law, a DIFC holding company, SPV, or operating firm distributing interim or final shareholder dividends must certify realized distributable profits and post-payout solvency through an audited financial report before passing board resolutions or wiring funds through UAE banks. DiasUAE delivers signed DIFC statutory dividends audit reports in 5 business days.",
+      "DIFC tax planning services map revenue streams against Ministerial Decision No. 229 of 2025 Qualifying Activities (such as holding shares, treasury/financing, HQ, and regulated fund/wealth management), benchmark arm's-length Transfer Pricing under Article 34, ring-fence non-qualifying mainland income, and evaluate whether 0% QFZP or 0% Small Business Relief (for revenue up to AED 3M through 2029) yields the lowest compliant tax exposure.",
   },
 ];
 

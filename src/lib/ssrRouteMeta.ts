@@ -147,12 +147,12 @@ function resolveRawSsrRouteHead(
   const cleanPath = (rawPath || "/").split("?")[0].split("#")[0].replace(/\/+$/, "") || "/";
 
   if (cleanPath === "/") {
-    const title = "UAE Corporate Tax, 5% VAT & Accounting · From AED 4,000/yr";
+    const title = "UAE Accounting & Tax Consultancy | Fixed-Fee IFRS | DiasUAE";
     return {
       routePath: "/",
       title,
       description:
-        "SHAMS-licensed UAE Corporate Tax, 5% VAT & IFRS accounting in Dubai & Sharjah. Fixed-fee packages from AED 4,000/year with unlimited transactions.",
+        "UAE-licensed accounting & tax consultancy (3x Clutch 2026 UAE Leader). Fixed-fee IFRS bookkeeping with unlimited transactions from AED 4,000/yr + 5% VAT.",
       canonicalUrl: `${SITE_URL}/`,
       keywords:
         "DiasUAE, diasuae.ae, UAE Corporate Tax, UAE VAT Compliance, IFRS Bookkeeping Dubai, UAE Licensed Tax Consultancy, Fixed-Fee Accounting Packages UAE, SHAMS Accounting Firm, DIFC Tax Compliance, Dias Accounting",
@@ -167,9 +167,9 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/pricing") {
-    const title = "UAE Accounting & Tax Pricing | Unlimited Txns From AED 4k/Yr";
+    const title = "UAE Accounting Packages & Monthly Pricing (2026) | DiasUAE";
     const description =
-      "Transparent fixed-fee UAE accounting & Corporate Tax plans with unlimited transactions: AED 4,000/yr Starter, AED 6,000/yr Growth & AED 10,000/yr CFO (+5% VAT).";
+      "Fixed-fee UAE accounting packages with unlimited transactions: Starter AED 4,000/yr, Growth AED 6,000/yr, Enterprise & CFO AED 10,000/yr (+5% VAT).";
     return {
       routePath: cleanPath,
       title,
@@ -206,9 +206,9 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/dividends-audit") {
-    const title = "5-Day Dividends Audit Dubai | Fixed-Fee · 3x Clutch 2026";
+    const title = "Dividends Audit Dubai & UAE (5-Day Turnaround) | DiasUAE";
     const description =
-      "Fast 5-day statutory dividends audit in Dubai, DIFC & UAE Free Zones by DiasUAE, a 3x Clutch 2026 UAE Leader. Fixed-fee accounting from AED 4,000/yr.";
+      "Fast-track 5-day statutory dividends audit & distributable profit verification for Dubai, DIFC & Free Zones. Fixed-fee IFRS accounting from AED 4,000/yr.";
     const pageUrl = toCanonicalUrl(cleanPath);
     return {
       routePath: cleanPath,
@@ -255,9 +255,9 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/tax-planning-difc") {
-    const title = "DIFC Tax & Accounting Services | Fixed-Fee · DiasUAE";
+    const title = "DIFC Tax Planning & 0% QFZP Compliance Services | DiasUAE";
     const description =
-      "DIFC tax planning, corporate tax compliance & IFRS accounting with unlimited transactions from AED 4,000/yr. 3x Clutch 2026 UAE Leader (SHAMS-licensed).";
+      "DIFC corporate tax planning, 0% QFZP substance, 5% de minimis checks & mandatory IFRS audit readiness for DIFC & Free Zones. WhatsApp +971 52 922 6958.";
     const pageUrl = toCanonicalUrl(cleanPath);
     return {
       routePath: cleanPath,
@@ -380,9 +380,9 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/uae-tax-planner") {
-    const title = "2026 UAE Corporate Tax & VAT Calculator | Dias Accounting";
+    const title = "UAE Corporate Tax Calculator 2026–2027 (9% & 0% SBR)";
     const description =
-      "Free 2026 UAE Corporate Tax (9%, 0% Small Business Relief & Free Zone QFZP) and 5% VAT Input Recovery Calculator by SHAMS-licensed DiasUAE consultants.";
+      "Free 2026–2027 UAE Corporate Tax calculator: compare standard 9% CT above AED 375k, Small Business Relief (AED 3M cap to 2029) & 0% QFZP.";
     const pageUrl = toCanonicalUrl(cleanPath);
     return {
       routePath: cleanPath,
@@ -427,9 +427,9 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/uae-vat-calculator") {
-    const title = "UAE 5% VAT Hub & Form 201 Calculator | Dias Accounting";
+    const title = "UAE 5% VAT Calculator (Inclusive & Exclusive AED) | DiasUAE";
     const description =
-      "Calculate net UAE 5% VAT payable or refundable for FTA Form 201 returns. Check AED 375,000 mandatory registration thresholds and blocked input VAT rules.";
+      "Instant UAE 5% VAT calculator for Form 201 invoices, reverse charge & net/gross AED conversions by DiasUAE. Check AED 375,000 VAT thresholds.";
     const pageUrl = toCanonicalUrl(cleanPath);
     return {
       routePath: cleanPath,
@@ -843,12 +843,12 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/about") {
-    const title = "About Dias Accounting | UAE Tax Consultants Dubai & SHAMS";
+    const title = "About DiasUAE | SHAMS-Licensed Tax & Accounting Consultancy";
     return {
       routePath: cleanPath,
       title,
       description:
-        "Led by Founder Glen Dias, SHAMS-licensed DiasUAE delivers Corporate Tax advisory, 5% VAT compliance, and IFRS bookkeeping across Dubai & Sharjah.",
+        "Dias Accounting and Tax Consulting LLC (SHAMS Licence 2646813.01), 3x Clutch 2026 UAE Leader led by Founder Glen Dias. Fixed-fee IFRS, VAT & Corporate Tax.",
       canonicalUrl: toCanonicalUrl(cleanPath),
       keywords:
         "Glen Dias tax advisor, Dias Accounting LLC, certified tax consultant Dubai, tax consulting services in uae, tax advisory services in dubai",
@@ -937,7 +937,7 @@ function resolveRawSsrRouteHead(
       canonicalUrl: toCanonicalUrl(cleanPath),
       keywords:
         "Dias Accounting privacy policy, UAE PDPL compliance, client confidentiality tax advisory",
-      robots: DEFAULT_ROBOTS,
+      robots: "noindex, follow",
       ogType: "website",
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: title,
@@ -982,12 +982,12 @@ function resolveRawSsrRouteHead(
   }
 
   // Safe fallback for any additional route
-  const fallbackTitle = "UAE Corporate Tax, 5% VAT & Accounting · From AED 4,000/yr";
+  const fallbackTitle = "UAE Accounting & Tax Consultancy | Fixed-Fee IFRS | DiasUAE";
   return {
     routePath: cleanPath,
     title: fallbackTitle,
     description:
-      "SHAMS-licensed UAE Corporate Tax, 5% VAT & IFRS accounting in Dubai & Sharjah. Fixed-fee packages from AED 4,000/year with unlimited transactions.",
+      "UAE-licensed accounting & tax consultancy (3x Clutch 2026 UAE Leader). Fixed-fee IFRS bookkeeping with unlimited transactions from AED 4,000/yr + 5% VAT.",
     canonicalUrl: toCanonicalUrl(cleanPath),
     keywords:
       "DiasUAE, UAE Corporate Tax, UAE VAT Compliance, IFRS Bookkeeping Dubai, UAE Licensed Tax Consultancy",

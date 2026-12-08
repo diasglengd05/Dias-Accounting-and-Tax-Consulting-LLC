@@ -39,6 +39,34 @@ function decodeHtmlEntities(str) {
     .replace(/&ldquo;/gi, '"');
 }
 
+export function scrubComplianceCopy(input) {
+  if (!input) return "";
+  return String(input)
+    .replace(
+      /\ban\s+FTA[\s-]*Registered\s+Tax\s+Agenc(?:y|ies)\b/gi,
+      "a SHAMS-Licensed UAE Accounting & Tax Consultancy"
+    )
+    .replace(
+      /\bFTA[\s-]*Registered\s+Tax\s+Agenc(?:y|ies)\b/gi,
+      "SHAMS-Licensed UAE Accounting & Tax Consultancy"
+    )
+    .replace(
+      /\ban\s+(<[^>]+>)?FTA[\s-]*Registered\s+Tax\s+Agents?\b/gi,
+      (_m, tag) => `a ${tag || ""}UAE Accounting & Tax Consultant`
+    )
+    .replace(
+      /\bFTA[\s-]*Registered\s+Tax\s+Agents?\b/gi,
+      "UAE Accounting & Tax Consultant"
+    )
+    .replace(/\b2x\s+Clutch\b/gi, "3x Clutch")
+    .replace(
+      /AED\s*400\s*(?:to|[-–—])\s*AED\s*1,?000\s*\/\s*(?:month|mo)\b/gi,
+      "AED 4,000 to AED 10,000/year (+ 5% VAT)"
+    )
+    .replace(/AED\s*400\s*\/\s*(?:month|mo)\b/gi, "AED 4,000/year (+ 5% VAT)")
+    .replace(/AED\s*400\s+per\s+month\b/gi, "AED 4,000/year (+ 5% VAT)");
+}
+
 export function normalizeSlug(raw) {
   let value = String(raw || "").trim();
   if (!value) return "";
@@ -99,13 +127,15 @@ export function extractBloggerSlug(altUrl, fallbackTitle) {
 function buildCleanExcerpt(rawHtml, maxLength = 165) {
   if (!rawHtml) return "";
 
-  const plainText = decodeHtmlEntities(
-    String(rawHtml)
-      .replace(/<!--[\s\S]*?-->/g, " ")
-      .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
-      .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
-      .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, " ")
-      .replace(/<[^>]+>/g, " ")
+  const plainText = scrubComplianceCopy(
+    decodeHtmlEntities(
+      String(rawHtml)
+        .replace(/<!--[\s\S]*?-->/g, " ")
+        .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+        .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+        .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, " ")
+        .replace(/<[^>]+>/g, " ")
+    )
   )
     .replace(/\s+/g, " ")
     .trim();
@@ -233,7 +263,7 @@ export function sanitizeBloggerHtml(rawHtml) {
       (_m, quote, cssText) => `style=${quote}${harmonizeInlineStyleToLightTheme(cssText)}${quote}`
     );
 
-  return html.trim();
+  return scrubComplianceCopy(html).trim();
 }
 
 export function parseBloggerFeed(payload) {
@@ -242,7 +272,9 @@ export function parseBloggerFeed(payload) {
   const seenSlugs = new Set();
 
   for (const entry of entries) {
-    const title = decodeHtmlEntities(String(entry?.title?.$t || "").trim());
+    const title = scrubComplianceCopy(
+      decodeHtmlEntities(String(entry?.title?.$t || "").trim())
+    );
     if (!title) continue;
 
     const links = Array.isArray(entry?.link) ? entry.link : [];
@@ -356,7 +388,14 @@ export async function syncBloggerToPublicJson({
       );
       try {
         const cached = JSON.parse(fs.readFileSync(outputPath, "utf-8"));
-        if (Array.isArray(cached)) return cached;
+        if (Array.isArray(cached)) {
+          return cached.map((post) => ({
+            ...post,
+            title: scrubComplianceCopy(post?.title || ""),
+            excerpt: scrubComplianceCopy(post?.excerpt || ""),
+            contentHtml: scrubComplianceCopy(post?.contentHtml || ""),
+          }));
+        }
       } catch {
         // Ignore malformed cache
       }

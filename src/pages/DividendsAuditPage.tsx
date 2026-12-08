@@ -55,9 +55,9 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
   };
 
   useEffect(() => {
-    const pageTitle = "5-Day Dividends Audit Dubai | Fixed-Fee · 3x Clutch 2026";
+    const pageTitle = "Dividends Audit Dubai & UAE (5-Day Turnaround) | DiasUAE";
     const pageDesc =
-      "Fast 5-day statutory dividends audit in Dubai, DIFC & UAE Free Zones by DiasUAE, a 3x Clutch 2026 UAE Leader. Fixed-fee accounting from AED 4,000/yr.";
+      "Fast-track 5-day statutory dividends audit & distributable profit verification for Dubai, DIFC & Free Zones. Fixed-fee IFRS accounting from AED 4,000/yr.";
     const canonicalPath = "/dividends-audit";
     const pageUrl = `https://diasuae.ae${canonicalPath}`;
 
@@ -220,6 +220,79 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
               </div>
             ))}
           </div>
+
+          {/* 4-Step 5-Day Dividends Audit Checklist Table */}
+          <div className="pt-4 space-y-4">
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0D1B2A] tracking-tight">
+              4-Step 5-Day Dividends Audit Checklist
+            </h3>
+            <p className="text-sm text-[#475569] leading-[1.65] max-w-[68ch]">
+              Every interim or final profit distribution in Dubai Mainland, DIFC, or UAE Free Zones follows four auditable governance checkpoints before funds leave the corporate bank account.
+            </p>
+            <div className="overflow-x-auto rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] text-[#0D1B2A] shadow-xs">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs uppercase tracking-wider">
+                    <th scope="col" className="px-5 py-3.5 font-semibold text-[#475569]">
+                      Checklist Step
+                    </th>
+                    <th scope="col" className="px-5 py-3.5 font-semibold text-[#1B4332]">
+                      Turnaround
+                    </th>
+                    <th scope="col" className="px-5 py-3.5 font-semibold text-[#0D1B2A]">
+                      Statutory Verification &amp; Deliverable
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E2E8F0]">
+                  <tr className="hover:bg-[#F8FAFC] transition-colors">
+                    <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
+                      1. Retained Earnings Check
+                    </td>
+                    <td className="px-5 py-4 font-semibold text-[#1B4332] whitespace-nowrap">
+                      Day 1
+                    </td>
+                    <td className="px-5 py-4 text-[#475569]">
+                      Verify realized accumulated profits, confirm MOA authorization for interim/final payouts, and allocate the mandatory 10% statutory legal reserve (Article 103, up to 50% of share capital).
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-[#F8FAFC] transition-colors">
+                    <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
+                      2. Interim / Annual IFRS Statements
+                    </td>
+                    <td className="px-5 py-4 font-semibold text-[#1B4332] whitespace-nowrap">
+                      Days 2–3
+                    </td>
+                    <td className="px-5 py-4 text-[#475569]">
+                      Prepare and audit IFRS Balance Sheet and Profit &amp; Loss statements with full 9% Corporate Tax and 5% VAT provisions, confirming post-distribution working-capital solvency.
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-[#F8FAFC] transition-colors">
+                    <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
+                      3. Board / Shareholder Resolutions
+                    </td>
+                    <td className="px-5 py-4 font-semibold text-[#1B4332] whitespace-nowrap">
+                      Day 4
+                    </td>
+                    <td className="px-5 py-4 text-[#475569]">
+                      Execute formal Board &amp; AGM Dividend Resolutions, dividend vouchers, and signed statutory auditor clearance certificate for UAE corporate banks (ENBD, FAB, ADCB, Mashreq).
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-[#F8FAFC] transition-colors">
+                    <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
+                      4. 7-Year Statutory Retention
+                    </td>
+                    <td className="px-5 py-4 font-semibold text-[#1B4332] whitespace-nowrap">
+                      Day 5 &amp; Ongoing
+                    </td>
+                    <td className="px-5 py-4 text-[#475569]">
+                      Archive signed audited IFRS accounts, resolutions, solvency certificates, and bank remittance records for at least 7 years to satisfy UAE Corporate Tax (Art. 56) &amp; Commercial Companies Law inspections.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
 
         {/* Interim vs. Final Dividends Audit Comparison Table */}
@@ -361,18 +434,10 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
       eyebrow="5-Business-Day Turnaround · DIFC & UAE Mainland Statutory Dividends Audit"
       title="Dividends Audit Dubai: 5-Day Statutory IFRS Reports"
       quickSummary={
-        <QuickSummaryBox>
-          <strong className="text-[#0D1B2A] font-semibold">
-            DiasUAE (Dias Accounting and Tax Consulting LLC)
-          </strong>
-          , a SHAMS-Licensed UAE Accounting &amp; Tax Consultancy (Licence{" "}
-          <span className="tabular-nums">2646813.01</span>) led by{" "}
-          <strong className="text-[#856422] font-semibold">Glen Dias</strong>, Founder, DiasUAE (UAE Accounting &amp; Tax Consultant), and recognized as a 3x Clutch 2026 UAE Leader, specializes in{" "}
-          <strong className="text-[#0D1B2A] font-semibold">Dividends Audit Dubai</strong>, delivering{" "}
-          <strong className="text-[#0D1B2A] font-semibold">Interim &amp; Final Dividends Audit</strong> reports and{" "}
-          <strong className="text-[#0D1B2A] font-semibold">DIFC &amp; UAE Mainland Statutory Dividends Audit</strong> dossiers in{" "}
-          <strong className="text-[#1B4332] font-semibold">5 business days</strong>—plus fixed-fee IFRS accounting retainers with unlimited transactions starting{" "}
-          <strong className="text-[#0D1B2A] font-semibold">from AED 4,000/year</strong>.
+        <QuickSummaryBox label="Quick Answer: When Do Dubai & DIFC Companies Need a Dividends Audit?">
+          Dubai Mainland LLCs, DIFC entities, and UAE Free Zone companies need a{" "}
+          <strong className="text-[#0D1B2A] font-semibold">statutory dividends audit</strong> whenever distributing interim or final shareholder profits. Under UAE Commercial Companies Law (Federal Decree-Law No. 32/2021) and DIFC Companies Law, audited IFRS accounts certify realized retained earnings, mandatory 10% legal reserves, and post-payout solvency required by UAE banks and FTA compliance—delivered in{" "}
+          <strong className="text-[#1B4332] font-semibold">5 business days</strong> by DiasUAE (SHAMS Licence 2646813.01, 3x Clutch 2026 UAE Leader).
         </QuickSummaryBox>
       }
       subtitle="Guaranteed 5-business-day turnaround for Interim & Final Dividends Audit reports across Dubai Mainland, DIFC, and UAE Free Zones—verifying distributable profits under Federal Decree-Law No. 32 of 2021, bank remittance KYC, and 0% UAE dividend tax protection."

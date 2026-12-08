@@ -178,10 +178,16 @@ function writeUnifiedSitemap(routes, bloggerPosts) {
   const seenLocs = new Set();
   const entries = [];
 
+  const NOINDEX_OR_REDIRECTED_SITEMAP_PATHS = new Set([
+    "/privacy-policy",
+    "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
+  ]);
+
   for (const route of routes) {
     const cleanPath =
       route === "/" ? "/" : `/${String(route).replace(/^\/+/, "").replace(/\/+$/, "")}`;
     if (/^\/blog\/draft-/i.test(cleanPath)) continue;
+    if (NOINDEX_OR_REDIRECTED_SITEMAP_PATHS.has(cleanPath.toLowerCase())) continue;
     const loc = `${SITE_DOMAIN}${cleanPath}`;
     if (seenLocs.has(loc)) continue;
     seenLocs.add(loc);

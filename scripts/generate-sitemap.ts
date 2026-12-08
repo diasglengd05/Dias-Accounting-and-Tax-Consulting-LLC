@@ -59,7 +59,6 @@ const CANONICAL_STATIC_PATHS: string[] = [
   "/about",
   "/why-choose-us",
   "/partners",
-  "/privacy-policy",
   "/terms",
 ];
 
@@ -110,6 +109,9 @@ export function generateSitemapXml(domain = "https://diasuae.ae"): string {
   const unifiedPosts = loadUnifiedBloggerSnapshot();
   for (const post of unifiedPosts) {
     if (!post?.slug || post.slug.toLowerCase().startsWith("draft-")) continue;
+    if (post.slug.toLowerCase() === "uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027") {
+      continue;
+    }
     const genuineDate = parseGenuineIsoDate(
       post.updatedIso || post.publishedIso || post.publishedDate
     );

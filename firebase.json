@@ -115,6 +115,16 @@
         "type": 301
       },
       {
+        "source": "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
+        "destination": "https://diasuae.ae/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026",
+        "type": 301
+      },
+      {
+        "source": "/blogs/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
+        "destination": "https://diasuae.ae/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026",
+        "type": 301
+      },
+      {
         "source": "/blogs/:slug",
         "destination": "https://diasuae.ae/blog/:slug",
         "type": 301

@@ -17,16 +17,18 @@ export const BUSINESS_ENTITY = {
   founderId: `${SITE_URL}/#glendias`,
   name: "DiasUAE — Dias Accounting and Tax Consulting LLC",
   legalName: "Dias Accounting and Tax Consulting LLC",
+  licenceNumber: "2646813.01",
+  licenceAuthority: "Sharjah Media City (SHAMS)",
   alternateName: ["DiasUAE", "diasuae.ae", "Dias Accounting"],
   shortName: "DiasUAE",
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/logo.png`,
   image: DEFAULT_OG_IMAGE,
   description:
-    "SHAMS-Licensed UAE Accounting & Tax Consultancy and Chartered Accounting firm in Dubai and Sharjah (SHAMS) led by Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant). Fixed-fee monthly IFRS bookkeeping, 5% UAE VAT Form 201 returns, 9% Corporate Tax filings, 0% Small Business Relief (SBR) & 0% QFZP compliance, and statutory dividend audits starting from AED 4,000/year.",
+    "SHAMS-Licensed UAE Accounting & Tax Consultancy (Licence 2646813.01), 3x Clutch 2026 UAE Leader led by Founder Glen Dias. Fixed-fee IFRS bookkeeping with unlimited transactions, 5% UAE VAT Form 201 returns, 9% Corporate Tax filings, 0% Small Business Relief (SBR) & 0% QFZP compliance, and 5-day statutory dividend audits from AED 4,000/year (+ 5% VAT).",
   telephone: "+971-52-922-6958",
   email: "info@diasuae.ae",
-  priceRange: "AED 4,000 - AED 10,000 / year",
+  priceRange: "AED 4,000 - AED 10,000 / year (+ 5% VAT)",
   currenciesAccepted: "AED",
   address: {
     streetAddress: "Sharjah Media City (SHAMS), Al Messaned",
@@ -70,10 +72,11 @@ export const BUSINESS_ENTITY = {
   },
   founder: {
     name: "Glen Dias",
-    jobTitle: "UAE Accounting & Tax Consultant",
+    jobTitle: "Founder, DiasUAE (UAE Accounting & Tax Consultant)",
     sameAs: ["https://ae.linkedin.com/company/diasaccounting"],
   },
   award: [
+    "3x Clutch 2026 UAE Leader",
     "Top Clutch International Tax Law Firm United Arab Emirates 2026",
     "Top Financial Risk Advisory Consultants Company - United Arab Emirates 2026 (Clutch)",
     "Top Financial Forecast Consultants Company - United Arab Emirates 2026 (Clutch)",

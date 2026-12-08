@@ -36,9 +36,9 @@ export { DIFC_DTEC_FAQS };
 
 const DIFC_CANONICAL_PATH = "/tax-planning-difc";
 const DIFC_PAGE_URL = `https://diasuae.ae${DIFC_CANONICAL_PATH}`;
-const DIFC_PAGE_TITLE = "DIFC Tax & Accounting Services | Fixed-Fee · DiasUAE";
+const DIFC_PAGE_TITLE = "DIFC Tax Planning & 0% QFZP Compliance Services | DiasUAE";
 const DIFC_PAGE_DESC =
-  "DIFC tax planning, corporate tax compliance & IFRS accounting with unlimited transactions from AED 4,000/yr. 3x Clutch 2026 UAE Leader (SHAMS-licensed).";
+  "DIFC corporate tax planning, 0% QFZP substance, 5% de minimis checks & mandatory IFRS audit readiness for DIFC & Free Zones. WhatsApp +971 52 922 6958.";
 const DIFC_FAQS_HEADING = "DIFC & DTEC Tax Compliance FAQs";
 
 /**
@@ -212,55 +212,58 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
           </div>
         </div>
 
-        {/* 5 Statutory QFZP Conditions Table */}
+        {/* DIFC 0% QFZP Conditions Comparison Table (MD 229/2025 & MD 84/2025) */}
         <div className="space-y-5">
-          <div className="max-w-2xl space-y-2">
+          <div className="max-w-3xl space-y-2">
+            <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
+              2026–2027 Statutory QFZP Matrix · MD 229/2025 &amp; MD 84/2025
+            </span>
             <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0D1B2A]">
-              5 Statutory Conditions for 0% QFZP Status
+              DIFC 0% QFZP Statutory Conditions &amp; Disqualification Rules
             </h3>
             <p className="text-sm text-[#475569] leading-[1.65]">
-              Under Cabinet Decision No. 55 of 2023 and Ministerial Decision No. 139 of 2023, DIFC and DTEC entities must satisfy all five tests each tax period.
+              Under Cabinet Decision No. 55 of 2023, Ministerial Decision No. 229 of 2025 (Qualifying &amp; Excluded Activities), and Ministerial Decision No. 84 of 2025 (Audited Financial Statements), DIFC and Free Zone companies must satisfy every condition each tax period.
             </p>
           </div>
 
           <ComplianceTable
-            caption="Five statutory conditions for 0% Qualifying Free Zone Person status"
+            caption="DIFC 0% Qualifying Free Zone Person statutory conditions under MD 229/2025 and MD 84/2025"
             columns={[
-              { key: "condition", label: "Statutory Condition" },
-              { key: "requirement", label: "FTA Requirement" },
-              { key: "threshold", label: "Benchmark", highlight: true },
+              { key: "condition", label: "0% QFZP Condition" },
+              { key: "requirement", label: "2026–2027 Statutory Requirement" },
+              { key: "threshold", label: "Compliance Benchmark / Risk", highlight: true },
             ]}
             rows={[
               {
-                condition: "01. Economic Substance",
-                requirement: "Adequate qualified personnel, physical Free Zone premises, and operational expenditure.",
-                threshold: "Core Income Generating Activities in Free Zone",
+                condition: "01. Adequate Substance",
+                requirement: "Maintain core income-generating activities (CIGA), qualified full-time staff, physical office premises, and adequate operating expenditure inside DIFC / UAE Free Zone.",
+                threshold: "Verified DIFC / Free Zone CIGA",
               },
               {
-                condition: "02. Qualifying Income",
-                requirement: "Revenue from Free Zone persons or enumerated Qualifying Activities (holding, treasury, HQ).",
-                threshold: "0% Corporate Tax Rate",
+                condition: "02. Qualifying vs. Excluded Activities (MD 229/2025)",
+                requirement: "Derive Qualifying Income under Ministerial Decision No. 229 of 2025 (holding shares, HQ, treasury/financing, regulated wealth/fund management, B2B Free Zone services) while isolating Excluded Activities (transactions with natural persons, non-qualifying mainland services).",
+                threshold: "0% CT on Qualifying Income",
               },
               {
-                condition: "03. Audited IFRS Statements",
-                requirement: "Annual financial statements prepared under IFRS and audited by a UAE-licensed auditor.",
-                threshold: "Mandatory regardless of revenue",
-              },
-              {
-                condition: "04. De Minimis Rule",
-                requirement: "Non-qualifying revenue from mainland or excluded activities stays within statutory limit.",
+                condition: "03. 5% / AED 5M De Minimis Cap",
+                requirement: "Total non-qualifying revenue from Excluded Activities or non-qualifying mainland transactions must remain strictly within statutory de minimis limits.",
                 threshold: "Lower of 5% revenue or AED 5,000,000",
               },
               {
-                condition: "05. Transfer Pricing",
-                requirement: "All related-party and connected-person transactions meet Article 34 arm's-length rules.",
-                threshold: "OECD Local/Master File & Disclosure",
+                condition: "04. Mandatory Audited IFRS Financials (MD 84/2025)",
+                requirement: "Prepare and maintain annual audited IFRS financial statements under Ministerial Decision No. 84 of 2025 (superseding MD 82/2023), alongside DIFC Companies Law & DFSA audit filings.",
+                threshold: "Mandatory regardless of revenue",
+              },
+              {
+                condition: "05. 5-Year Disqualification Risk",
+                requirement: "Failing adequate substance, breaching the 5% / AED 5M de minimis cap, or failing to maintain audited IFRS financial statements terminates QFZP status automatically.",
+                threshold: "9% CT for current + next 4 tax periods",
               },
             ]}
           />
 
           <ExecutiveCallout title="5-Year Disqualification Warning" accent="gold">
-            Failing any single QFZP condition—including skipping audited IFRS financial statements or breaching the 5% / AED 5,000,000 De Minimis cap—automatically disqualifies the entity from the 0% regime for the current period and the next 4 consecutive tax periods.
+            Failing any single QFZP condition—including skipping audited IFRS financial statements under Ministerial Decision No. 84 of 2025 or breaching the 5% / AED 5,000,000 De Minimis cap—automatically disqualifies the entity from the 0% regime for the current period and the next 4 consecutive tax periods.
           </ExecutiveCallout>
         </div>
 
@@ -541,14 +544,11 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
       eyebrow="DIFC & DTEC Compliance Practice"
       title="DIFC Tax Planning, Compliance & Accounting Services"
       quickSummary={
-        <QuickSummaryBox>
-          <strong className="text-[#0D1B2A] font-semibold">
-            DiasUAE (Dias Accounting and Tax Consulting LLC)
-          </strong>
-          , a SHAMS-Licensed UAE Accounting &amp; Tax Consultancy (Licence{" "}
-          <span className="tabular-nums">2646813.01</span>) led by{" "}
-          <strong className="text-[#856422] font-semibold">Glen Dias</strong>, Founder, DiasUAE (UAE Accounting &amp; Tax Consultant), and recognized as a 3x Clutch 2026 UAE Leader, delivers specialist DIFC tax planning, corporate tax compliance, 0% Qualifying Free Zone Person (QFZP) reviews, 5% de minimis tracking, IFRS audit preparation, and 5-business-day statutory dividend audits. Serving DIFC, DTEC, DMCC, IFZA, SHAMS, and Dubai Mainland, we close books by the 5th business day with fixed-fee retainers and unlimited transactions starting{" "}
-          <strong className="text-[#0D1B2A] font-semibold">from AED 4,000/year</strong>.
+        <QuickSummaryBox label="Quick Answer: How DIFC Companies Qualify for 0% Corporate Tax in 2026–2027">
+          To qualify for <strong className="text-[#1B4332] font-semibold">0% UAE Corporate Tax</strong> in 2026–2027 as a Qualifying Free Zone Person (QFZP), a DIFC company must maintain adequate UAE substance, earn Qualifying Income under{" "}
+          <strong className="text-[#0D1B2A] font-semibold">Ministerial Decision No. 229 of 2025</strong>, keep non-qualifying revenue within the{" "}
+          <strong className="text-[#0D1B2A] font-semibold">5% / AED 5,000,000 de minimis cap</strong>, and prepare mandatory audited IFRS financial statements under{" "}
+          <strong className="text-[#0D1B2A] font-semibold">Ministerial Decision No. 84 of 2025</strong>. Fixed-fee DIFC accounting &amp; tax compliance at DiasUAE starts from AED 4,000/year (+ 5% VAT) with unlimited transactions.
         </QuickSummaryBox>
       }
       subtitle="Specialist DIFC tax planning, corporate tax compliance, 0% Qualifying Free Zone Person (QFZP) reviews, 5% de minimis monitoring, and IFRS accounting with unlimited transactions for DIFC & DTEC entities."
@@ -661,20 +661,16 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
           <p className="text-sm sm:text-[15px] text-[#475569] leading-relaxed">
             {renderHighlightedFaqAnswer(DIFC_DTEC_FAQS[0].answer, [
               {
-                phrase: "DIFC accounting services",
+                phrase: "Ministerial Decision No. 229 of 2025",
                 className: "text-[#0D1B2A] font-semibold",
               },
               {
-                phrase: "Business Starter (AED 4,000/year)",
+                phrase: "5% / AED 5,000,000 de minimis cap",
                 className: "text-[#1B4332] font-semibold",
               },
               {
-                phrase: "Corporate Growth (AED 6,000/year)",
-                className: "text-[#1B4332] font-semibold",
-              },
-              {
-                phrase: "Enterprise & CFO (AED 10,000/year)",
-                className: "text-[#1B4332] font-semibold",
+                phrase: "Ministerial Decision No. 84 of 2025",
+                className: "text-[#0D1B2A] font-semibold",
               },
             ])}
           </p>

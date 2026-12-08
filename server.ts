@@ -307,6 +307,12 @@ app.use((req, res, next) => {
     if (/^\/blogs?\/draft-.+$/.test(trimmedLower)) {
       return "/blog";
     }
+    if (
+      trimmedLower === "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027" ||
+      trimmedLower === "/blogs/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027"
+    ) {
+      return "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026";
+    }
     if (trimmedLower === "/insights") {
       return "/blog";
     }

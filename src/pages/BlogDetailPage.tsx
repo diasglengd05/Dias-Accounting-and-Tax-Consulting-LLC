@@ -6,6 +6,7 @@ import PageMainTransition from "../components/PageMainTransition";
 import MonthlyPackageConversionStrip from "../components/MonthlyPackageConversionStrip";
 import ArticleContentRenderer from "../components/ArticleContentRenderer";
 import ArticleLayout from "../components/editorial/ArticleLayout";
+import TrcChecklistCtaBanner from "../components/editorial/TrcChecklistCtaBanner";
 import { BlogPost } from "../types";
 import {
   applyPageSEO,
@@ -390,6 +391,12 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
                 />
               )}
             </div>
+
+            {/* Interactive TRC Fee & EmaraTax Document Checklist CTA on TRC Guides */}
+            {(post.slug === "uae-tax-residency-certificate-trc-fees-emaratax-guide-2026" ||
+              post.slug.includes("tax-residency-certificate")) && (
+              <TrcChecklistCtaBanner onNavigate={onNavigate} />
+            )}
 
             {/* Bottom Monthly Package Conversion Strip (Business Starter AED 4,000/year & Corporate Growth VAT + CT) */}
             <MonthlyPackageConversionStrip onNavigate={onNavigate} compact />

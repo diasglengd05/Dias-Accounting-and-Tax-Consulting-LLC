@@ -104,6 +104,12 @@ const normalizeAppPath = (rawPath: string): string => {
   if (/^\/blogs?\/draft-.+$/.test(lower)) {
     return "/blog";
   }
+  if (
+    lower === "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027" ||
+    lower === "/blogs/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027"
+  ) {
+    return "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026";
+  }
   if (lower.startsWith("/blogs/") || lower.startsWith("/blog/")) {
     const cleanSlug = normalizeSlugParam(pathOnly);
     return cleanSlug ? `/blog/${cleanSlug}` : "/blog";

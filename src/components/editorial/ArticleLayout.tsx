@@ -122,21 +122,21 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({
           <article className="max-w-[68ch] mx-auto space-y-8">
             {children}
 
-            {/* Direct Commercial Service Internal Links (Prevents Blog-vs-Service Cannibalization) */}
+            {/* Hub-and-Spoke Internal Links: Related UAE Tax & Accounting Resources */}
             <aside
-              aria-label="Core UAE Tax and Accounting Services"
+              aria-label="Related UAE Tax and Accounting Resources"
               className="rounded-2xl bg-[#F8FAFC] text-[#0D1B2A] border border-[#E2E8F0] p-6 sm:p-7 space-y-4 shadow-[0_6px_24px_-16px_rgba(13,27,42,0.06)]"
             >
               <div className="space-y-1">
                 <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#856422]">
-                  SHAMS-Licensed UAE Accounting & Tax Consultancy · Direct Services
+                  DiasUAE · SHAMS Licence 2646813.01 · 3x Clutch 2026 UAE Leader
                 </span>
                 <h2 className="font-display text-lg sm:text-xl font-bold text-[#0D1B2A] tracking-tight">
-                  Ready for UAE Compliance? Explore Our Core Advisory Pages
+                  Related UAE Tax &amp; Accounting Resources
                 </h2>
               </div>
               <p className="text-sm text-[#475569] leading-relaxed">
-                Move from regulatory guidance to turnkey execution with Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant) across Dubai Mainland, DIFC, DTEC, and SHAMS:
+                Explore our core UAE accounting packages, DIFC 0% QFZP advisory, 5-day dividend audits, and free 2026–2027 tax calculators:
               </p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <li>
@@ -148,7 +148,7 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({
                     }}
                     className="flex items-center justify-between gap-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1B4332]/50 px-4 py-3 text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors no-underline"
                   >
-                    <span>DIFC tax compliance services</span>
+                    <span>DIFC Tax Planning &amp; 0% QFZP Services</span>
                     <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0" />
                   </a>
                 </li>
@@ -161,7 +161,7 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({
                     }}
                     className="flex items-center justify-between gap-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1B4332]/50 px-4 py-3 text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors no-underline"
                   >
-                    <span>statutory dividends audit in Dubai</span>
+                    <span>5-Day Statutory Dividends Audit in Dubai</span>
                     <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0" />
                   </a>
                 </li>
@@ -174,7 +174,7 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({
                     }}
                     className="flex items-center justify-between gap-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1B4332]/50 px-4 py-3 text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors no-underline"
                   >
-                    <span>fixed-fee accounting packages in Dubai</span>
+                    <span>Fixed-Fee UAE Accounting Packages (From AED 4k/yr)</span>
                     <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0" />
                   </a>
                 </li>
@@ -187,7 +187,20 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({
                     }}
                     className="flex items-center justify-between gap-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1B4332]/50 px-4 py-3 text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors no-underline"
                   >
-                    <span>2026 UAE Corporate Tax &amp; 5% VAT Calculator</span>
+                    <span>UAE Corporate Tax Calculator 2026–2027</span>
+                    <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0" />
+                  </a>
+                </li>
+                <li className="sm:col-span-2">
+                  <a
+                    href="/uae-vat-calculator"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate("/uae-vat-calculator");
+                    }}
+                    className="flex items-center justify-between gap-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1B4332]/50 px-4 py-3 text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors no-underline"
+                  >
+                    <span>UAE 5% VAT Calculator (Inclusive, Exclusive &amp; Form 201)</span>
                     <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0" />
                   </a>
                 </li>

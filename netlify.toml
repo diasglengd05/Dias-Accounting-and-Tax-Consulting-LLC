@@ -123,6 +123,18 @@
   force = true
 
 [[redirects]]
+  from = "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027"
+  to = "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blogs/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027"
+  to = "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/blogs/*"
   to = "/blog/:splat"
   status = 301

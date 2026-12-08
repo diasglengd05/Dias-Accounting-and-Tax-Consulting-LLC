@@ -28,9 +28,9 @@ export interface SEOConfig {
 
 export const SECTION_SEO_MAP_EN: Record<string, SEOConfig> = {
   home: {
-    title: "UAE Corporate Tax, 5% VAT & Accounting · From AED 4,000/year",
+    title: "UAE Accounting & Tax Consultancy | Fixed-Fee IFRS | DiasUAE",
     description:
-      "UAE-licensed UAE Corporate Tax, 5% VAT & IFRS accounting in Dubai & Sharjah. Fixed monthly packages from AED 4,000/year. Talk to Glen Dias, Founder, DiasUAE today.",
+      "UAE-licensed accounting & tax consultancy (3x Clutch 2026 UAE Leader). Fixed-fee IFRS bookkeeping with unlimited transactions from AED 4,000/yr + 5% VAT.",
     keywords:
       "DiasUAE, diasuae.ae, UAE Corporate Tax, UAE VAT Compliance, IFRS Bookkeeping Dubai, UAE Accounting & Tax Consultant, Fixed-Fee Accounting Packages UAE, SHAMS Accounting Firm, DIFC Tax Compliance, Dias Accounting",
     hash: "#home",
@@ -42,7 +42,7 @@ export const SECTION_SEO_MAP_AR: Record<string, SEOConfig> = {
   home: {
     title: "خدمات الاستشارات الضريبية والمحاسبة في الإمارات ودبي | دياس للمحاسبة",
     description:
-      "وكيل ضريبي معتمد لدى الهيئة الاتحادية للضرائب في دبي والشارقة (شمس). مسك الدفاتر وفق معايير IFRS من 400 درهم/شهرياً، وضريبة القيمة المضافة 5% وضريبة الشركات 9%.",
+      "شركة محاسبة واستشارات ضريبية مرخصة في الإمارات (شمس 2646813.01). مسك الدفاتر وفق معايير IFRS بمعاملات غير محدودة تبدأ من 4,000 درهم/سنوياً + 5% ضريبة القيمة المضافة.",
     keywords:
       "خدمات الاستشارات الضريبية في الإمارات, استشارات ضريبية في دبي, ضريبة الشركات الإمارات, الامتثال لضريبة القيمة المضافة, خدمات المحاسبة ومسك الدفاتر دبي",
     hash: "#home",

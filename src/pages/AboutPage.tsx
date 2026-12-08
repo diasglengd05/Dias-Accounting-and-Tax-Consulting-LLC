@@ -75,12 +75,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 }) => {
   useEffect(() => {
     applyPageSEO({
-      title: "About Dias Accounting | FTA Tax Consultants Dubai & UAE",
+      title: "About DiasUAE | SHAMS-Licensed Tax & Accounting Consultancy",
       description:
-        "Led by Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant), Dias Accounting delivers Corporate Tax advisory, VAT compliance, and IFRS bookkeeping across Dubai & Sharjah.",
+        "Dias Accounting and Tax Consulting LLC (SHAMS Licence 2646813.01), 3x Clutch 2026 UAE Leader led by Founder Glen Dias. Fixed-fee IFRS, VAT & Corporate Tax.",
       canonicalPath: "/about",
       keywords:
-        "Glen Dias tax advisor, Dias Accounting LLC, certified tax consultant Dubai, tax consulting services in uae, tax advisory services in dubai",
+        "Glen Dias tax advisor, Dias Accounting and Tax Consulting LLC, SHAMS Licence 2646813.01, 3x Clutch 2026 UAE Leader, UAE tax consultancy Dubai Sharjah",
     });
     upsertJsonLd(
       "page-breadcrumb-jsonld",
@@ -152,8 +152,54 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               </div>
             </div>
 
+            {/* Official Entity & Verification Strip */}
+            <div className="mt-12 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 sm:p-7">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#856422] mb-4">
+                Official UAE Registered Entity Details
+              </div>
+              <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-sm">
+                <div>
+                  <dt className="text-xs text-[#64748B]">Legal Entity</dt>
+                  <dd className="font-semibold text-[#0D1B2A] mt-0.5">
+                    Dias Accounting and Tax Consulting LLC
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-[#64748B]">Trade Licence</dt>
+                  <dd className="font-semibold text-[#0D1B2A] tabular-nums mt-0.5">
+                    SHAMS Licence 2646813.01
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-[#64748B]">Founder &amp; Lead Advisor</dt>
+                  <dd className="font-semibold text-[#0D1B2A] mt-0.5">
+                    Glen Dias
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-[#64748B]">2026 Industry Awards</dt>
+                  <dd className="font-semibold text-[#1B4332] mt-0.5">
+                    3x Clutch 2026 UAE Leader
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-[#64748B]">Direct WhatsApp &amp; Phone</dt>
+                  <dd className="font-semibold text-[#1B4332] tabular-nums mt-0.5">
+                    <a
+                      href="https://wa.me/971529226958"
+                      target="_blank"
+                      rel="noopener"
+                      className="hover:underline"
+                    >
+                      +971 52 922 6958
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
             {/* Quiet Fact Strip */}
-            <div className="mt-14 pt-8 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
+            <div className="mt-10 pt-8 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
               <div>
                 <p className="font-display text-2xl sm:text-3xl font-bold text-[#0D1B2A] tabular-nums">
                   15+ Years

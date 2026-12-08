@@ -75,9 +75,9 @@ export const TaxPlannerPage: React.FC<TaxPlannerPageProps> = ({
   }, []);
 
   useEffect(() => {
-    const pageTitle = "2026 UAE Corporate Tax & VAT Calculator | Dias Accounting";
+    const pageTitle = "UAE Corporate Tax Calculator 2026–2027 (9% & 0% SBR)";
     const pageDesc =
-      "Free 2026 UAE Corporate Tax (9%, 0% Small Business Relief & Free Zone QFZP) and 5% VAT Input Recovery Calculator by UAE-Licensed Accounting & Tax Consultants in UAE.";
+      "Free 2026–2027 UAE Corporate Tax calculator: compare standard 9% CT above AED 375k, Small Business Relief (AED 3M cap to 2029) & 0% QFZP.";
 
     applyPageSEO({
       title: pageTitle,

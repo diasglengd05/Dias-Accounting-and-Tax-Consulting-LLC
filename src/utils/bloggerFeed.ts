@@ -165,19 +165,49 @@ function decodeHtmlEntities(str: string): string {
     .replace(/&ldquo;/gi, '"');
 }
 
+export function scrubComplianceCopy(input: string): string {
+  if (!input) return "";
+  return String(input)
+    .replace(
+      /\ban\s+FTA[\s-]*Registered\s+Tax\s+Agenc(?:y|ies)\b/gi,
+      "a SHAMS-Licensed UAE Accounting & Tax Consultancy"
+    )
+    .replace(
+      /\bFTA[\s-]*Registered\s+Tax\s+Agenc(?:y|ies)\b/gi,
+      "SHAMS-Licensed UAE Accounting & Tax Consultancy"
+    )
+    .replace(
+      /\ban\s+(<[^>]+>)?FTA[\s-]*Registered\s+Tax\s+Agents?\b/gi,
+      (_m, tag) => `a ${tag || ""}UAE Accounting & Tax Consultant`
+    )
+    .replace(
+      /\bFTA[\s-]*Registered\s+Tax\s+Agents?\b/gi,
+      "UAE Accounting & Tax Consultant"
+    )
+    .replace(/\b2x\s+Clutch\b/gi, "3x Clutch")
+    .replace(
+      /AED\s*400\s*(?:to|[-–—])\s*AED\s*1,?000\s*\/\s*(?:month|mo)\b/gi,
+      "AED 4,000 to AED 10,000/year (+ 5% VAT)"
+    )
+    .replace(/AED\s*400\s*\/\s*(?:month|mo)\b/gi, "AED 4,000/year (+ 5% VAT)")
+    .replace(/AED\s*400\s+per\s+month\b/gi, "AED 4,000/year (+ 5% VAT)");
+}
+
 /**
  * Extracts a clean plain-text summary excerpt from raw HTML or text.
  */
 export function buildCleanExcerpt(rawHtml: string, maxLength = 170): string {
   if (!rawHtml) return "";
 
-  const plainText = decodeHtmlEntities(
-    rawHtml
-      .replace(/<!--[\s\S]*?-->/g, " ")
-      .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
-      .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
-      .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, " ")
-      .replace(/<[^>]+>/g, " ")
+  const plainText = scrubComplianceCopy(
+    decodeHtmlEntities(
+      rawHtml
+        .replace(/<!--[\s\S]*?-->/g, " ")
+        .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+        .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+        .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, " ")
+        .replace(/<[^>]+>/g, " ")
+    )
   )
     .replace(/\s+/g, " ")
     .trim();
@@ -378,7 +408,7 @@ export function sanitizeBloggerHtml(rawHtml: string): string {
     (_m, quote, cssText) => `style=${quote}${harmonizeInlineStyleToLightTheme(cssText)}${quote}`
   );
 
-  return html.trim();
+  return scrubComplianceCopy(html).trim();
 }
 
 export function parseBloggerFeedEntries(data: unknown): BloggerPost[] {
@@ -389,7 +419,9 @@ export function parseBloggerFeedEntries(data: unknown): BloggerPost[] {
 
   for (const rawEntry of entries) {
     const entry = rawEntry as Record<string, any>;
-    const title = decodeHtmlEntities(String(entry?.title?.$t || "").trim());
+    const title = scrubComplianceCopy(
+      decodeHtmlEntities(String(entry?.title?.$t || "").trim())
+    );
     if (!title) continue;
 
     const links = Array.isArray(entry?.link) ? entry.link : [];
@@ -464,7 +496,9 @@ export function normalizeSnapshotPost(raw: unknown): BloggerPost | null {
   if (!raw || typeof raw !== "object") return null;
   const item = raw as Record<string, any>;
 
-  const title = decodeHtmlEntities(String(item.title || "").trim());
+  const title = scrubComplianceCopy(
+    decodeHtmlEntities(String(item.title || "").trim())
+  );
   const slug = normalizeSlugParam(String(item.slug || item.id || title || ""));
   if (!title || !slug || slug.startsWith("draft-")) return null;
 
@@ -493,11 +527,11 @@ export function normalizeSnapshotPost(raw: unknown): BloggerPost | null {
   const rawContentHtml = String(item.contentHtml || "");
   const contentHtml =
     contentFormat === "markdown"
-      ? rawContentHtml
+      ? scrubComplianceCopy(rawContentHtml)
       : sanitizeBloggerHtml(rawContentHtml);
 
   const summary =
-    String(item.summary || item.excerpt || "").trim() ||
+    scrubComplianceCopy(String(item.summary || item.excerpt || "").trim()) ||
     buildCleanExcerpt(contentHtml, 165) ||
     `${title} — UAE Corporate Tax, 5% VAT & IFRS compliance briefing by UAE-Licensed Accounting & Tax Consultants at DiasUAE.`;
 
@@ -523,7 +557,7 @@ export function normalizeSnapshotPost(raw: unknown): BloggerPost | null {
     item.author && typeof item.author === "object" && item.author.name
       ? {
           name: String(item.author.name),
-          role: String(item.author.role || DEFAULT_AUTHOR.role),
+          role: scrubComplianceCopy(String(item.author.role || DEFAULT_AUTHOR.role)),
           avatar: String(item.author.avatar || DEFAULT_AUTHOR.avatar),
         }
       : DEFAULT_AUTHOR;

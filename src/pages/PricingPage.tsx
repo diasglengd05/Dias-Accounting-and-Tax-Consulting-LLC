@@ -23,6 +23,11 @@ interface PricingPageProps {
 
 const FEATURED_PRICING_FAQS: FAQSchemaItem[] = [
   {
+    question: "How much do accounting services in Dubai cost per month?",
+    answer:
+      "At DiasUAE (Dias Accounting and Tax Consulting LLC, SHAMS Licence 2646813.01), fixed-fee accounting services in Dubai and across the UAE cost AED 4,000/year (AED 333/month effective annual rate, or AED 500/month billed monthly) for Business Starter, AED 6,000/year (AED 500/month effective annual rate, or AED 750/month monthly) for Corporate Growth with quarterly 5% VAT Form 201 filing, and AED 10,000/year (AED 833/month effective annual rate, or AED 1,250/month monthly) for Enterprise & CFO with DIFC 0% QFZP & audit readiness—all + 5% VAT with unlimited transactions and zero per-entry overage charges.",
+  },
+  {
     question:
       "What is the best affordable fixed-fee accounting package for a small business in Dubai & UAE?",
     answer:
@@ -76,9 +81,9 @@ export const PricingPage: React.FC<PricingPageProps> = ({
 
   useEffect(() => {
     applyPageSEO({
-      title: "UAE Accounting & Tax Pricing | Unlimited Txns From AED 4k/Yr",
+      title: "UAE Accounting Packages & Monthly Pricing (2026) | DiasUAE",
       description:
-        "Transparent fixed-fee UAE accounting & Corporate Tax plans with unlimited transactions: AED 4,000/yr Starter, AED 6,000/yr Growth & AED 10,000/yr CFO (+5% VAT).",
+        "Fixed-fee UAE accounting packages with unlimited transactions: Starter AED 4,000/yr, Growth AED 6,000/yr, Enterprise & CFO AED 10,000/yr (+5% VAT).",
       canonicalPath: "/pricing",
       keywords:
         "UAE annual accounting packages, unlimited transactions bookkeeping Dubai, Dubai bookkeeping pricing from AED 4000, UAE VAT Form 201 and Corporate Tax package, Business Starter accounting UAE, Corporate Growth SME tax package",
@@ -192,6 +197,147 @@ export const PricingPage: React.FC<PricingPageProps> = ({
           onNavigate={onNavigate}
           onPreselectedCallBooking={handlePlanBooking}
         />
+
+        {/* Side-by-Side Fixed-Fee Annual Pricing Comparison Table (SSR-Visible for AI Mode & Google Search) */}
+        <section
+          aria-label="Side-by-Side UAE Accounting Package Comparison"
+          className="bg-[#FFFFFF] py-12 lg:py-16 border-t border-[#E2E8F0]"
+        >
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div className="max-w-3xl space-y-2">
+              <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
+                2026 Transparent Fee Schedule · All Prices + 5% VAT
+              </span>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0D1B2A] tracking-tight">
+                Side-by-Side UAE Accounting Package Comparison
+              </h2>
+              <p className="text-sm sm:text-base text-[#475569] leading-[1.65]">
+                Every DiasUAE package includes <strong className="text-[#0D1B2A] font-semibold">Unlimited Transactions</strong>—no per-invoice caps, no bank-line tiers, and no hourly billing surprises.
+              </p>
+            </div>
+
+            <div className="overflow-x-auto rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] shadow-xs">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs uppercase tracking-wider">
+                    <th scope="col" className="px-5 py-4 font-semibold text-[#475569]">
+                      Package Feature
+                    </th>
+                    <th scope="col" className="px-5 py-4 font-semibold text-[#0D1B2A]">
+                      Business Starter
+                    </th>
+                    <th scope="col" className="px-5 py-4 font-semibold text-[#1B4332]">
+                      Corporate Growth
+                    </th>
+                    <th scope="col" className="px-5 py-4 font-semibold text-[#0D1B2A]">
+                      Enterprise &amp; CFO
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E2E8F0]">
+                  <tr className="hover:bg-[#F8FAFC] transition-colors">
+                    <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
+                      Annual Fixed Fee (+ 5% VAT)
+                    </td>
+                    <td className="px-5 py-4 font-bold text-[#0D1B2A] tabular-nums whitespace-nowrap">
+                      AED 4,000 / year
+                    </td>
+                    <td className="px-5 py-4 font-bold text-[#1B4332] tabular-nums whitespace-nowrap">
+                      AED 6,000 / year
+                    </td>
+                    <td className="px-5 py-4 font-bold text-[#0D1B2A] tabular-nums whitespace-nowrap">
+                      AED 10,000 / year
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-[#F8FAFC] transition-colors">
+                    <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
+                      Monthly Billing Option (+ 5% VAT)
+                    </td>
+                    <td className="px-5 py-4 text-[#475569] tabular-nums">
+                      AED 500/mo (AED 333/mo annual eff.)
+                    </td>
+                    <td className="px-5 py-4 text-[#475569] tabular-nums">
+                      AED 750/mo (AED 500/mo annual eff.)
+                    </td>
+                    <td className="px-5 py-4 text-[#475569] tabular-nums">
+                      AED 1,250/mo (AED 833/mo annual eff.)
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-[#F8FAFC] transition-colors">
+                    <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
+                      Transaction Volume
+                    </td>
+                    <td className="px-5 py-4 font-semibold text-[#1B4332]">
+                      Unlimited Transactions
+                    </td>
+                    <td className="px-5 py-4 font-semibold text-[#1B4332]">
+                      Unlimited Transactions
+                    </td>
+                    <td className="px-5 py-4 font-semibold text-[#1B4332]">
+                      Unlimited Transactions
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-[#F8FAFC] transition-colors">
+                    <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
+                      Monthly IFRS Bookkeeping &amp; Statements
+                    </td>
+                    <td className="px-5 py-4 text-[#475569]">
+                      Monthly P&amp;L, Balance Sheet &amp; unlimited bank/card reconciliations
+                    </td>
+                    <td className="px-5 py-4 text-[#475569]">
+                      Full IFRS books, AR/AP ledgers &amp; monthly management packs
+                    </td>
+                    <td className="px-5 py-4 text-[#475569]">
+                      Multi-currency IFRS books, board CFO packs &amp; cash flow forecasting
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-[#F8FAFC] transition-colors">
+                    <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
+                      5% UAE VAT Form 201 Filing
+                    </td>
+                    <td className="px-5 py-4 text-[#475569]">
+                      Non-VAT entities (threshold monitoring included)
+                    </td>
+                    <td className="px-5 py-4 font-medium text-[#0D1B2A]">
+                      Included — Quarterly Form 201 &amp; input VAT recovery audits
+                    </td>
+                    <td className="px-5 py-4 font-medium text-[#0D1B2A]">
+                      Included — Quarterly/Monthly Form 201, Reverse Charge &amp; FTA support
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-[#F8FAFC] transition-colors">
+                    <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
+                      UAE Corporate Tax (EmaraTax)
+                    </td>
+                    <td className="px-5 py-4 text-[#475569]">
+                      Annual CT filing + 0% Small Business Relief (≤ AED 3M)
+                    </td>
+                    <td className="px-5 py-4 text-[#475569]">
+                      Annual 9% Corporate Tax return &amp; statutory tax adjustments
+                    </td>
+                    <td className="px-5 py-4 text-[#475569]">
+                      0% QFZP de minimis tracking, Transfer Pricing &amp; statutory audit dossier
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-[#F8FAFC] transition-colors">
+                    <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
+                      Best Fit
+                    </td>
+                    <td className="px-5 py-4 text-[#475569]">
+                      Startups, solo founders &amp; micro-SMEs under AED 3M revenue
+                    </td>
+                    <td className="px-5 py-4 text-[#475569]">
+                      VAT-registered Dubai Mainland &amp; Free Zone SMEs
+                    </td>
+                    <td className="px-5 py-4 text-[#475569]">
+                      DIFC, DTEC, DMCC, holding companies &amp; audited Free Zone entities
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
 
         {/* 3x Clutch 2026 UAE Leader Independent Recognition Strip */}
         <section
