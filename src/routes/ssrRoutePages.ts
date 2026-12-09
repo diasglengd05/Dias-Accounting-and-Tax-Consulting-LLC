@@ -6,6 +6,7 @@
 import type { RoutePageRegistry } from "./lazyRoutePages";
 import { SmallBusinessTaxReliefPage } from "../pages/SmallBusinessTaxReliefPage";
 import { DifcDtecAccountingPage } from "../pages/DifcDtecAccountingPage";
+import { SharjahShamsTaxPage } from "../pages/SharjahShamsTaxPage";
 import { DividendsAuditPage } from "../pages/DividendsAuditPage";
 import ServicesPage from "../pages/ServicesPage";
 import CompanySetupPage from "../pages/CompanySetupPage";
@@ -28,6 +29,7 @@ import PartnersPage from "../pages/PartnersPage";
 export const SSR_ROUTE_PAGES: RoutePageRegistry = {
   SmallBusinessTaxReliefPage,
   DifcDtecAccountingPage,
+  SharjahShamsTaxPage,
   DividendsAuditPage,
   ServicesPage,
   CompanySetupPage,

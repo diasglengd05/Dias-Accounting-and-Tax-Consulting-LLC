@@ -184,6 +184,15 @@ export const PageFooter: React.FC<PageFooterProps> = ({
               </li>
               <li>
                 <a
+                  href="/corporate-tax-sharjah-shams"
+                  onClick={(e) => handleLink(e, "/corporate-tax-sharjah-shams")}
+                  className="hover:text-[#1B4332] transition-colors"
+                >
+                  Sharjah &amp; SHAMS Tax
+                </a>
+              </li>
+              <li>
+                <a
                   href="/dividends-audit"
                   onClick={(e) => handleLink(e, "/dividends-audit")}
                   className="hover:text-[#1B4332] transition-colors"

@@ -47,6 +47,7 @@ const CANONICAL_STATIC_PATHS: string[] = [
   "/services",
   "/small-business-tax-relief",
   "/tax-planning-difc",
+  "/corporate-tax-sharjah-shams",
   "/dividends-audit",
   "/company-setup",
   "/uae-tax-planner",

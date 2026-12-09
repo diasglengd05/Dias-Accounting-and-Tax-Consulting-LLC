@@ -337,6 +337,34 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                 </tbody>
               </table>
             </div>
+
+            <div className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p className="text-sm text-[#475569] leading-relaxed">
+                Operating in a Sharjah Free Zone or Dubai financial hub? View our dedicated{" "}
+                <a
+                  href="/corporate-tax-sharjah-shams"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/corporate-tax-sharjah-shams");
+                  }}
+                  className="text-[#1B4332] hover:text-[#143326] underline underline-offset-2 font-semibold transition-colors"
+                >
+                  Sharjah, SHAMS, SAIF Zone &amp; Hamriyah Corporate Tax &amp; Accounting
+                </a>{" "}
+                guide or our{" "}
+                <a
+                  href="/tax-planning-difc"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/tax-planning-difc");
+                  }}
+                  className="text-[#1B4332] hover:text-[#143326] underline underline-offset-2 font-semibold transition-colors"
+                >
+                  DIFC Tax Planning &amp; 0% QFZP Compliance
+                </a>{" "}
+                desk.
+              </p>
+            </div>
           </div>
         </section>
 

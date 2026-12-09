@@ -3,6 +3,7 @@ import React from "react";
 export interface RoutePageRegistry {
   SmallBusinessTaxReliefPage: React.ComponentType<any>;
   DifcDtecAccountingPage: React.ComponentType<any>;
+  SharjahShamsTaxPage: React.ComponentType<any>;
   DividendsAuditPage: React.ComponentType<any>;
   ServicesPage: React.ComponentType<any>;
   CompanySetupPage: React.ComponentType<any>;
@@ -31,6 +32,10 @@ const loaders = {
   DifcDtecAccountingPage: () =>
     import("../pages/DifcDtecAccountingPage").then((m) => ({
       default: m.DifcDtecAccountingPage,
+    })),
+  SharjahShamsTaxPage: () =>
+    import("../pages/SharjahShamsTaxPage").then((m) => ({
+      default: m.SharjahShamsTaxPage,
     })),
   DividendsAuditPage: () =>
     import("../pages/DividendsAuditPage").then((m) => ({
@@ -63,6 +68,7 @@ const loaders = {
 export const CLIENT_LAZY_PAGES: RoutePageRegistry = {
   SmallBusinessTaxReliefPage: React.lazy(loaders.SmallBusinessTaxReliefPage),
   DifcDtecAccountingPage: React.lazy(loaders.DifcDtecAccountingPage),
+  SharjahShamsTaxPage: React.lazy(loaders.SharjahShamsTaxPage),
   DividendsAuditPage: React.lazy(loaders.DividendsAuditPage),
   ServicesPage: React.lazy(loaders.ServicesPage),
   CompanySetupPage: React.lazy(loaders.CompanySetupPage),
@@ -105,6 +111,8 @@ export async function preloadInitialRouteChunk(rawPathname: string): Promise<voi
     path === "/tax-planning-difc.html"
   ) {
     loader = loaders.DifcDtecAccountingPage;
+  } else if (path === "/corporate-tax-sharjah-shams") {
+    loader = loaders.SharjahShamsTaxPage;
   } else if (
     path === "/dividends-audit" ||
     path === "/dividends-audit-dubai" ||

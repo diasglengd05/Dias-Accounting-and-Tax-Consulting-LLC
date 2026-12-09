@@ -14,6 +14,7 @@ import {
   ALL_DIVIDEND_SCHEMA_FAQS,
   ALL_VAT_COMPLIANCE_SCHEMA_FAQS,
   DIFC_DTEC_FAQS,
+  SHARJAH_SHAMS_FAQS,
 } from "../src/data/pageFaqs.ts";
 
 const DEFAULT_OG_IMAGE = "https://diasuae.ae/og-image.png";
@@ -690,6 +691,74 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       isArabic,
       schemaMarkup: difcSchema,
       h1: "Accounting Services DIFC & 0% Free Zone Tax Advisory",
+    };
+  }
+
+  if (pathname === "/corporate-tax-sharjah-shams") {
+    const sharjahTitle = "Corporate Tax & Accounting in Sharjah & SHAMS | DiasUAE";
+    const sharjahDesc =
+      "SHAMS-licensed accounting & tax consultancy in Sharjah (Licence 2646813.01). Fixed-fee IFRS books, Corporate Tax & 5% VAT for SHAMS, SAIF, Hamriyah & Mainland.";
+    const sharjahSchema = JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "AccountingService",
+          "@id": `${baseUrl}/corporate-tax-sharjah-shams#accounting-service`,
+          name: "Dias Accounting and Tax Consulting LLC (DiasUAE) — Sharjah & SHAMS Corporate Tax & Accounting",
+          legalName: "Dias Accounting and Tax Consulting LLC",
+          identifier: "SHAMS Licence 2646813.01",
+          url: `${baseUrl}/corporate-tax-sharjah-shams`,
+          description: sharjahDesc,
+          telephone: "+971529226958",
+          founder: { "@type": "Person", name: "Glen Dias" },
+          areaServed: [
+            "Sharjah",
+            "Sharjah Media City (SHAMS)",
+            "SAIF Zone",
+            "Hamriyah Free Zone",
+            "SRTIP",
+            "Dubai",
+            "United Arab Emirates",
+          ],
+          award: [
+            "Clutch 2026 UAE Leader — Top Accounting Company",
+            "Clutch 2026 UAE Leader — Top International Tax Law Firm",
+            "Clutch 2026 UAE Leader — Top Business Consulting & Financial Advisory",
+          ],
+          provider: { "@id": `${baseUrl}/#organization` },
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": `${baseUrl}/corporate-tax-sharjah-shams#breadcrumb`,
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${baseUrl}/` },
+            { "@type": "ListItem", position: 2, name: "Services", item: `${baseUrl}/services` },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: "Sharjah & SHAMS Corporate Tax & Accounting",
+              item: `${baseUrl}/corporate-tax-sharjah-shams`,
+            },
+          ],
+        },
+        buildFAQPageSchema(SHARJAH_SHAMS_FAQS, `${baseUrl}/corporate-tax-sharjah-shams#faqs`, {
+          url: `${baseUrl}/corporate-tax-sharjah-shams`,
+          name: "Sharjah & SHAMS Corporate Tax & Accounting FAQs",
+          description: sharjahDesc,
+        }),
+      ],
+    });
+    return {
+      title: sharjahTitle,
+      description: sharjahDesc,
+      keywords:
+        "Corporate Tax Sharjah, SHAMS Accounting Firm, Sharjah Media City Tax Consultant, SAIF Zone Corporate Tax, Hamriyah Free Zone ISRS 4400 AUP, SRTIP Accounting Services",
+      url: `${baseUrl}/corporate-tax-sharjah-shams`,
+      ogImage: DEFAULT_OG_IMAGE,
+      ogType: "website",
+      isArabic,
+      schemaMarkup: sharjahSchema,
+      h1: "Corporate Tax & Accounting Consultants in Sharjah & SHAMS",
     };
   }
 

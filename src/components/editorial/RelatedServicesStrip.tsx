@@ -14,6 +14,11 @@ const RELATED_SERVICE_LINKS: readonly RelatedServiceLink[] = [
     tag: "DIFC & Free Zone",
   },
   {
+    href: "/corporate-tax-sharjah-shams",
+    label: "Corporate Tax & Accounting in Sharjah & SHAMS",
+    tag: "Sharjah · SHAMS · SAIF",
+  },
+  {
     href: "/dividends-audit",
     label: "5-Day Dividends Audit in Dubai & UAE",
     tag: "Statutory Audit",

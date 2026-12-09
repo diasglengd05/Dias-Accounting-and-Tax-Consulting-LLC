@@ -64,6 +64,30 @@ export const DIFC_DTEC_FAQS: FAQSchemaItem[] = [
   },
 ];
 
+export const SHARJAH_SHAMS_FAQS: FAQSchemaItem[] = [
+  {
+    question: "Do SHAMS Free Zone companies have to register and file UAE Corporate Tax?",
+    answer:
+      "Yes. Every Sharjah Media City (SHAMS) LLC, branch, and Free Zone company—as well as entities in SAIF Zone, Hamriyah Free Zone, SRTIP, and Sharjah Mainland—must register for UAE Corporate Tax on the FTA EmaraTax portal and file an annual Corporate Tax return within 9 months of financial year-end, even if tax payable is AED 0 under Small Business Relief (revenue up to AED 3,000,000 through 2029) or 0% Qualifying Free Zone Person (QFZP) status.",
+  },
+  {
+    question: "Do Sharjah Free Zone companies need audited financial statements in 2026–2027?",
+    answer:
+      "Under Ministerial Decision No. 84 of 2025, any Sharjah Free Zone entity in SHAMS, SRTIP, SAIF Zone, or Hamriyah Free Zone claiming 0% Corporate Tax as a Qualifying Free Zone Person (QFZP) must prepare and maintain audited IFRS financial statements regardless of revenue size. Non-QFZP entities and Sharjah Mainland LLCs require audited statements for Corporate Tax when annual revenue exceeds AED 50,000,000, or earlier if required by their Free Zone authority for licence renewal or corporate banking.",
+  },
+  {
+    question:
+      "What new compliance rule applies to SAIF Zone and Hamriyah Free Zone distributors in 2026?",
+    answer:
+      "Under FTA Decision No. 6 of 2026, Qualifying Free Zone Persons operating distribution activities from UAE Designated Zones—including SAIF Zone and Hamriyah Free Zone—must obtain an independent auditor's Agreed-Upon Procedures (AUP) report prepared under ISRS 4400 verifying physical goods movement and Designated Zone distribution conditions for tax periods starting on or after 1 January 2026.",
+  },
+  {
+    question: "How much do accounting and Corporate Tax services cost in Sharjah?",
+    answer:
+      "At DiasUAE (Dias Accounting and Tax Consulting LLC, SHAMS Licence 2646813.01), led by Founder Glen Dias, fixed-fee annual packages in Sharjah include unlimited transactions with zero per-entry charges: Business Starter is AED 4,000/year (+ 5% VAT) for monthly IFRS bookkeeping and 0% SBR Corporate Tax filing, Corporate Growth is AED 6,000/year (+ 5% VAT) adding quarterly 5% VAT Form 201 and 9% Corporate Tax returns, and Enterprise & CFO is AED 10,000/year (+ 5% VAT) covering QFZP and Designated Zone audit readiness.",
+  },
+];
+
 export const VAT_COMPLIANCE_FEATURED_FAQ: FAQSchemaItem = {
   question: "What is included in 5% UAE VAT compliance services at Dias Accounting?",
   answer:

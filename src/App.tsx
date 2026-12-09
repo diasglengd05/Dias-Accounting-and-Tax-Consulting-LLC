@@ -572,6 +572,20 @@ function MainApp({
       );
     }
 
+    if (currentPath === "/corporate-tax-sharjah-shams") {
+      const Page = Pages.SharjahShamsTaxPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading Sharjah & SHAMS Tax Services...")}>
+          <Page
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
+
     if (
       currentPath === "/dividends-audit" ||
       currentPath === "/dividends-audit-dubai" ||

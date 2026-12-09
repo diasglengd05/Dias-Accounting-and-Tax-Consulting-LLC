@@ -28,8 +28,15 @@ import { PRICING_OFFER_CATALOG_JSONLD } from "../components/PricingSection";
 import {
   ALL_DIVIDEND_SCHEMA_FAQS,
   DIFC_DTEC_FAQS,
+  SHARJAH_SHAMS_FAQS,
   getServiceDetailFaqs,
 } from "../data/pageFaqs";
+import {
+  SHARJAH_SHAMS_CANONICAL_PATH,
+  SHARJAH_SHAMS_PAGE_DESC,
+  SHARJAH_SHAMS_PAGE_TITLE,
+  buildSharjahShamsAccountingServiceSchema,
+} from "../pages/SharjahShamsTaxPage";
 import { SBR_FAQS } from "../pages/SmallBusinessTaxReliefPage";
 import { COMPANY_SETUP_FAQS } from "../pages/CompanySetupPage";
 import { TAX_PLANNER_FAQS } from "../pages/TaxPlannerPage";
@@ -73,6 +80,7 @@ const STATIC_PRERENDER_ROUTES: string[] = [
   "/services",
   "/small-business-tax-relief",
   "/tax-planning-difc",
+  "/corporate-tax-sharjah-shams",
   "/dividends-audit",
   "/company-setup",
   "/uae-tax-planner",
@@ -302,6 +310,50 @@ function resolveRawSsrRouteHead(
               { name: "Home", path: "/" },
               { name: "Services", path: "/services" },
               { name: "DIFC & DTEC Tax Planning", path: cleanPath },
+            ],
+            `${pageUrl}#breadcrumb`
+          ),
+        },
+      ],
+    };
+  }
+
+  if (cleanPath === SHARJAH_SHAMS_CANONICAL_PATH) {
+    const title = SHARJAH_SHAMS_PAGE_TITLE;
+    const description = SHARJAH_SHAMS_PAGE_DESC;
+    const pageUrl = toCanonicalUrl(cleanPath);
+    return {
+      routePath: cleanPath,
+      title,
+      description,
+      canonicalUrl: pageUrl,
+      keywords:
+        "Corporate Tax Sharjah, SHAMS Accounting Firm, Sharjah Media City Tax Consultant, SAIF Zone Corporate Tax, Hamriyah Free Zone ISRS 4400 AUP, SRTIP Accounting Services, Sharjah Mainland VAT & IFRS Bookkeeping",
+      robots: DEFAULT_ROBOTS,
+      ogType: "website",
+      ogImage: DEFAULT_OG_IMAGE,
+      ogImageAlt: title,
+      keepHomepageFaq: false,
+      jsonLdScripts: [
+        {
+          id: "page-accounting-service-jsonld",
+          data: buildSharjahShamsAccountingServiceSchema(),
+        },
+        {
+          id: "page-faq-jsonld",
+          data: buildFAQPageSchema(SHARJAH_SHAMS_FAQS, `${pageUrl}#faqs`, {
+            url: pageUrl,
+            name: "Sharjah & SHAMS Corporate Tax & Accounting FAQs",
+            description,
+          }),
+        },
+        {
+          id: "page-breadcrumb-jsonld",
+          data: buildBreadcrumbSchema(
+            [
+              { name: "Home", path: "/" },
+              { name: "Services", path: "/services" },
+              { name: "Sharjah & SHAMS Corporate Tax & Accounting", path: cleanPath },
             ],
             `${pageUrl}#breadcrumb`
           ),
