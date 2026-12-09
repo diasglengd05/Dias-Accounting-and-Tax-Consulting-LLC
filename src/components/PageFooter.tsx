@@ -53,14 +53,17 @@ export const PageFooter: React.FC<PageFooterProps> = ({
             </a>
 
             <p className="text-sm text-[#475569] leading-relaxed max-w-xs">
-              Dias Accounting and Tax Consulting LLC delivers fixed-fee IFRS bookkeeping, 5% VAT filings, and 9% Corporate Tax advisory across Dubai, Sharjah, and the UAE.
+              Dias Accounting and Tax Consulting LLC (DiasUAE) delivers fixed-fee IFRS bookkeeping with unlimited transactions, 5% VAT filings, and 9% Corporate Tax advisory across Dubai, Sharjah, and the UAE.
             </p>
 
             <div className="space-y-1.5 text-xs text-[#475569]">
               <div className="flex items-center gap-2 text-[#1B4332] font-semibold">
                 <ShieldCheck className="w-4 h-4 shrink-0" />
-                <span>SHAMS-Licensed UAE Accounting &amp; Tax Consultancy · Licence 2646813.01</span>
+                <span>SHAMS Licence 2646813.01 · 3x Clutch 2026 UAE Leader</span>
               </div>
+              <p className="text-xs font-medium text-[#0D1B2A]">
+                Founder: Glen Dias · UAE Accounting &amp; Tax Consultancy
+              </p>
               <a
                 href={GOOGLE_BUSINESS_URL}
                 target="_blank"
@@ -291,6 +294,14 @@ export const PageFooter: React.FC<PageFooterProps> = ({
               </p>
 
               <div className="space-y-1.5">
+                <a
+                  href="https://wa.me/971529226958"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block font-semibold text-[#1B4332] hover:text-[#0D1B2A] transition-colors tabular-nums"
+                >
+                  WhatsApp: +971 52 922 6958
+                </a>
                 <a
                   href="tel:+971529226958"
                   className="block font-medium text-[#0D1B2A] hover:text-[#1B4332] transition-colors tabular-nums"

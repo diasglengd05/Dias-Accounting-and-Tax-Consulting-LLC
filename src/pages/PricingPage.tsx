@@ -4,6 +4,7 @@ import PageNavigation from "../components/PageNavigation";
 import PageFooter from "../components/PageFooter";
 import PageMainTransition from "../components/PageMainTransition";
 import PricingSection, { PRICING_OFFER_CATALOG_JSONLD } from "../components/PricingSection";
+import OutsourcedVsInHouseTable from "../components/OutsourcedVsInHouseTable";
 import { ClutchAwardBadge, CLUTCH_AWARD_CAPTION } from "../components/ClutchBadges";
 import {
   applyPageSEO,
@@ -81,7 +82,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
 
   useEffect(() => {
     applyPageSEO({
-      title: "UAE Accounting Packages & Monthly Pricing (2026) | DiasUAE",
+      title: "UAE Accounting Packages & Prices (2026–2027) | DiasUAE",
       description:
         "Fixed-fee UAE accounting packages with unlimited transactions: Starter AED 4,000/yr, Growth AED 6,000/yr, Enterprise & CFO AED 10,000/yr (+5% VAT).",
       canonicalPath: "/pricing",
@@ -338,6 +339,9 @@ export const PricingPage: React.FC<PricingPageProps> = ({
             </div>
           </div>
         </section>
+
+        {/* Outsourced Senior UAE Tax & Accounting Advisers vs. In-House Accountant Comparison */}
+        <OutsourcedVsInHouseTable onNavigate={onNavigate} showPricingLink={false} />
 
         {/* 3x Clutch 2026 UAE Leader Independent Recognition Strip */}
         <section

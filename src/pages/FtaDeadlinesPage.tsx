@@ -250,9 +250,9 @@ const TOC_ITEMS = [
 ];
 
 export const FTA_DEADLINES_PAGE_TITLE =
-  "UAE FTA Tax Deadlines 2026–2027: VAT & CT Dates | DiasUAE";
+  "UAE FTA Tax Deadlines 2026–2027 (CT, VAT & TRC) | DiasUAE";
 export const FTA_DEADLINES_PAGE_DESC =
-  "Check every 2026–2027 UAE FTA deadline: Dec 31 VAT cutoff, Mar 31 ASP & freelancer CT dates, Sep 30 filing & AED 10K waivers. Updated Dec 2026.";
+  "Complete 2026–2027 UAE FTA calendar: 9-month Corporate Tax filing, Form 201 VAT dates, 31 Dec 2026 VAT refund cut-off & AED 10,000 penalty avoidance.";
 export const FTA_DEADLINES_CANONICAL_PATH = "/fta-deadlines";
 export const FTA_DEADLINES_CANONICAL_URL = "https://diasuae.ae/fta-deadlines";
 
@@ -285,7 +285,7 @@ export const DEADLINES_FAQS = [
   {
     question: "How much does DiasUAE charge for ongoing monthly UAE tax compliance?",
     answer:
-      "DiasUAE (Dias Accounting and Tax Consulting LLC) offers fixed-fee monthly UAE accounting and tax packages with zero hidden fees: Business Starter at AED 4,000/year (billed annually, or AED 500/month monthly) covering monthly IFRS bookkeeping and annual Corporate Tax / 0% SBR filing; Corporate Growth at AED 600/month (billed AED 6,000/year, or AED 750/month monthly) adding quarterly 5% VAT Form 201 and 2027 E-Invoicing readiness; and Enterprise & CFO at AED 1,000/month (billed AED 10,000/year, or AED 1,250/month monthly) adding 0% QFZP compliance, audit prep, TRC support, and fractional CFO oversight (all + 5% VAT).",
+      "DiasUAE (Dias Accounting and Tax Consulting LLC, SHAMS Licence 2646813.01) offers fixed-fee annual UAE accounting and tax packages with unlimited transactions and zero hidden fees: Business Starter at AED 4,000/year (+ 5% VAT) covering monthly IFRS bookkeeping and annual Corporate Tax / 0% SBR filing; Corporate Growth at AED 6,000/year (+ 5% VAT) adding quarterly 5% VAT Form 201 and 2027 E-Invoicing readiness; and Enterprise & CFO at AED 10,000/year (+ 5% VAT) adding DIFC 0% QFZP compliance, audit readiness, TRC support, and CFO advisory.",
   },
 ];
 

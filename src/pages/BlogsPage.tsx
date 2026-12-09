@@ -341,7 +341,11 @@ export const BlogsPage: React.FC<BlogsPageProps> = ({
                       <img
                         src={featuredPost.featuredImage}
                         alt={featuredPost.title}
+                        width={800}
+                        height={450}
                         loading="eager"
+                        decoding="async"
+                        fetchPriority="high"
                         referrerPolicy="no-referrer"
                         className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                       />
@@ -427,6 +431,8 @@ export const BlogsPage: React.FC<BlogsPageProps> = ({
                               <img
                                 src={post.featuredImage}
                                 alt={post.title}
+                                width={640}
+                                height={360}
                                 loading="lazy"
                                 decoding="async"
                                 referrerPolicy="no-referrer"

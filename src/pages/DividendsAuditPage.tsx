@@ -57,7 +57,7 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
   useEffect(() => {
     const pageTitle = "Dividends Audit Dubai & UAE (5-Day Turnaround) | DiasUAE";
     const pageDesc =
-      "Fast-track 5-day statutory dividends audit & distributable profit verification for Dubai, DIFC & Free Zones. Fixed-fee IFRS accounting from AED 4,000/yr.";
+      "Fast-track 5-day statutory dividends audit & distributable profit verification for Dubai, DIFC & Free Zone firms. Fixed-fee IFRS books from AED 4,000/yr.";
     const canonicalPath = "/dividends-audit";
     const pageUrl = `https://diasuae.ae${canonicalPath}`;
 

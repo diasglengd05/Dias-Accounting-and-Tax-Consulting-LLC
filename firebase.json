@@ -115,6 +115,16 @@
         "type": 301
       },
       {
+        "source": "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027",
+        "destination": "https://diasuae.ae/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026",
+        "type": 301
+      },
+      {
+        "source": "/blogs/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027",
+        "destination": "https://diasuae.ae/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026",
+        "type": 301
+      },
+      {
         "source": "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
         "destination": "https://diasuae.ae/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026",
         "type": 301

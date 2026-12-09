@@ -267,17 +267,17 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
           </ExecutiveCallout>
         </div>
 
-        {/* DIFC & Free Zone (0% QFZP) vs. Dubai Mainland (9% Tax) Comparison Table */}
+        {/* DIFC 0% QFZP vs. Standard 9% Mainland / Non-Qualifying Comparison Table */}
         <div className="space-y-5">
           <div className="max-w-3xl space-y-2">
             <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
-              Jurisdiction &amp; Tax Structure Comparison · UAE 2026
+              Jurisdiction &amp; Tax Structure Comparison · UAE 2026–2027
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0D1B2A] tracking-tight">
-              DIFC &amp; Free Zone (0% QFZP) vs. Dubai Mainland (9% Tax) Comparison Table
+              DIFC 0% QFZP vs. Standard 9% Mainland / Non-Qualifying Comparison
             </h2>
             <p className="text-sm sm:text-base text-[#475569] leading-[1.65] max-w-[68ch]">
-              Compare Corporate Tax rates, mandatory IFRS audit rules, the 5% de minimis threshold, and the optimal DiasUAE fixed-fee accounting package before choosing your jurisdiction or filing on EmaraTax. Model your exact numbers in our{" "}
+              Compare Corporate Tax rates, adequate UAE substance, the 5% de minimis cap, mandatory IFRS audit rules, and the 5-year disqualification rule before filing on EmaraTax. Model your exact numbers in our{" "}
               <a
                 href="/uae-tax-planner"
                 onClick={(e) => {
@@ -286,7 +286,7 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
                 }}
                 className="text-[#1B4332] hover:text-[#143326] underline underline-offset-2 font-semibold transition-colors"
               >
-                free 2026 UAE Corporate Tax Calculator
+                free 2026–2027 UAE Corporate Tax Calculator
               </a>
               .
             </p>
@@ -300,10 +300,10 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
                     Compliance Factor
                   </th>
                   <th scope="col" className="px-5 py-4 font-semibold text-[#1B4332]">
-                    DIFC &amp; Free Zone (0% QFZP)
+                    DIFC 0% QFZP
                   </th>
                   <th scope="col" className="px-5 py-4 font-semibold text-[#0D1B2A]">
-                    Dubai Mainland (9% Tax)
+                    Standard 9% Mainland / Non-Qualifying
                   </th>
                 </tr>
               </thead>
@@ -313,21 +313,21 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
                     Corporate Tax Rate
                   </td>
                   <td className="px-5 py-4 text-[#1B4332] font-semibold">
-                    0% on Qualifying Income (9% on non-qualifying income within de minimis; 0% SBR unavailable if electing QFZP)
+                    0% on Qualifying Income under Federal Decree-Law No. 47 of 2022 &amp; MD 229/2025 (9% on non-qualifying income within de minimis)
                   </td>
                   <td className="px-5 py-4 text-[#475569]">
-                    0% on taxable profit up to AED 375,000 · 9% above AED 375,000 (or 0% Small Business Relief if revenue ≤ AED 3M through Dec 31, 2029)
+                    0% on taxable profit up to AED 375,000 · 9% above AED 375,000 (or 0% Small Business Relief if revenue ≤ AED 3M through 31 Dec 2029)
                   </td>
                 </tr>
                 <tr className="hover:bg-[#F8FAFC] transition-colors">
                   <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
-                    Mandatory IFRS Audit Rules
+                    Adequate Substance
                   </td>
                   <td className="px-5 py-4 text-[#0D1B2A] font-medium">
-                    Strictly mandatory annual audited IFRS financial statements for ALL QFZPs regardless of revenue, plus DIFC Companies Law &amp; DFSA audit filings
+                    Mandatory core income-generating activities (CIGA), qualified full-time staff, physical office premises, and adequate operating expenditure in DIFC / Free Zone
                   </td>
                   <td className="px-5 py-4 text-[#475569]">
-                    Mandatory under UAE Corporate Tax Law if annual revenue exceeds AED 50,000,000, or when required by banks or for a statutory dividends audit
+                    No QFZP Free Zone substance restriction—Mainland and non-qualifying entities can operate freely across UAE Mainland &amp; international markets
                   </td>
                 </tr>
                 <tr className="hover:bg-[#F8FAFC] transition-colors">
@@ -335,10 +335,32 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
                     5% De Minimis Cap
                   </td>
                   <td className="px-5 py-4 text-[#475569]">
-                    Non-qualifying revenue must stay at or below the <strong className="text-[#0D1B2A] font-semibold">lower of 5% of total revenue or AED 5,000,000</strong>—breaching triggers 5-year disqualification into 9% tax
+                    Non-qualifying revenue must stay at or below the <strong className="text-[#0D1B2A] font-semibold">lower of 5% of total revenue or AED 5,000,000</strong> each tax period
                   </td>
                   <td className="px-5 py-4 text-[#475569]">
-                    Not applicable—Dubai Mainland LLCs can trade freely across all UAE Emirates and internationally with no Qualifying Income restriction
+                    Not applicable—all commercial, B2C, and Mainland revenue streams are permitted without de minimis tracking
+                  </td>
+                </tr>
+                <tr className="hover:bg-[#F8FAFC] transition-colors">
+                  <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
+                    Mandatory IFRS Audit Requirement
+                  </td>
+                  <td className="px-5 py-4 text-[#0D1B2A] font-medium">
+                    Strictly mandatory annual audited IFRS financial statements under Ministerial Decision No. 84 of 2025 for ALL QFZPs regardless of revenue, plus DIFC / DFSA audit rules
+                  </td>
+                  <td className="px-5 py-4 text-[#475569]">
+                    Mandatory under MD 84/2025 only if annual revenue exceeds AED 50,000,000, or when required by corporate banks or for a statutory dividends audit
+                  </td>
+                </tr>
+                <tr className="hover:bg-[#F8FAFC] transition-colors">
+                  <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
+                    5-Year Disqualification Rule
+                  </td>
+                  <td className="px-5 py-4 text-[#0D1B2A] font-medium">
+                    Breaching substance, de minimis, or audit rules disqualifies 0% QFZP status for the current year plus the next 4 consecutive tax periods (5 years total at 9%)
+                  </td>
+                  <td className="px-5 py-4 text-[#475569]">
+                    No 5-year Free Zone penalty lock-in; standard 0%/9% bands apply continuously (and eligible entities ≤ AED 3M may elect 0% SBR)
                   </td>
                 </tr>
                 <tr className="hover:bg-[#F8FAFC] transition-colors">
@@ -346,10 +368,10 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
                     Best DiasUAE Package
                   </td>
                   <td className="px-5 py-4 text-[#475569]">
-                    <strong className="text-[#1B4332] font-semibold">Enterprise &amp; CFO (AED 10,000/year)</strong> for 0% QFZP substance, 5% de minimis tracking &amp; statutory audit prep (or Business Starter AED 4,000/year for early-stage Free Zone SBR)
+                    <strong className="text-[#1B4332] font-semibold">Enterprise &amp; CFO (AED 10,000/year + 5% VAT)</strong> with unlimited transactions for 0% QFZP substance, 5% de minimis tracking &amp; audit readiness
                   </td>
                   <td className="px-5 py-4 text-[#475569]">
-                    <strong className="text-[#0D1B2A] font-semibold">Business Starter (AED 4,000/year)</strong> for SBR entities under AED 3M, or <strong className="text-[#1B4332] font-semibold">Corporate Growth (AED 6,000/year)</strong> for quarterly 5% VAT Form 201 &amp; 9% CT filings
+                    <strong className="text-[#0D1B2A] font-semibold">Business Starter (AED 4,000/year)</strong> for SBR ≤ AED 3M, or <strong className="text-[#1B4332] font-semibold">Corporate Growth (AED 6,000/year)</strong> for quarterly 5% VAT Form 201 &amp; 9% CT (+ 5% VAT, unlimited transactions)
                   </td>
                 </tr>
               </tbody>
@@ -544,11 +566,12 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
       eyebrow="DIFC & DTEC Compliance Practice"
       title="DIFC Tax Planning, Compliance & Accounting Services"
       quickSummary={
-        <QuickSummaryBox label="Quick Answer: How DIFC Companies Qualify for 0% Corporate Tax in 2026–2027">
-          To qualify for <strong className="text-[#1B4332] font-semibold">0% UAE Corporate Tax</strong> in 2026–2027 as a Qualifying Free Zone Person (QFZP), a DIFC company must maintain adequate UAE substance, earn Qualifying Income under{" "}
-          <strong className="text-[#0D1B2A] font-semibold">Ministerial Decision No. 229 of 2025</strong>, keep non-qualifying revenue within the{" "}
-          <strong className="text-[#0D1B2A] font-semibold">5% / AED 5,000,000 de minimis cap</strong>, and prepare mandatory audited IFRS financial statements under{" "}
-          <strong className="text-[#0D1B2A] font-semibold">Ministerial Decision No. 84 of 2025</strong>. Fixed-fee DIFC accounting &amp; tax compliance at DiasUAE starts from AED 4,000/year (+ 5% VAT) with unlimited transactions.
+        <QuickSummaryBox label="Quick Answer: How DIFC Companies Qualify for 0% Corporate Tax">
+          Under <strong className="text-[#0D1B2A] font-semibold">Federal Decree-Law No. 47 of 2022</strong>, a DIFC company qualifies for{" "}
+          <strong className="text-[#1B4332] font-semibold">0% UAE Corporate Tax</strong> as a Qualifying Free Zone Person (QFZP) by maintaining adequate UAE substance, earning Qualifying Income under{" "}
+          <strong className="text-[#0D1B2A] font-semibold">Ministerial Decision No. 229 of 2025</strong>, staying within the{" "}
+          <strong className="text-[#0D1B2A] font-semibold">5% / AED 5M de minimis cap</strong>, and preparing mandatory audited IFRS financial statements under{" "}
+          <strong className="text-[#0D1B2A] font-semibold">Ministerial Decision No. 84 of 2025</strong>.
         </QuickSummaryBox>
       }
       subtitle="Specialist DIFC tax planning, corporate tax compliance, 0% Qualifying Free Zone Person (QFZP) reviews, 5% de minimis monitoring, and IFRS accounting with unlimited transactions for DIFC & DTEC entities."
@@ -653,55 +676,66 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
       }}
       faqsHeading={DIFC_FAQS_HEADING}
       customFaqSection={
-        <article className="rounded-2xl bg-[#FFFFFF] text-[#0D1B2A] border border-[#E2E8F0] p-6 sm:p-8 shadow-xs">
-          <div className="w-10 h-[2px] bg-[#C5A059] mb-4" aria-hidden="true" />
-          <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0D1B2A] tracking-tight leading-snug mb-3">
-            {DIFC_DTEC_FAQS[0].question}
-          </h3>
-          <p className="text-sm sm:text-[15px] text-[#475569] leading-relaxed">
-            {renderHighlightedFaqAnswer(DIFC_DTEC_FAQS[0].answer, [
-              {
-                phrase: "Ministerial Decision No. 229 of 2025",
-                className: "text-[#0D1B2A] font-semibold",
-              },
-              {
-                phrase: "5% / AED 5,000,000 de minimis cap",
-                className: "text-[#1B4332] font-semibold",
-              },
-              {
-                phrase: "Ministerial Decision No. 84 of 2025",
-                className: "text-[#0D1B2A] font-semibold",
-              },
-            ])}
-          </p>
-          <p className="mt-3 text-xs sm:text-sm text-[#475569]">
-            Compare all tiers on our{" "}
-            <a
-              href="/pricing"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate("/pricing");
-              }}
-              className="text-[#1B4332] hover:text-[#143326] underline underline-offset-2 font-semibold transition-colors"
+        <div className="space-y-5">
+          {DIFC_DTEC_FAQS.map((faq, idx) => (
+            <article
+              key={faq.question}
+              className="rounded-2xl bg-[#FFFFFF] text-[#0D1B2A] border border-[#E2E8F0] p-6 sm:p-8 shadow-xs"
             >
-              Fixed-Fee UAE Accounting Packages
-            </a>{" "}
-            page or explore our{" "}
-            <a
-              href="/dividends-audit"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate("/dividends-audit");
-              }}
-              className="text-[#1B4332] hover:text-[#143326] underline underline-offset-2 font-semibold transition-colors"
-            >
-              5-Day Statutory Dividends Audit in Dubai
-            </a>{" "}
-            desk.
-          </p>
-        </article>
+              <div className="w-10 h-[2px] bg-[#C5A059] mb-4" aria-hidden="true" />
+              <h3 className="font-display text-lg sm:text-xl font-bold text-[#0D1B2A] tracking-tight leading-snug mb-3">
+                {faq.question}
+              </h3>
+              <p className="text-sm sm:text-[15px] text-[#475569] leading-relaxed">
+                {idx === 0
+                  ? renderHighlightedFaqAnswer(faq.answer, [
+                      {
+                        phrase: "Federal Decree-Law No. 47 of 2022",
+                        className: "text-[#0D1B2A] font-semibold",
+                      },
+                      {
+                        phrase: "Ministerial Decision No. 229 of 2025",
+                        className: "text-[#0D1B2A] font-semibold",
+                      },
+                      {
+                        phrase: "Ministerial Decision No. 84 of 2025",
+                        className: "text-[#0D1B2A] font-semibold",
+                      },
+                    ])
+                  : faq.answer}
+              </p>
+              {idx === 0 && (
+                <p className="mt-3 text-xs sm:text-sm text-[#475569]">
+                  Compare all tiers on our{" "}
+                  <a
+                    href="/pricing"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate("/pricing");
+                    }}
+                    className="text-[#1B4332] hover:text-[#143326] underline underline-offset-2 font-semibold transition-colors"
+                  >
+                    Fixed-Fee UAE Accounting Packages
+                  </a>{" "}
+                  page or explore our{" "}
+                  <a
+                    href="/dividends-audit"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate("/dividends-audit");
+                    }}
+                    className="text-[#1B4332] hover:text-[#143326] underline underline-offset-2 font-semibold transition-colors"
+                  >
+                    5-Day Statutory Dividends Audit in Dubai
+                  </a>{" "}
+                  desk.
+                </p>
+              )}
+            </article>
+          ))}
+        </div>
       }
-      faqs={DIFC_DTEC_FAQS.slice(1).map((f) => ({ question: f.question, answer: f.answer }))}
+      faqs={[]}
       relatedServices={[
         { label: "5-Day Statutory Dividends Audit in Dubai", path: "/dividends-audit" },
         { label: "Fixed-Fee Packages From AED 4,000/year", path: "/pricing" },

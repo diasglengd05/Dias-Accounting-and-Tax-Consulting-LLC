@@ -1115,16 +1115,16 @@ When you partner with **Dias Accounting & Tax Consulting LLC**, you benefit from
 
 ## Compare Our Fixed-Fee Accounting Tiers
 
-| Feature / Service | Starter Compliance | Growth & VAT Hub | Enterprise & Free Zone |
+| Feature / Service | Business Starter | Corporate Growth | Enterprise & CFO |
 | :--- | :--- | :--- | :--- |
-| **Monthly Retainer** | **From AED 4,000/year** | **From AED 600 / mo** | **From AED 1,000 / mo** |
-| **Target Business** | Startups & Freelancers | Active UAE SMEs | High-Volume & Free Zone |
-| **Monthly Invoices / Transactions** | Up to 25 transactions | Up to 100 transactions | Unlimited / Custom |
-| **Bookkeeping & Bank Reconciliations** | Monthly | Monthly | Weekly / Bi-Weekly |
+| **Fixed Annual Fee** | **AED 4,000/year (+ 5% VAT)** | **AED 6,000/year (+ 5% VAT)** | **AED 10,000/year (+ 5% VAT)** |
+| **Target Business** | Startups & Freelancers | Active UAE SMEs | High-Volume, DIFC & Free Zone |
+| **Monthly Invoices / Transactions** | **Unlimited transactions** | **Unlimited transactions** | **Unlimited transactions** |
+| **Bookkeeping & Bank Reconciliations** | Monthly IFRS Close | Monthly IFRS Close | Priority IFRS & Multi-Currency |
 | **VAT 201 Filing & Review** | Available Add-On | Included Quarterly | Included Quarterly |
-| **UAE Corporate Tax Advisory** | EmaraTax Registration | Registration + SBR Filing | Full Return + QFZP Audit |
-| **Financial Statements** | Annual P&L & Balance Sheet | Monthly Management Reports | Dedicated CFO Insights |
-| **FTA Representation** | Included | Included | Priority Representation |
+| **UAE Corporate Tax Advisory** | EmaraTax Registration | Registration + SBR / CT Filing | Full CT Return + QFZP Audit Prep |
+| **Financial Statements** | Monthly & Annual P&L / BS | Monthly Management Reports | Dedicated CFO Insights |
+| **EmaraTax Filing Support** | Included | Included | Priority Senior Adviser Access |
 
 View complete tier details on our [fixed-fee accounting packages in Dubai](/pricing) page. Operating in DIFC or DTEC? Explore our dedicated [DIFC tax compliance services](/tax-planning-difc) and [statutory dividends audit in Dubai](/dividends-audit) desks, or run a quick estimate on our [2026 UAE Corporate Tax & 5% VAT Calculator](/uae-tax-planner).
 

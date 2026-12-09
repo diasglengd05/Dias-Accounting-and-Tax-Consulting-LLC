@@ -496,7 +496,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
     });
     return {
       title: "UAE Corporate Tax Calculator 2026–2027 (9% & 0% SBR)",
-      description: "Free 2026–2027 UAE Corporate Tax calculator: compare standard 9% CT above AED 375k, Small Business Relief (AED 3M cap to 2029) & 0% QFZP.",
+      description: "Free 2026–2027 UAE Corporate Tax calculator: compare standard 9% CT above AED 375k, Small Business Relief (AED 3M cap) & 0% Free Zone QFZP.",
       keywords: "UAE Corporate Tax Calculator 2026, 5% UAE VAT Calculator, Free Zone QFZP Calculator, Small Business Relief AED 3M, UAE VAT Input Recovery Tool, Dias Accounting",
       url: `${baseUrl}/uae-tax-planner`,
       ogImage: DEFAULT_OG_IMAGE,
@@ -521,9 +521,9 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
 
   if (pathname === "/fta-deadlines" || pathname === "/tax-deadlines" || pathname === "/deadline-calculator") {
     return {
-      title: "UAE FTA Tax Deadlines 2026–2027: VAT & CT Dates | DiasUAE",
+      title: "UAE FTA Tax Deadlines 2026–2027 (CT, VAT & TRC) | DiasUAE",
       description:
-        "Check every 2026–2027 UAE FTA deadline: Dec 31 VAT cutoff, Mar 31 ASP & freelancer CT dates, Sep 30 filing & AED 10K waivers. Updated Dec 2026.",
+        "Complete 2026–2027 UAE FTA calendar: 9-month Corporate Tax filing, Form 201 VAT dates, 31 Dec 2026 VAT refund cut-off & AED 10,000 penalty avoidance.",
       keywords:
         "UAE FTA tax deadlines 2026 2027, Dec 31 UAE VAT refund cutoff, Mar 31 UAE E-Invoicing ASP deadline, freelancer corporate tax registration 1M, AED 10000 waiver 7 months, Sep 30 corporate tax filing UAE",
       url: `${baseUrl}/fta-deadlines`,
@@ -600,7 +600,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       ]
     });
     return {
-      title: "UAE Accounting Packages & Monthly Pricing (2026) | DiasUAE",
+      title: "UAE Accounting Packages & Prices (2026–2027) | DiasUAE",
       description: "Fixed-fee UAE accounting packages with unlimited transactions: Starter AED 4,000/yr, Growth AED 6,000/yr, Enterprise & CFO AED 10,000/yr (+5% VAT).",
       keywords: "Corporate Tax, accounting packages dubai, unlimited transactions accounting uae, fixed fee bookkeeping uae, corporate tax return fee, corporate tax consultants in difc, accounting solutions in uae",
       url: `${baseUrl}/pricing`,
@@ -707,8 +707,8 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
 
   if (pathname === "/small-business-tax-relief") {
     return {
-      title: "UAE Small Business Tax Relief (AED 3M, 0%) | Dias UAE",
-      description: "Check eligibility for 0% UAE Small Business Relief (revenue up to AED 3M, extended to 2029). IFRS bookkeeping & Corporate Tax filing from AED 4,000/year.",
+      title: "UAE Small Business Relief (0% Tax to 2029) | DiasUAE",
+      description: "Check eligibility for 0% UAE Corporate Tax under Small Business Relief (AED 3M revenue cap extended to 2029). Fixed-fee filing & IFRS books by DiasUAE.",
       keywords: "small business tax relief dubai, UAE small business relief, SBR AED 3M revenue, 0% corporate tax dubai, EmaraTax SBR registration",
       url: `${baseUrl}/small-business-tax-relief`,
       ogImage: DEFAULT_OG_IMAGE,
@@ -724,7 +724,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
   ) {
     const dividendsUrl = `${baseUrl}/dividends-audit`;
     const dividendsDesc =
-      "Fast-track 5-day statutory dividends audit & distributable profit verification for Dubai, DIFC & Free Zones. Fixed-fee IFRS accounting from AED 4,000/yr.";
+      "Fast-track 5-day statutory dividends audit & distributable profit verification for Dubai, DIFC & Free Zone firms. Fixed-fee IFRS books from AED 4,000/yr.";
     const dividendsFaqSchema = JSON.stringify(
       buildFAQPageSchema(ALL_DIVIDEND_SCHEMA_FAQS, `${dividendsUrl}#faqs`, {
         url: dividendsUrl,
@@ -961,7 +961,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       : "UAE Accounting & Tax Consultancy | Fixed-Fee IFRS | DiasUAE",
     description: isArabic
       ? "شركة محاسبة واستشارات ضريبية مرخصة في الإمارات (شمس 2646813.01). باقات محاسبة وفق معايير IFRS بمعاملات غير محدودة تبدأ من 4,000 درهم/سنوياً + 5% ضريبة القيمة المضافة."
-      : "UAE-licensed accounting & tax consultancy (3x Clutch 2026 UAE Leader). Fixed-fee IFRS bookkeeping with unlimited transactions from AED 4,000/yr + 5% VAT.",
+      : "SHAMS-licensed UAE accounting & tax consultancy (3x Clutch 2026 Leader). Fixed-fee IFRS bookkeeping with unlimited transactions from AED 4,000/yr + 5% VAT.",
     keywords: isArabic
       ? "ضريبة الشركات, خدمات المحاسبة والضرائب في دبي, شركات الضرائب في الإمارات, تسجيل ضريبة القيمة المضافة"
       : "UAE Corporate Tax, Tax Services in Dubai, DIFC Tax Compliance, Accounting Services UAE, VAT Filing Dubai, UAE Accounting & Tax Consultant",

@@ -40,6 +40,7 @@ import OfficialRecognitionSection from "./components/OfficialRecognitionSection"
 import TaxAgentReviewStrip from "./components/TaxAgentReviewStrip";
 import PageMainTransition, { RouteTransitionProvider } from "./components/PageMainTransition";
 import PricingSection from "./components/PricingSection";
+import OutsourcedVsInHouseTable from "./components/OutsourcedVsInHouseTable";
 import SameDayQuoteBox from "./components/SameDayQuoteBox";
 import { CLIENT_LAZY_PAGES, type RoutePageRegistry } from "./routes/lazyRoutePages";
 
@@ -103,6 +104,12 @@ const normalizeAppPath = (rawPath: string): string => {
   }
   if (/^\/blogs?\/draft-.+$/.test(lower)) {
     return "/blog";
+  }
+  if (
+    lower === "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027" ||
+    lower === "/blogs/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027"
+  ) {
+    return "/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026";
   }
   if (
     lower === "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027" ||
@@ -1482,100 +1489,8 @@ function MainApp({
           onPreselectedCallBooking={handlePreselectedCallBooking}
         />
 
-        {/* 5.25 AI Mode Cost & Governance Comparison: In-House vs. DiasUAE */}
-        <section
-          aria-label="In-House UAE Accountant vs. DiasUAE Outsourced Accounting & Tax Consultancy"
-          className="bg-gradient-to-b from-[#FFFFFF] via-[#F8FAFC] to-[#FFFFFF] border-y border-[#E2E8F0] py-16 lg:py-22 text-[#0D1B2A]"
-        >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <div className="max-w-3xl space-y-2.5">
-              <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
-                2026 UAE Cost &amp; Governance Comparison
-              </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0D1B2A] tracking-tight">
-                In-House UAE Accountant vs. DiasUAE Outsourced Accounting & Tax Consultancy
-              </h2>
-              <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-[65ch]">
-                Compare total employer overhead, UAE Accounting & Tax Consultant representation, and year-round continuity when scaling a UAE Mainland, DIFC, DTEC, or Free Zone company.
-              </p>
-            </div>
-
-            <div className="overflow-x-auto rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_8px_28px_-12px_rgba(13,27,42,0.08)]">
-              <table className="w-full text-left border-collapse text-sm">
-                <thead>
-                  <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs uppercase tracking-wider">
-                    <th scope="col" className="px-5 py-4 font-semibold text-[#475569]">
-                      Comparison Factor
-                    </th>
-                    <th scope="col" className="px-5 py-4 font-semibold text-[#475569]">
-                      In-House UAE Accountant
-                    </th>
-                    <th scope="col" className="px-5 py-4 font-semibold text-[#1B4332]">
-                      DiasUAE Outsourced Accounting & Tax Consultancy
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#E2E8F0]">
-                  <tr className="hover:bg-[#F8FAFC]/80 transition-colors">
-                    <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
-                      Monthly Cost
-                    </td>
-                    <td className="px-5 py-4 text-[#475569] tabular-nums">
-                      AED 8,000–15,000+ / month (base salary + software licenses)
-                    </td>
-                    <td className="px-5 py-4 font-semibold text-[#1B4332] tabular-nums">
-                      From AED 4,000/year (fixed all-inclusive IFRS &amp; tax retainer)
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-[#F8FAFC]/80 transition-colors">
-                    <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
-                      UAE Accounting & Tax Consultant Sign-Off
-                    </td>
-                    <td className="px-5 py-4 text-[#475569]">
-                      Not included — requires paying an external SHAMS-Licensed UAE Accounting & Tax Consultancy separately
-                    </td>
-                    <td className="px-5 py-4 font-semibold text-[#0D1B2A]">
-                      Included — direct sign-off &amp; FTA representation by Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant)
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-[#F8FAFC]/80 transition-colors">
-                    <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
-                      Visa, Medical &amp; Gratuity Overhead
-                    </td>
-                    <td className="px-5 py-4 text-[#475569] tabular-nums">
-                      AED 15,000–25,000+ / year (UAE employment visa, health insurance, EOSB gratuity &amp; leave airfare)
-                    </td>
-                    <td className="px-5 py-4 font-semibold text-[#1B4332]">
-                      AED 0 employer overhead — zero visa, HR, insurance, or gratuity liability
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-[#F8FAFC]/80 transition-colors">
-                    <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
-                      Continuity &amp; Penalty Protection
-                    </td>
-                    <td className="px-5 py-4 text-[#475569]">
-                      Single point of failure during annual leave, illness, or unexpected staff resignation
-                    </td>
-                    <td className="px-5 py-4 font-semibold text-[#0D1B2A]">
-                      Uninterrupted chartered accounting &amp; tax team with 5th-day closes and zero missed FTA deadlines
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-[#F8FAFC]/80 transition-colors">
-                    <td className="px-5 py-4 font-semibold text-[#0D1B2A] whitespace-nowrap">
-                      Specialist Scope (QFZP &amp; Audits)
-                    </td>
-                    <td className="px-5 py-4 text-[#475569]">
-                      Routine bookkeeping only; external consultants needed for 0% QFZP, VAT audits &amp; dividend audits
-                    </td>
-                    <td className="px-5 py-4 font-semibold text-[#0D1B2A]">
-                      3x Clutch 2026 UAE Leader covering 0% QFZP, 5% VAT Form 201, international tax law &amp; 5-day dividend audits
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
+        {/* 5.25 AI Mode Cost & Governance Comparison: Outsourced Senior UAE Tax & Accounting Advisers vs. In-House Accountant */}
+        <OutsourcedVsInHouseTable onNavigate={navigateTo} showPricingLink />
 
         {/* 5.5 Step-by-Step Guided Scope Selector Underneath Pricing (lazy-mounted below the fold) */}
         <LazyMount minHeight={480} sectionId="instant-quote">

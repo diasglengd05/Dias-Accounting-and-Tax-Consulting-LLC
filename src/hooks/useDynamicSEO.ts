@@ -30,7 +30,7 @@ export const SECTION_SEO_MAP_EN: Record<string, SEOConfig> = {
   home: {
     title: "UAE Accounting & Tax Consultancy | Fixed-Fee IFRS | DiasUAE",
     description:
-      "UAE-licensed accounting & tax consultancy (3x Clutch 2026 UAE Leader). Fixed-fee IFRS bookkeeping with unlimited transactions from AED 4,000/yr + 5% VAT.",
+      "SHAMS-licensed UAE accounting & tax consultancy (3x Clutch 2026 Leader). Fixed-fee IFRS bookkeeping with unlimited transactions from AED 4,000/yr + 5% VAT.",
     keywords:
       "DiasUAE, diasuae.ae, UAE Corporate Tax, UAE VAT Compliance, IFRS Bookkeeping Dubai, UAE Accounting & Tax Consultant, Fixed-Fee Accounting Packages UAE, SHAMS Accounting Firm, DIFC Tax Compliance, Dias Accounting",
     hash: "#home",

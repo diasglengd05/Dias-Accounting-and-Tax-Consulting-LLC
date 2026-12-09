@@ -64,7 +64,15 @@ export function scrubComplianceCopy(input) {
       "AED 4,000 to AED 10,000/year (+ 5% VAT)"
     )
     .replace(/AED\s*400\s*\/\s*(?:month|mo)\b/gi, "AED 4,000/year (+ 5% VAT)")
-    .replace(/AED\s*400\s+per\s+month\b/gi, "AED 4,000/year (+ 5% VAT)");
+    .replace(/AED\s*400\s+per\s+month\b/gi, "AED 4,000/year (+ 5% VAT)")
+    .replace(
+      /\(up\s+to\s+\d+\s+transactions(?:\s+per\s+month|\/month|\/mo)\)/gi,
+      "(unlimited monthly transactions)"
+    )
+    .replace(
+      /\bup\s+to\s+\d+\s+transactions(?:\s+per\s+month|\/month|\/mo)?\b/gi,
+      "unlimited transactions"
+    );
 }
 
 export function normalizeSlug(raw) {

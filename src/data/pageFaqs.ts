@@ -43,24 +43,24 @@ export const ALL_DIVIDEND_SCHEMA_FAQS: FAQSchemaItem[] = [
 
 export const DIFC_DTEC_FAQS: FAQSchemaItem[] = [
   {
-    question: "What tax compliance DIFC companies must complete in 2026–2027?",
+    question: "What tax services do DIFC companies need?",
     answer:
-      "DIFC companies must register for UAE Corporate Tax on EmaraTax, maintain adequate UAE economic substance, separate Qualifying vs. Excluded Activities under Ministerial Decision No. 229 of 2025, stay within the 5% / AED 5,000,000 de minimis cap, prepare mandatory audited IFRS financial statements under Ministerial Decision No. 84 of 2025, and file annual returns within 9 months of financial year-end.",
+      "DIFC companies need EmaraTax Corporate Tax registration, monthly IFRS double-entry bookkeeping, 0% Qualifying Free Zone Person (QFZP) eligibility and 5% de minimis monitoring under Federal Decree-Law No. 47 of 2022 and Ministerial Decision No. 229 of 2025, mandatory audited IFRS financial statements under Ministerial Decision No. 84 of 2025, quarterly 5% UAE VAT Form 201 filings, Transfer Pricing benchmarking, and annual Corporate Tax return submission within 9 months of financial year-end. DiasUAE (SHAMS Licence 2646813.01) delivers all of these on fixed-fee annual plans with unlimited transactions from AED 4,000/year (+ 5% VAT).",
   },
   {
-    question: "What tax services for DIFC companies does DiasUAE provide?",
+    question: "How do DIFC companies keep the 0% Corporate Tax rate?",
     answer:
-      "DiasUAE (Dias Accounting and Tax Consulting LLC, SHAMS Licence 2646813.01) delivers fixed-fee DIFC accounting and tax services with unlimited transactions: monthly IFRS bookkeeping, 0% QFZP eligibility and 5% de minimis monitoring, quarterly 5% UAE VAT Form 201 filing, mandatory IFRS audit file preparation, 5-day statutory dividends audits, and annual EmaraTax Corporate Tax returns—starting from Business Starter (AED 4,000/year), Corporate Growth (AED 6,000/year), and Enterprise & CFO (AED 10,000/year), all + 5% VAT.",
+      "To keep the 0% Corporate Tax rate as a Qualifying Free Zone Person (QFZP), a DIFC company must maintain adequate economic substance in the UAE (qualified staff, physical premises, and core income-generating activities in DIFC), derive Qualifying Income under Ministerial Decision No. 229 of 2025, keep non-qualifying revenue within the 5% or AED 5,000,000 de minimis cap (whichever is lower), comply with arm's-length Transfer Pricing rules, not elect the standard 9% regime, and prepare mandatory audited IFRS financial statements under Ministerial Decision No. 84 of 2025.",
   },
   {
-    question: "Why hire corporate tax consultants in DIFC before closing your financial year?",
+    question: "Are audited financial statements mandatory in DIFC?",
     answer:
-      "Breaching any single QFZP condition—such as exceeding the 5% / AED 5,000,000 de minimis cap, earning Excluded Activity revenue, or skipping audited IFRS financial statements under MD 84/2025—automatically disqualifies a DIFC company from 0% Corporate Tax for the current year and the next 4 consecutive tax periods (5 tax periods total at 9%). Year-round monitoring by corporate tax consultants prevents irreversible 5-year disqualification.",
+      "Yes. Audited IFRS financial statements are strictly mandatory for every DIFC company claiming 0% Qualifying Free Zone Person (QFZP) status under Ministerial Decision No. 84 of 2025—regardless of annual revenue size—as well as for DFSA-regulated firms and qualifying entities under DIFC Companies Law. Skipping an annual statutory IFRS audit automatically disqualifies a DIFC company from the 0% Corporate Tax regime.",
   },
   {
-    question: "How do DIFC tax planning services optimize 0% QFZP vs. 9% Corporate Tax?",
+    question: "What happens if a DIFC company breaches the 5% de minimis rule?",
     answer:
-      "DIFC tax planning services map revenue streams against Ministerial Decision No. 229 of 2025 Qualifying Activities (such as holding shares, treasury/financing, HQ, and regulated fund/wealth management), benchmark arm's-length Transfer Pricing under Article 34, ring-fence non-qualifying mainland income, and evaluate whether 0% QFZP or 0% Small Business Relief (for revenue up to AED 3M through 2029) yields the lowest compliant tax exposure.",
+      "If a DIFC company's non-qualifying revenue exceeds the lower of 5% of total revenue or AED 5,000,000 in a tax period, it automatically loses Qualifying Free Zone Person (QFZP) status for that tax period and the following 4 consecutive tax periods—5 tax periods in total. During those 5 years, all taxable profits are taxed under the standard UAE Corporate Tax regime (0% up to AED 375,000 and 9% above AED 375,000), unless the company qualifies for 0% Small Business Relief (revenue up to AED 3,000,000 through 31 December 2029).",
   },
 ];
 

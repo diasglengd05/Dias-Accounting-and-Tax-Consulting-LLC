@@ -69,9 +69,9 @@ export const SmallBusinessTaxReliefPage: React.FC<PageProps> = ({
   useEffect(() => {
     const canonicalPath = "/small-business-tax-relief";
     applyPageSEO({
-      title: "UAE Small Business Tax Relief (AED 3M) | Dias Accounting",
+      title: "UAE Small Business Relief (0% Tax to 2029) | DiasUAE",
       description:
-        "Check eligibility for 0% UAE Small Business Relief (revenue up to AED 3M, extended to 2029). IFRS bookkeeping & Corporate Tax filing from AED 4,000/year.",
+        "Check eligibility for 0% UAE Corporate Tax under Small Business Relief (AED 3M revenue cap extended to 2029). Fixed-fee filing & IFRS books by DiasUAE.",
       canonicalPath,
       keywords:
         "Small Business Corporate Tax Relief Dubai, UAE small business relief 2029, 0% corporate tax UAE, Ministerial Decision 73 of 2023, EmaraTax SBR election",

@@ -109,7 +109,11 @@ export function generateSitemapXml(domain = "https://diasuae.ae"): string {
   const unifiedPosts = loadUnifiedBloggerSnapshot();
   for (const post of unifiedPosts) {
     if (!post?.slug || post.slug.toLowerCase().startsWith("draft-")) continue;
-    if (post.slug.toLowerCase() === "uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027") {
+    const lowerSlug = post.slug.toLowerCase();
+    if (
+      lowerSlug === "uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027" ||
+      lowerSlug === "uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027"
+    ) {
       continue;
     }
     const genuineDate = parseGenuineIsoDate(

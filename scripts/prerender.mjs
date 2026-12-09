@@ -180,6 +180,7 @@ function writeUnifiedSitemap(routes, bloggerPosts) {
 
   const NOINDEX_OR_REDIRECTED_SITEMAP_PATHS = new Set([
     "/privacy-policy",
+    "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027",
     "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
   ]);
 

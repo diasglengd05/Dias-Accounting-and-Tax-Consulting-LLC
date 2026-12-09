@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowRight, Calculator, Check, ChevronRight, Share2 } from "lucide-react";
 import { BlogPost } from "../../types";
 import { RelatedResources } from "./RelatedResources";
+import { RelatedServicesStrip } from "./RelatedServicesStrip";
 import { getRelatedResourcesForPath } from "../../lib/internalLinks";
 
 export interface ArticleLayoutProps {
@@ -122,90 +123,8 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({
           <article className="max-w-[68ch] mx-auto space-y-8">
             {children}
 
-            {/* Hub-and-Spoke Internal Links: Related UAE Tax & Accounting Resources */}
-            <aside
-              aria-label="Related UAE Tax and Accounting Resources"
-              className="rounded-2xl bg-[#F8FAFC] text-[#0D1B2A] border border-[#E2E8F0] p-6 sm:p-7 space-y-4 shadow-[0_6px_24px_-16px_rgba(13,27,42,0.06)]"
-            >
-              <div className="space-y-1">
-                <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#856422]">
-                  DiasUAE · SHAMS Licence 2646813.01 · 3x Clutch 2026 UAE Leader
-                </span>
-                <h2 className="font-display text-lg sm:text-xl font-bold text-[#0D1B2A] tracking-tight">
-                  Related UAE Tax &amp; Accounting Resources
-                </h2>
-              </div>
-              <p className="text-sm text-[#475569] leading-relaxed">
-                Explore our core UAE accounting packages, DIFC 0% QFZP advisory, 5-day dividend audits, and free 2026–2027 tax calculators:
-              </p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <li>
-                  <a
-                    href="/tax-planning-difc"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate("/tax-planning-difc");
-                    }}
-                    className="flex items-center justify-between gap-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1B4332]/50 px-4 py-3 text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors no-underline"
-                  >
-                    <span>DIFC Tax Planning &amp; 0% QFZP Services</span>
-                    <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/dividends-audit"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate("/dividends-audit");
-                    }}
-                    className="flex items-center justify-between gap-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1B4332]/50 px-4 py-3 text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors no-underline"
-                  >
-                    <span>5-Day Statutory Dividends Audit in Dubai</span>
-                    <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/pricing"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate("/pricing");
-                    }}
-                    className="flex items-center justify-between gap-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1B4332]/50 px-4 py-3 text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors no-underline"
-                  >
-                    <span>Fixed-Fee UAE Accounting Packages (From AED 4k/yr)</span>
-                    <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/uae-tax-planner"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate("/uae-tax-planner");
-                    }}
-                    className="flex items-center justify-between gap-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1B4332]/50 px-4 py-3 text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors no-underline"
-                  >
-                    <span>UAE Corporate Tax Calculator 2026–2027</span>
-                    <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0" />
-                  </a>
-                </li>
-                <li className="sm:col-span-2">
-                  <a
-                    href="/uae-vat-calculator"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate("/uae-vat-calculator");
-                    }}
-                    className="flex items-center justify-between gap-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1B4332]/50 px-4 py-3 text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors no-underline"
-                  >
-                    <span>UAE 5% VAT Calculator (Inclusive, Exclusive &amp; Form 201)</span>
-                    <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0" />
-                  </a>
-                </li>
-              </ul>
-            </aside>
+            {/* Hub-and-Spoke Internal Links: Related UAE Tax & Accounting Services */}
+            <RelatedServicesStrip onNavigate={onNavigate} />
 
             {/* Regulatory Notice */}
             <aside className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] border-l-[3px] border-l-[#C5A059] p-5 sm:p-6">

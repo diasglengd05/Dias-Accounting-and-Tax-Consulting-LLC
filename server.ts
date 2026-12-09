@@ -308,6 +308,12 @@ app.use((req, res, next) => {
       return "/blog";
     }
     if (
+      trimmedLower === "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027" ||
+      trimmedLower === "/blogs/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027"
+    ) {
+      return "/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026";
+    }
+    if (
       trimmedLower === "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027" ||
       trimmedLower === "/blogs/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027"
     ) {
@@ -803,7 +809,7 @@ Please provide a detailed, accurate, and search-grounded explanation with releva
 • **الالتزام والإيداع**: يجب على جميع الشركات المرخصة في دولة الإمارات والمناطق الحرة التسجيل الضريبي لدى الهيئة الاتحادية للضرائب وتقديم الإقرارات في المواعيد المحددة قانونياً لتفادي الغرامات الإدارية.
 • **التوصية المهنية**: يوصى بمراجعة المركز المالي والقوائم المالية المعدة وفق معايير IFRS لضمان الاستفادة القصوى من الإعفاءات وتسهيلات الأعمال الصغيرة.
 
-يرجى التواصل مع الأستاذ غلين دياس (وكيل ضريبي معتمد) للحصول على دراسة تفصيلية لملف شركتكم.`
+يرجى التواصل مع الأستاذ غلين دياس (مؤسس دياس للمحاسبة والاستشارات الضريبية — شمس 2646813.01) للحصول على دراسة تفصيلية لملف شركتكم.`
       : `Official Regulatory Guidance from Dias Accounting & Tax Consulting:
 
 Regarding your query: "${userQuery.trim()}"

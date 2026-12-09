@@ -366,7 +366,10 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
                 <img
                   src={post.featuredImage}
                   alt={post.title}
+                  width={1200}
+                  height={675}
                   loading="eager"
+                  fetchPriority="high"
                   decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
@@ -392,9 +395,9 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
               )}
             </div>
 
-            {/* Interactive TRC Fee & EmaraTax Document Checklist CTA on TRC Guides */}
-            {(post.slug === "uae-tax-residency-certificate-trc-fees-emaratax-guide-2026" ||
-              post.slug.includes("tax-residency-certificate")) && (
+            {/* Interactive EmaraTax TRC Fee & Document Readiness Checklist on TRC Guides */}
+            {(post.slug.toLowerCase().includes("tax-residency-certificate") ||
+              /(?:^|-)trc(?:-|$)/i.test(post.slug)) && (
               <TrcChecklistCtaBanner onNavigate={onNavigate} />
             )}
 
