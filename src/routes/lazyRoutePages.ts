@@ -1,4 +1,5 @@
 import React from "react";
+import { lazyWithRetry, retryDynamicImport } from "../utils/lazyWithRetry";
 
 export interface RoutePageRegistry {
   SmallBusinessTaxReliefPage: React.ComponentType<any>;
@@ -66,27 +67,27 @@ const loaders = {
  * initial `/` mobile bundle.
  */
 export const CLIENT_LAZY_PAGES: RoutePageRegistry = {
-  SmallBusinessTaxReliefPage: React.lazy(loaders.SmallBusinessTaxReliefPage),
-  DifcDtecAccountingPage: React.lazy(loaders.DifcDtecAccountingPage),
-  SharjahShamsTaxPage: React.lazy(loaders.SharjahShamsTaxPage),
-  DividendsAuditPage: React.lazy(loaders.DividendsAuditPage),
-  ServicesPage: React.lazy(loaders.ServicesPage),
-  CompanySetupPage: React.lazy(loaders.CompanySetupPage),
-  PricingPage: React.lazy(loaders.PricingPage),
-  WhyChooseUsPage: React.lazy(loaders.WhyChooseUsPage),
-  AboutPage: React.lazy(loaders.AboutPage),
-  TermsPage: React.lazy(loaders.TermsPage),
-  PrivacyPolicyPage: React.lazy(loaders.PrivacyPolicyPage),
-  BlogsPage: React.lazy(loaders.BlogsPage),
-  BlogDetailPage: React.lazy(loaders.BlogDetailPage),
-  TestimonialsPage: React.lazy(loaders.TestimonialsPage),
-  FaqsPage: React.lazy(loaders.FaqsPage),
-  ContactPage: React.lazy(loaders.ContactPage),
-  TaxPlannerPage: React.lazy(loaders.TaxPlannerPage),
-  ServiceDetailPage: React.lazy(loaders.ServiceDetailPage),
-  VatPlannerPage: React.lazy(loaders.VatPlannerPage),
-  FtaDeadlinesPage: React.lazy(loaders.FtaDeadlinesPage),
-  PartnersPage: React.lazy(loaders.PartnersPage),
+  SmallBusinessTaxReliefPage: lazyWithRetry(loaders.SmallBusinessTaxReliefPage),
+  DifcDtecAccountingPage: lazyWithRetry(loaders.DifcDtecAccountingPage),
+  SharjahShamsTaxPage: lazyWithRetry(loaders.SharjahShamsTaxPage),
+  DividendsAuditPage: lazyWithRetry(loaders.DividendsAuditPage),
+  ServicesPage: lazyWithRetry(loaders.ServicesPage),
+  CompanySetupPage: lazyWithRetry(loaders.CompanySetupPage),
+  PricingPage: lazyWithRetry(loaders.PricingPage),
+  WhyChooseUsPage: lazyWithRetry(loaders.WhyChooseUsPage),
+  AboutPage: lazyWithRetry(loaders.AboutPage),
+  TermsPage: lazyWithRetry(loaders.TermsPage),
+  PrivacyPolicyPage: lazyWithRetry(loaders.PrivacyPolicyPage),
+  BlogsPage: lazyWithRetry(loaders.BlogsPage),
+  BlogDetailPage: lazyWithRetry(loaders.BlogDetailPage),
+  TestimonialsPage: lazyWithRetry(loaders.TestimonialsPage),
+  FaqsPage: lazyWithRetry(loaders.FaqsPage),
+  ContactPage: lazyWithRetry(loaders.ContactPage),
+  TaxPlannerPage: lazyWithRetry(loaders.TaxPlannerPage),
+  ServiceDetailPage: lazyWithRetry(loaders.ServiceDetailPage),
+  VatPlannerPage: lazyWithRetry(loaders.VatPlannerPage),
+  FtaDeadlinesPage: lazyWithRetry(loaders.FtaDeadlinesPage),
+  PartnersPage: lazyWithRetry(loaders.PartnersPage),
 };
 
 /**
@@ -183,6 +184,6 @@ export async function preloadInitialRouteChunk(rawPathname: string): Promise<voi
   }
 
   if (loader) {
-    await loader();
+    await retryDynamicImport(loader);
   }
 }

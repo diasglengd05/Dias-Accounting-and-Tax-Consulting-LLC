@@ -34,9 +34,10 @@ export class ErrorBoundary extends Component<Props, State> {
 
     if (isDynamicImportError && typeof window !== "undefined") {
       const retryKey = "dynamic_import_recovery_attempt";
-      const hasRetried = sessionStorage.getItem(retryKey);
-      if (!hasRetried) {
-        sessionStorage.setItem(retryKey, Date.now().toString());
+      const lastAttempt = Number(sessionStorage.getItem(retryKey) || "0");
+      const now = Date.now();
+      if (!lastAttempt || now - lastAttempt > 15000) {
+        sessionStorage.setItem(retryKey, String(now));
         window.location.reload();
       }
     }

@@ -42,26 +42,25 @@ import PageMainTransition, { RouteTransitionProvider } from "./components/PageMa
 import PricingSection from "./components/PricingSection";
 import OutsourcedVsInHouseTable from "./components/OutsourcedVsInHouseTable";
 import SameDayQuoteBox from "./components/SameDayQuoteBox";
+import MonthlyPackageConversionStrip from "./components/MonthlyPackageConversionStrip";
 import { CLIENT_LAZY_PAGES, type RoutePageRegistry } from "./routes/lazyRoutePages";
+import { lazyWithRetry } from "./utils/lazyWithRetry";
 
 // Lazy-loaded below-the-fold & modal components for minimal initial mobile JS bundle
-const GoogleOfficeMap = React.lazy(() => import("./components/GoogleOfficeMap"));
-const GooglePreferredSourceModal = React.lazy(() => import("./components/GooglePreferredSourceModal"));
-const BlogModal = React.lazy(() => import("./components/BlogModal"));
-const ServiceModal = React.lazy(() => import("./components/ServiceModal"));
-const Scheduler = React.lazy(() => import("./components/Scheduler"));
-const PrivacyPolicyModal = React.lazy(() => import("./components/PrivacyPolicyModal"));
-const TaxHealthCheckModal = React.lazy(() => import("./components/TaxHealthCheckModal"));
-const LeadMagnetDownloadModal = React.lazy(() => import("./components/LeadMagnetDownloadModal"));
-const TaxAiAdvisorModal = React.lazy<React.ComponentType<any>>(() => import("./components/TaxAiAdvisorModal"));
-const SeoEngineDashboardModal = React.lazy(() => import("./components/SeoEngineDashboardModal"));
-const MobileConversionBar = React.lazy(() => import("./components/MobileConversionBar"));
-const CookieConsentBanner = React.lazy(() => import("./components/CookieConsentBanner"));
-const MonthlyPackageConversionStrip = React.lazy(
-  () => import("./components/MonthlyPackageConversionStrip")
-);
-const HomepageInsightsSection = React.lazy(() => import("./components/HomepageInsightsSection"));
-const ScopeInstantQuoteBuilder = React.lazy(() => import("./components/ScopeInstantQuoteBuilder"));
+const GoogleOfficeMap = lazyWithRetry(() => import("./components/GoogleOfficeMap"));
+const GooglePreferredSourceModal = lazyWithRetry(() => import("./components/GooglePreferredSourceModal"));
+const BlogModal = lazyWithRetry(() => import("./components/BlogModal"));
+const ServiceModal = lazyWithRetry(() => import("./components/ServiceModal"));
+const Scheduler = lazyWithRetry(() => import("./components/Scheduler"));
+const PrivacyPolicyModal = lazyWithRetry(() => import("./components/PrivacyPolicyModal"));
+const TaxHealthCheckModal = lazyWithRetry(() => import("./components/TaxHealthCheckModal"));
+const LeadMagnetDownloadModal = lazyWithRetry(() => import("./components/LeadMagnetDownloadModal"));
+const TaxAiAdvisorModal = lazyWithRetry<React.ComponentType<any>>(() => import("./components/TaxAiAdvisorModal"));
+const SeoEngineDashboardModal = lazyWithRetry(() => import("./components/SeoEngineDashboardModal"));
+const MobileConversionBar = lazyWithRetry(() => import("./components/MobileConversionBar"));
+const CookieConsentBanner = lazyWithRetry(() => import("./components/CookieConsentBanner"));
+const HomepageInsightsSection = lazyWithRetry(() => import("./components/HomepageInsightsSection"));
+const ScopeInstantQuoteBuilder = lazyWithRetry(() => import("./components/ScopeInstantQuoteBuilder"));
 
 const normalizeAppPath = (rawPath: string): string => {
   const pathOnly = (rawPath || "/").split("?")[0];
@@ -1824,19 +1823,8 @@ function MainApp({
           </div>
         </section>
 
-        {/* Monthly Package Internal-Link Conversion Strip (deferred until hero finishes hydrating) */}
-        {isHeroHydrated && (
-          <Suspense
-            fallback={
-              <div
-                aria-hidden="true"
-                className="bg-[#F8FAFC] border-t border-[#E2E8F0] py-12 lg:py-16 min-h-[260px]"
-              />
-            }
-          >
-            <MonthlyPackageConversionStrip onNavigate={navigateTo} />
-          </Suspense>
-        )}
+        {/* Monthly Package Internal-Link Conversion Strip */}
+        <MonthlyPackageConversionStrip onNavigate={navigateTo} />
 
         {/* E-E-A-T Editorial Review Attribution Strip */}
         <TaxAgentReviewStrip />
