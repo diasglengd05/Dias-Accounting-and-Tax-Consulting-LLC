@@ -1,0 +1,1230 @@
+#!/usr/bin/env node
+/**
+ * Zero-Dependency Static SEO Pre-Renderer for diasuae.ae
+ *
+ * Runs automatically after `vite build` without Puppeteer, Playwright, headless
+ * browsers, or SSR compilation so Firebase Hosting and GitHub Actions builds
+ * stay fast and reliable.
+ *
+ * For every active static route AND every synced blog post slug (excluding the
+ * 5 redirected duplicate slugs and any draft-* slugs), generates:
+ *   - `dist/index.html` for `/`
+ *   - `dist/<route>/index.html` for every other route (e.g. `dist/pricing/index.html`,
+ *     `dist/corporate-tax-sharjah-shams/index.html`, `dist/blog/<slug>/index.html`)
+ *
+ * Injects:
+ *   1. Exact route <title>, <meta name="description">, <meta name="robots">,
+ *      OpenGraph & Twitter tags, <link rel="canonical" href="https://diasuae.ae<route>" />,
+ *      and route-specific JSON-LD structured data inside <head>.
+ *   2. Clean, visible, semantic Executive Light Dubai HTML inside <div id="root">
+ *      containing <main><h1>{exact route H1}</h1><p>{summary}</p>...</main>
+ *      (and full article body + links for blog posts), over which React mounts
+ *      cleanly via `createRoot` with zero hydration mismatch errors.
+ *   3. Updated `dist/sitemap.xml`, `public/sitemap.xml`, `dist/blogger-posts.json`,
+ *      and `dist/blogger-previews.json`.
+ */
+
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+import {
+  EXCLUDED_REDIRECTED_SLUGS,
+  optimizeBloggerImageUrl,
+  sanitizeBloggerHtml,
+  scrubComplianceCopy,
+  syncBloggerToPublicJson,
+} from "./sync-blogger.mjs";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname, "..");
+const DIST_DIR = path.join(ROOT_DIR, "dist");
+const PUBLIC_DIR = path.join(ROOT_DIR, "public");
+
+const SITE_URL = "https://diasuae.ae";
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
+const DEFAULT_ROBOTS =
+  "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
+
+const FALLBACK_TOP_TAX_POST = {
+  id: "top-tax-mistakes-uae-companies-make",
+  slug: "top-tax-mistakes-uae-companies-make",
+  title:
+    "Top 7 Common Tax Mistakes UAE Companies Make in 2026 (And How to Avoid FTA Penalties)",
+  published: "2026-11-12T08:00:00.000Z",
+  updated: "2026-11-12T08:00:00.000Z",
+  labels: ["Compliance & Penalties", "Corporate Tax", "VAT Compliance"],
+  excerpt:
+    "Avoid costly UAE Federal Tax Authority (FTA) fines in 2026. Learn the 7 most common Corporate Tax, 5% VAT, Free Zone QFZP, Connected Person, and IFRS bookkeeping mistakes UAE companies make.",
+  image: null,
+  contentHtml:
+    "<h2>Executive Overview: Why 2026 FTA Enforcement Demands Precision</h2><p>Under UAE Federal Decree-Law No. 47 of 2022 (Corporate Tax) and Federal Decree-Law No. 8 of 2017 (5% VAT), administrative compliance in Dubai, Sharjah, and across all seven Emirates requires accurate EmaraTax registration, quarterly VAT 201 returns, and IFRS bookkeeping.</p><h3>1. Assuming Free Zone Entities Are Exempt from Corporate Tax Registration</h3><p>Every UAE juridical person—Mainland and Free Zone alike—must register on EmaraTax and submit an annual Corporate Tax return, even when claiming the 0% Qualifying Free Zone Person (QFZP) rate or 0% Small Business Relief (SBR).</p><h3>2. Missing Designated FTA Registration Windows (AED 10,000 Penalty)</h3><p>Late Corporate Tax registration carries an automatic AED 10,000 administrative penalty under Cabinet Decision No. 75 of 2023. Newly incorporated entities must register within 3 months of incorporation.</p>",
+};
+
+const STATIC_ROUTES = [
+  {
+    path: "/",
+    title: "UAE Accounting & Tax Consultancy | Fixed-Fee IFRS | DiasUAE",
+    description:
+      "SHAMS-licensed UAE accounting & tax consultancy (3x Clutch 2026 Leader). Fixed-fee IFRS bookkeeping with unlimited transactions from AED 4,000/yr + 5% VAT.",
+    keywords:
+      "DiasUAE, diasuae.ae, UAE Corporate Tax, UAE VAT Compliance, IFRS Bookkeeping Dubai, UAE Licensed Tax Consultancy, Fixed-Fee Accounting Packages UAE, SHAMS Accounting Firm, DIFC Tax Compliance",
+    h1: "UAE Accounting & Tax Advisory Built for Growing Businesses",
+    eyebrow:
+      "DIASUAE · SHAMS-Licensed UAE Accounting & Tax Consultancy · 3x Clutch 2026 UAE Leader",
+    summary:
+      "DiasUAE (Dias Accounting and Tax Consulting LLC, SHAMS Licence 2646813.01) delivers senior-led IFRS bookkeeping with unlimited transactions, 5% VAT compliance, and 9% Corporate Tax filings across Dubai, DIFC, and SHAMS—on fixed annual packages from AED 4,000/year (+ 5% VAT).",
+    keepHomepageFaq: true,
+    highlights: [
+      { label: "DIFC Tax Planning & Compliance Services", href: "/tax-planning-difc" },
+      {
+        label: "Sharjah, SHAMS, SAIF Zone & Hamriyah Corporate Tax & Accounting",
+        href: "/corporate-tax-sharjah-shams",
+      },
+      { label: "5-Day Statutory Dividends Audit in Dubai", href: "/dividends-audit" },
+      { label: "UAE Accounting Packages & Monthly Pricing (2026–2027)", href: "/pricing" },
+      { label: "Free 2026 UAE Corporate Tax Calculator", href: "/uae-tax-planner" },
+      { label: "Free UAE 5% VAT Calculator", href: "/uae-vat-calculator" },
+      {
+        label: "UAE Tax Residency Certificate (TRC) 2026 Guide",
+        href: "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027",
+      },
+    ],
+  },
+  {
+    path: "/pricing",
+    title: "UAE Accounting Packages & Prices (2026–2027) | DiasUAE",
+    description:
+      "Fixed-fee UAE accounting packages with unlimited transactions: Starter AED 4,000/yr, Growth AED 6,000/yr, Enterprise & CFO AED 10,000/yr (+5% VAT).",
+    keywords:
+      "UAE annual accounting packages, unlimited transactions bookkeeping Dubai, Dubai bookkeeping pricing from AED 4000, UAE VAT Form 201 and Corporate Tax package",
+    h1: "UAE Accounting & Tax Pricing — Unlimited Transactions",
+    eyebrow: "3x Clutch 2026 UAE Leader · SHAMS Licence 2646813.01",
+    summary:
+      "Every DiasUAE annual plan includes unlimited transactions with zero per-entry surcharges: Business Starter at AED 4,000/year, Corporate Growth at AED 6,000/year (including quarterly 5% VAT Form 201 and Corporate Tax filing), and Enterprise & CFO at AED 10,000/year (all + 5% VAT). Operating in Sharjah, SHAMS, SAIF Zone, or Hamriyah? Review Sharjah Corporate Tax & 5% VAT rules.",
+    highlights: [
+      { label: "Review Sharjah Corporate Tax & 5% VAT rules", href: "/corporate-tax-sharjah-shams" },
+      { label: "DIFC Tax Planning & 0% QFZP Compliance", href: "/tax-planning-difc" },
+      { label: "Estimate 2026 UAE Corporate Tax First", href: "/uae-tax-planner" },
+      { label: "Book Free Consultation", href: "/contact" },
+    ],
+  },
+  {
+    path: "/tax-planning-difc",
+    title: "DIFC Tax Planning & 0% QFZP Compliance Services | DiasUAE",
+    description:
+      "DIFC corporate tax planning, 0% QFZP substance, 5% de minimis checks & mandatory IFRS audit readiness for DIFC & Free Zones. WhatsApp +971 52 922 6958.",
+    keywords:
+      "DIFC Corporate Tax Planning, DTEC Accounting & Bookkeeping, 0% Qualifying Free Zone Person QFZP Compliance, DIFC Dividend Audits, 5% UAE VAT Filing",
+    h1: "DIFC Tax Planning, Compliance & Accounting Services",
+    eyebrow: "DIFC, DTEC & UAE Free Zone 0% QFZP Advisory",
+    summary:
+      "Dedicated DIFC and DTEC corporate tax planning, 0% Qualifying Free Zone Person (QFZP) economic substance reviews, 5% de minimis non-qualifying revenue checks, and mandatory IFRS audit readiness backed by fixed-fee packages with unlimited transactions from AED 4,000/year (+ 5% VAT).",
+    highlights: [
+      { label: "5-Day Statutory Dividends Audit in Dubai", href: "/dividends-audit" },
+      { label: "Corporate Tax & Accounting in Sharjah & SHAMS", href: "/corporate-tax-sharjah-shams" },
+      { label: "UAE Accounting Packages & Prices", href: "/pricing" },
+    ],
+  },
+  {
+    path: "/corporate-tax-sharjah-shams",
+    title: "Corporate Tax & Accounting in Sharjah & SHAMS | DiasUAE",
+    description:
+      "SHAMS-licensed accounting & tax consultancy in Sharjah (Licence 2646813.01). Fixed-fee IFRS books, Corporate Tax & 5% VAT for SHAMS, SAIF, Hamriyah & Mainland.",
+    keywords:
+      "Corporate Tax Sharjah, SHAMS Accounting Firm, Sharjah Media City Tax Consultant, SAIF Zone Corporate Tax, Hamriyah Free Zone ISRS 4400 AUP, SRTIP Accounting Services",
+    h1: "Corporate Tax & Accounting Consultants in Sharjah & SHAMS",
+    eyebrow: "SHAMS Licence 2646813.01 · 3x Clutch 2026 UAE Leader · WhatsApp +971 52 922 6958",
+    summary:
+      "Sharjah Mainland LLCs and Free Zone entities in SHAMS (Sharjah Media City), SAIF Zone, Hamriyah Free Zone, and SRTIP must register for UAE Corporate Tax on EmaraTax, maintain 7-year IFRS books, and evaluate 0% QFZP, 0% Small Business Relief (up to AED 3M), or 9% Corporate Tax compliance. DiasUAE operates under SHAMS Licence 2646813.01 with fixed-fee unlimited-transaction packages from AED 4,000/year (+ 5% VAT).",
+    highlights: [
+      { label: "Compare Fixed-Fee Accounting Packages", href: "/pricing" },
+      { label: "2026 UAE Corporate Tax Calculator", href: "/uae-tax-planner" },
+      { label: "UAE 5% VAT Calculator", href: "/uae-vat-calculator" },
+      { label: "DIFC Tax Planning & 0% QFZP Compliance", href: "/tax-planning-difc" },
+    ],
+  },
+  {
+    path: "/dividends-audit",
+    title: "Dividends Audit Dubai & UAE (5-Day Turnaround) | DiasUAE",
+    description:
+      "Fast-track 5-day statutory dividends audit & distributable profit verification for Dubai, DIFC & Free Zone firms. Fixed-fee IFRS books from AED 4,000/yr.",
+    keywords:
+      "dividends audit dubai, interim and final dividends audit, DIFC statutory dividends audit, UAE mainland dividends audit, dividend distribution certification",
+    h1: "Dividends Audit Dubai: 5-Day Statutory IFRS Reports",
+    eyebrow: "Fast-Track 5-Business-Day Statutory Audit Turnaround",
+    summary:
+      "Fast-track 5-business-day statutory interim and final dividends audit, distributable profit verification, 10% statutory legal reserve checks under Federal Decree-Law No. 32 of 2021, and bank remittance audit certificates for Dubai Mainland, DIFC, DTEC, DMCC, and SHAMS companies.",
+    highlights: [
+      { label: "DIFC Tax Planning & 0% QFZP Compliance", href: "/tax-planning-difc" },
+      { label: "UAE Accounting Packages & Pricing", href: "/pricing" },
+      { label: "Contact DiasUAE Audit Desk", href: "/contact" },
+    ],
+  },
+  {
+    path: "/fta-deadlines",
+    title: "UAE FTA Tax Deadlines 2026–2027: Complete Calendar | DiasUAE",
+    description:
+      "Official 2026–2027 UAE FTA calendar: Dec 31 VAT refund cutoff, Mar 31 E-Invoicing ASP deadline, AED 10,000 waiver & Sep 30 Corporate Tax filing.",
+    keywords:
+      "UAE FTA tax deadlines 2026 2027, Dec 31 UAE VAT refund cutoff, Mar 31 UAE E-Invoicing ASP deadline, AED 10000 waiver 7 months, Sep 30 corporate tax filing UAE",
+    h1: "UAE FTA Tax Deadlines 2026–2027: Complete Calendar",
+    eyebrow: "EmaraTax Statutory Calendar · 2026–2027",
+    summary:
+      "Track every statutory UAE Federal Tax Authority (FTA) deadline for 2026–2027 including Corporate Tax registration, 9-month annual return filing (30 September for 31 December year-ends), quarterly 5% VAT Form 201 due dates, 7-month AED 10,000 late-registration penalty waiver windows, and 2027 Peppol E-Invoicing ASP milestones.",
+    highlights: [
+      { label: "2026 UAE Corporate Tax Calculator", href: "/uae-tax-planner" },
+      { label: "UAE 5% VAT Calculator", href: "/uae-vat-calculator" },
+      {
+        label: "UAE Tax Residency Certificate (TRC) 2026 Guide",
+        href: "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027",
+      },
+    ],
+  },
+  {
+    path: "/small-business-tax-relief",
+    title: "UAE Small Business Relief (0% Tax to 2029) | DiasUAE",
+    description:
+      "Check eligibility for 0% UAE Corporate Tax under Small Business Relief (AED 3M revenue cap extended to 2029). Fixed-fee filing & IFRS books by DiasUAE.",
+    keywords:
+      "Small Business Corporate Tax Relief Dubai, UAE small business relief 2029, 0% corporate tax UAE, Ministerial Decision 73 of 2023, EmaraTax SBR election",
+    h1: "0% UAE Small Business Relief (SBR) & Corporate Tax Filing",
+    eyebrow: "Article 21 UAE Corporate Tax Law · Extended Through 2029",
+    summary:
+      "Eligible UAE resident businesses with gross revenue of AED 3,000,000 or less in the current and prior tax periods can elect for 0% Small Business Relief on EmaraTax through 31 December 2029 while maintaining compliant IFRS books.",
+    highlights: [
+      { label: "Test Eligibility in the 2026 UAE Tax Calculator", href: "/uae-tax-planner" },
+      { label: "Business Starter Package (AED 4,000/yr)", href: "/pricing" },
+    ],
+  },
+  {
+    path: "/uae-tax-planner",
+    title: "UAE Corporate Tax Calculator 2026–2027 (9% & 0% SBR)",
+    description:
+      "Free 2026–2027 UAE Corporate Tax calculator: compare standard 9% CT above AED 375k, Small Business Relief (AED 3M cap) & 0% Free Zone QFZP.",
+    keywords:
+      "UAE Corporate Tax Calculator 2026, 5% UAE VAT Calculator, Free Zone QFZP Calculator, Small Business Relief AED 3M, DiasUAE",
+    h1: "Free 2026 UAE Corporate Tax, Small Business Relief & 5% VAT Calculator",
+    eyebrow: "Interactive EmaraTax Liability Estimator · 2026–2027",
+    summary:
+      "Calculate your exact 2026–2027 UAE Corporate Tax liability across Mainland LLCs (0% up to AED 375,000 and 9% above), Small Business Relief (0% up to AED 3,000,000 revenue through 2029), and Qualifying Free Zone Persons (0% QFZP) with instant 5% VAT threshold checks.",
+    highlights: [
+      { label: "UAE 5% VAT Calculator", href: "/uae-vat-calculator" },
+      { label: "Small Business Relief (0% SBR) Guide", href: "/small-business-tax-relief" },
+      { label: "Fixed-Fee Accounting Packages", href: "/pricing" },
+    ],
+  },
+  {
+    path: "/uae-vat-calculator",
+    title: "UAE 5% VAT Calculator (Inclusive & Exclusive AED) | DiasUAE",
+    description:
+      "Instant UAE 5% VAT calculator for Form 201 invoices, reverse charge & net/gross AED conversions by DiasUAE. Check AED 375,000 VAT thresholds.",
+    keywords:
+      "UAE VAT calculator, 5% VAT planner Dubai, FTA Form 201 calculator, VAT registration threshold UAE AED 375k",
+    h1: "Free UAE 5% VAT Calculator (Inclusive & Exclusive Form 201 Tool)",
+    eyebrow: "UAE Federal Decree-Law No. 8 of 2017 · Form 201 Ready",
+    summary:
+      "Instantly compute VAT-inclusive and VAT-exclusive AED invoice amounts at 5%, estimate quarterly Form 201 net payable or refundable VAT, verify Reverse Charge Mechanism (RCM) entries, and check mandatory AED 375,000 and voluntary AED 187,500 UAE VAT registration thresholds.",
+    highlights: [
+      { label: "UAE 5% VAT Compliance & Form 201 Service", href: "/services/vat-compliance" },
+      { label: "2026 UAE Corporate Tax Calculator", href: "/uae-tax-planner" },
+      { label: "Corporate Growth Plan (AED 6,000/yr)", href: "/pricing" },
+    ],
+  },
+  {
+    path: "/blog",
+    title: "UAE Corporate Tax, VAT & IFRS Insights | Dias Accounting",
+    description:
+      "Latest 2026 UAE Federal Tax Authority (FTA) briefings, 9% Corporate Tax guides, 5% VAT checklists, and IFRS accounting insights by Dias Accounting.",
+    keywords:
+      "UAE Corporate Tax Insights 2026, FTA Updates 2026, 9% Corporate Tax Guides, 5% VAT Audit Checklists, IFRS Accounting Insights Dubai",
+    h1: "UAE Corporate Tax, 5% VAT & IFRS Accounting Insights",
+    eyebrow: "Technical Briefings & EmaraTax Playbooks · DiasUAE",
+    summary:
+      "Practical UAE Corporate Tax, 5% VAT, 0% Free Zone QFZP, 2027 Peppol E-Invoicing, Tax Residency Certificate (TRC), and IFRS bookkeeping briefings published by DiasUAE (SHAMS Licence 2646813.01).",
+    isBlogIndex: true,
+    highlights: [],
+  },
+  {
+    path: "/about",
+    title: "About DiasUAE | SHAMS-Licensed Tax & Accounting Consultancy",
+    description:
+      "Dias Accounting and Tax Consulting LLC (SHAMS Licence 2646813.01), 3x Clutch 2026 UAE Leader led by Founder Glen Dias. Fixed-fee IFRS, VAT & Corporate Tax.",
+    keywords:
+      "Glen Dias tax advisor, Dias Accounting LLC, SHAMS licensed tax consultancy, UAE accounting consultant Dubai Sharjah",
+    h1: "Senior UAE Tax & Accounting Expertise, Without Agency Overhead.",
+    eyebrow: "Dias Accounting and Tax Consulting LLC · SHAMS Licence 2646813.01",
+    summary:
+      "Founded and led by Glen Dias, DiasUAE (Dias Accounting and Tax Consulting LLC) is a SHAMS-licensed UAE accounting and tax consultancy recognized as a 3x Clutch 2026 UAE Leader, serving Dubai Mainland, DIFC, DTEC, SHAMS, SAIF Zone, and UAE Free Zone companies on fixed-fee retainers.",
+    highlights: [
+      { label: "Verified Client Reviews & Clutch 2026 Awards", href: "/testimonials" },
+      { label: "Fixed-Fee UAE Accounting Packages", href: "/pricing" },
+      { label: "Contact Glen Dias", href: "/contact" },
+    ],
+  },
+  {
+    path: "/why-choose-us",
+    title: "Why Choose Dias Accounting | UAE Tax Consultancy Dubai",
+    description:
+      "Discover why UAE founders choose DiasUAE: SHAMS-licensed tax consultancy, fixed-fee IFRS accounting, EmaraTax compliance, and direct senior advisory.",
+    keywords:
+      "why dias accounting, shams licensed tax consultancy, uae accounting consultant glen dias, corporate tax advisory firm dubai",
+    h1: "Why Industry Leaders Choose Dias Accounting",
+    eyebrow: "3x Clutch 2026 UAE Leader · Fixed-Fee Unlimited Transactions",
+    summary:
+      "Direct senior UAE accounting and tax oversight, unlimited monthly transaction bookkeeping from AED 4,000/year (+ 5% VAT), proactive EmaraTax filing calendars, and rapid WhatsApp response across Dubai and Sharjah.",
+    highlights: [
+      { label: "Compare Fixed-Fee Plans", href: "/pricing" },
+      { label: "Explore All UAE Tax Services", href: "/services" },
+    ],
+  },
+  {
+    path: "/partners",
+    title: "UAE Business Setup Partners & Free Tax Calculator Widget | Dias Accounting",
+    description:
+      "Partner with DiasUAE across Dubai, DIFC, DTEC & SHAMS for company setup, PRO referrals, and our free embeddable 2026 UAE Corporate Tax & VAT Calculator.",
+    keywords:
+      "UAE company formation partners, Dubai business setup referral partners, embed UAE corporate tax calculator, PRO agency accounting partner UAE",
+    h1: "UAE Business Setup Partners & Free Tax Calculator Widget",
+    eyebrow: "UAE Corporate Service Provider & PRO Ecosystem",
+    summary:
+      "Partner with DiasUAE for Day-1 EmaraTax Corporate Tax registration, 5% VAT onboarding, and fixed-fee IFRS bookkeeping for newly incorporated Dubai Mainland, DIFC, DTEC, and SHAMS companies.",
+    highlights: [
+      { label: "UAE Company Setup With Tax Compliance", href: "/company-setup" },
+      { label: "2026 UAE Corporate Tax Calculator", href: "/uae-tax-planner" },
+    ],
+  },
+  {
+    path: "/testimonials",
+    title: "Verified Client Reviews & 3x Clutch 2026 Awards | DiasUAE",
+    description:
+      "Read verified Google reviews (4.2★) and 3x Clutch 2026 UAE Leader awards for DiasUAE — SHAMS-licensed accounting and tax consultants in Dubai & UAE.",
+    keywords:
+      "dias accounting reviews, diasuae google reviews, 3x clutch 2026 uae leader, uae accounting testimonials dubai sharjah",
+    h1: "Verified Client Reviews & 2026 Industry Recognition",
+    eyebrow: "3x Clutch 2026 UAE Leader · 4.2★ Verified Google Reviews",
+    summary:
+      "Explore verified client testimonials and independent 2026 Clutch UAE Leader awards across International Tax Law, Financial Risk Advisory, and Financial Forecast Consulting for DiasUAE (SHAMS Licence 2646813.01).",
+    highlights: [
+      { label: "About DiasUAE & Founder Glen Dias", href: "/about" },
+      { label: "Book Free Consultation", href: "/contact" },
+    ],
+  },
+  {
+    path: "/faqs",
+    title: "UAE Corporate Tax, VAT & Accounting FAQs | Dias UAE",
+    description:
+      "Clear answers to top UAE tax questions: 9% Corporate Tax, AED 3M Small Business Relief, 0% QFZP Free Zone rules, VAT 201 filing, and fixed-fee pricing.",
+    keywords:
+      "uae tax faqs, corporate tax questions dubai, small business relief faq, vat compliance answers",
+    h1: "UAE Accounting, 5% VAT & 9% Corporate Tax Frequently Asked Questions",
+    eyebrow: "UAE Federal Tax Authority (FTA) Compliance Q&A",
+    summary:
+      "Clear, authoritative answers covering UAE 9% Corporate Tax thresholds, 0% Small Business Relief through 2029, 0% Qualifying Free Zone Person rules, 5% VAT Form 201 compliance, statutory audits, and fixed-fee accounting packages.",
+    highlights: [
+      { label: "2026–2027 FTA Deadlines Calendar", href: "/fta-deadlines" },
+      { label: "2026 UAE Corporate Tax Calculator", href: "/uae-tax-planner" },
+    ],
+  },
+  {
+    path: "/company-setup",
+    title: "UAE Mainland & Free Zone Company Setup | Dias Accounting",
+    description:
+      "Launch your SHAMS Free Zone, IFZA, DMCC, or Dubai Mainland LLC with Day-1 EmaraTax Corporate Tax & 5% VAT setup. Fixed accounting from AED 4,000/yr.",
+    keywords:
+      "UAE Company Setup, SHAMS free zone formation, Dubai Mainland DET license, 0% QFZP structuring, EmaraTax registration",
+    h1: "UAE Company Setup (SHAMS, IFZA, DIFC & Dubai Mainland) With Tax Compliance",
+    eyebrow: "Tax-First UAE Entity Formation & Day-1 EmaraTax Onboarding",
+    summary:
+      "Structure your UAE Mainland LLC or Free Zone company in SHAMS, IFZA, DMCC, DTEC, or DIFC with Day-1 Corporate Tax registration, 0% QFZP vs. 9% tax modeling, corporate bank readiness, and fixed-fee IFRS accounting from AED 4,000/year (+ 5% VAT).",
+    highlights: [
+      { label: "Sharjah & SHAMS Corporate Tax & Accounting", href: "/corporate-tax-sharjah-shams" },
+      { label: "DIFC Tax Planning & Compliance", href: "/tax-planning-difc" },
+    ],
+  },
+  {
+    path: "/services",
+    title: "UAE Accounting, Corporate Tax & DIFC Services | DiasUAE",
+    description:
+      "Fixed-fee UAE accounting, 9% Corporate Tax, 5% VAT, DIFC 0% QFZP & 5-day dividend audits. Unlimited transactions from AED 4,000/yr (+5% VAT). WhatsApp Glen.",
+    keywords:
+      "Corporate Tax UAE, VAT compliance Dubai, IFRS bookkeeping UAE, DIFC tax compliance, dividend audit Dubai, unlimited transactions accounting UAE",
+    h1: "UAE Accounting, Corporate Tax & DIFC Services",
+    eyebrow: "SHAMS-Licensed Practice · Dubai, Sharjah & UAE Free Zones",
+    summary:
+      "Comprehensive fixed-fee UAE accounting and tax services: monthly IFRS bookkeeping with unlimited transactions, 9% Corporate Tax registration and EmaraTax filing, 5% VAT Form 201 returns, 2027 Peppol E-Invoicing readiness, DIFC & Sharjah Free Zone 0% QFZP advisory, and 5-day statutory dividend audits.",
+    highlights: [
+      { label: "Corporate Tax Advisory", href: "/services/corporate-tax-advisory" },
+      { label: "UAE 5% VAT Compliance", href: "/services/vat-compliance" },
+      { label: "Monthly IFRS Bookkeeping", href: "/services/accounting-bookkeeping" },
+      { label: "DIFC Tax Planning", href: "/tax-planning-difc" },
+      { label: "Corporate Tax & Accounting in Sharjah & SHAMS", href: "/corporate-tax-sharjah-shams" },
+      { label: "5-Day Statutory Dividends Audit", href: "/dividends-audit" },
+    ],
+  },
+  {
+    path: "/contact",
+    title: "Contact Dias Accounting | Book Free UAE Tax Consultation",
+    description:
+      "Schedule a free consultation with Glen Dias, Founder of DiasUAE. SHAMS-licensed Dubai & Sharjah desk for UAE Corporate Tax, 5% VAT & IFRS bookkeeping.",
+    keywords:
+      "contact tax consultant dubai, book tax consultation uae, uae accounting consultant phone number, dias accounting office",
+    h1: "Book Your Free Consultation",
+    eyebrow: "Direct Advisory Desk · WhatsApp +971 52 922 6958 · Sharjah & Dubai",
+    summary:
+      "Speak directly with Glen Dias, Founder of DiasUAE (Dias Accounting and Tax Consulting LLC, SHAMS Licence 2646813.01), for a free 15-minute UAE Corporate Tax, 5% VAT, 0% QFZP, or IFRS bookkeeping review.",
+    highlights: [
+      { label: "View Fixed-Fee Pricing Packages", href: "/pricing" },
+      { label: "Estimate Tax on 2026 UAE Calculator", href: "/uae-tax-planner" },
+    ],
+  },
+  {
+    path: "/privacy-policy",
+    title: "Privacy Policy & UAE PDPL Compliance | Dias Accounting",
+    description:
+      "Privacy Policy and UAE Federal Decree-Law No. 45 Personal Data Protection (PDPL) commitments for Dias Accounting & Tax Consulting LLC in Sharjah & Dubai.",
+    keywords:
+      "Dias Accounting privacy policy, UAE PDPL compliance, client confidentiality tax advisory",
+    robots: "noindex, follow",
+    h1: "Privacy Policy & Data Protection",
+    eyebrow: "UAE Federal Decree-Law No. 45 (PDPL) Governance",
+    summary:
+      "Data confidentiality, client financial record protection, and UAE Personal Data Protection Law (PDPL) policies for Dias Accounting and Tax Consulting LLC (SHAMS Licence 2646813.01).",
+    highlights: [
+      { label: "Return to DiasUAE Homepage", href: "/" },
+      { label: "About DiasUAE", href: "/about" },
+    ],
+  },
+  {
+    path: "/terms",
+    title: "Terms of Service & Engagement | Dias Accounting UAE",
+    description:
+      "Standard Terms of Service, professional engagement scope, confidentiality, and UAE tax compliance policies for Dias Accounting & Tax Consulting LLC.",
+    keywords:
+      "Dias Accounting terms of service, UAE tax engagement terms, UAE-Licensed Accounting & Tax Consultancy compliance",
+    h1: "Terms of Service & Engagement",
+    eyebrow: "Professional Engagement Scope · Dias Accounting and Tax Consulting LLC",
+    summary:
+      "Standard terms of service, fixed-fee engagement scope, client responsibilities, and confidentiality terms for accounting, VAT, and Corporate Tax advisory provided by DiasUAE (SHAMS Licence 2646813.01).",
+    highlights: [
+      { label: "Compare Fixed-Fee Packages", href: "/pricing" },
+      { label: "Contact DiasUAE", href: "/contact" },
+    ],
+  },
+  // Service detail routes (/services/:id)
+  {
+    path: "/services/corporate-tax-advisory",
+    title: "Corporate Tax Filing UAE | Tax Advisory Dubai | Dias UAE",
+    description:
+      "9% UAE Corporate Tax registration, 0% Small Business Relief, EmaraTax filing & AED 10,000 penalty waiver support in Dubai & SHAMS. Fixed-fee packages.",
+    keywords:
+      "corporate tax filing uae, tax advisory services in dubai, corporate tax return emaratax, small business relief 0%",
+    h1: "9% UAE Corporate Tax Advisory, Registration & EmaraTax Filing",
+    eyebrow: "UAE-Licensed Practice · Federal Decree-Law No. 47 of 2022",
+    summary:
+      "End-to-end UAE Corporate Tax registration on EmaraTax, 0% Small Business Relief elections, 0% Free Zone QFZP compliance, taxable income schedules, and annual Corporate Tax return filing across Dubai and Sharjah.",
+    highlights: [
+      { label: "2026 UAE Corporate Tax Calculator", href: "/uae-tax-planner" },
+      { label: "Fixed-Fee Packages From AED 4,000/yr", href: "/pricing" },
+    ],
+  },
+  {
+    path: "/services/vat-compliance",
+    title: "UAE 5% VAT Compliance, Form 201 & E-Invoicing | DiasUAE",
+    description:
+      "UAE-licensed 5% VAT registration, quarterly Form 201 returns, Dec 31 refund claims & 2027 Peppol E-Invoicing readiness. Fixed plans from AED 6,000/yr.",
+    keywords:
+      "uae 5% vat compliance, vat form 201 filing dubai, uae 2027 peppol e-invoicing readiness, vat registration threshold aed 375000",
+    h1: "UAE 5% VAT Compliance, Form 201 & 2027 E-Invoicing",
+    eyebrow: "UAE-Licensed Practice · Federal Decree-Law No. 8 of 2017",
+    summary:
+      "5% UAE VAT TRN registration, quarterly Form 201 return filing, input tax recovery reviews, Reverse Charge Mechanism verification, VAT refund applications, and 2027 Peppol E-Invoicing readiness.",
+    highlights: [
+      { label: "Free UAE 5% VAT Calculator", href: "/uae-vat-calculator" },
+      { label: "Corporate Growth Plan (AED 6,000/yr)", href: "/pricing" },
+    ],
+  },
+  {
+    path: "/services/accounting-bookkeeping",
+    title: "Accounting Services UAE | Bookkeeping Dubai | Dias UAE",
+    description:
+      "IFRS-compliant accounting services in the UAE. Dedicated senior accountants, monthly P&L reporting, bank reconciliations & software setup. Request a quote!",
+    keywords:
+      "accounting services uae, accounting consulting dubai, bookkeeping dubai, outsourced accounting uae, ifrs bookkeeping",
+    h1: "Monthly IFRS Accounting & Bookkeeping Services in Dubai & UAE",
+    eyebrow: "Unlimited Monthly Transactions · Zoho Books, Wafeq, Xero & QuickBooks",
+    summary:
+      "Fixed-fee monthly IFRS bookkeeping with unlimited transactions, bank and WPS payroll reconciliations, Profit & Loss and Balance Sheet reporting, and audit-ready 7-year digital record keeping from AED 4,000/year (+ 5% VAT).",
+    highlights: [
+      { label: "Compare Fixed-Fee Plans", href: "/pricing" },
+      {
+        label: "Zoho Books vs Wafeq vs Xero UAE Guide",
+        href: "/blog/zoho-books-vs-wafeq-vs-xero-uae-2026-e-invoicing-comparison",
+      },
+    ],
+  },
+  {
+    path: "/services/auditing-assurance",
+    title: "UAE Statutory Auditing & Assurance | Dias Accounting",
+    description:
+      "Approved statutory audit coordination for Dubai Mainland and Free Zones (DIFC, DMCC, SHAMS, IFZA, DTEC), QFZP 0% verification, and IFRS compliance.",
+    keywords: "uae statutory audit, free zone audit dubai, qfzp audit readiness, ifrs financial statements",
+    h1: "Audit Readiness and Advisory",
+    eyebrow: "IFRS Audit Preparation · Dubai Mainland, DIFC, DMCC & SHAMS",
+    summary:
+      "Complete IFRS financial statement preparation, audit file compilation, Free Zone QFZP statutory audit readiness, and auditor coordination for Dubai Mainland and UAE Free Zone companies.",
+    highlights: [
+      { label: "5-Day Statutory Dividends Audit", href: "/dividends-audit" },
+      { label: "DIFC Tax Planning & Compliance", href: "/tax-planning-difc" },
+    ],
+  },
+  {
+    path: "/services/aml-goaml-compliance",
+    title: "UAE AML & goAML Compliance Advisory | Dias Accounting",
+    description:
+      "UAE FIU goAML registration, KYC/CDD frameworks, and annual AML risk assessments for DNFBPs, real estate brokerages, and corporate service providers.",
+    keywords: "uae aml compliance, goaml registration dubai, dnfbp aml advisory uae",
+    h1: "AML & goAML Compliance",
+    eyebrow: "UAE FIU & Ministry of Economy DNFBP Compliance",
+    summary:
+      "goAML portal registration, KYC/CDD customer onboarding controls, risk assessment frameworks, and ongoing compliance reviews for UAE Designated Non-Financial Businesses and Professions (DNFBPs).",
+    highlights: [
+      { label: "Explore All UAE Services", href: "/services" },
+      { label: "Book Free Consultation", href: "/contact" },
+    ],
+  },
+  {
+    path: "/services/backlog-accounting",
+    title: "Backlog Accounting Cleanup Dubai | Dias Accounting",
+    description:
+      "Fast multi-year backlog accounting and ledger reconstruction in Dubai & UAE. Clean IFRS financial statements for overdue Corporate Tax & VAT filings.",
+    keywords: "backlog accounting dubai, catch up bookkeeping uae, overdue corporate tax filing uae",
+    h1: "Backlog Accounting & Cleanup",
+    eyebrow: "5–7 Day Historical Ledger Reconstruction",
+    summary:
+      "Rapid multi-year backlog accounting cleanup and IFRS trial balance reconstruction to bring overdue UAE Corporate Tax and 5% VAT filings fully compliant on EmaraTax.",
+    highlights: [
+      { label: "Compare Fixed-Fee Plans", href: "/pricing" },
+      { label: "2026–2027 FTA Deadlines", href: "/fta-deadlines" },
+    ],
+  },
+  {
+    path: "/services/transfer-pricing",
+    title: "UAE Transfer Pricing Advisory & Filing | Dias Accounting",
+    description:
+      "UAE Transfer Pricing Local File, Master File, OECD benchmarking, Connected Persons reviews, and EmaraTax TP Disclosure Forms under Decree-Law No. 47.",
+    keywords: "uae transfer pricing, connected persons uae corporate tax, local file master file dubai",
+    h1: "Transfer Pricing Services & Documentation (Dubai & UAE)",
+    eyebrow: "Articles 34–36 UAE Corporate Tax Law · OECD Arm's Length Standards",
+    summary:
+      "UAE Transfer Pricing benchmarking, Related Party and Connected Persons fair-market-value documentation, EmaraTax Transfer Pricing Disclosure Forms, and Local/Master File preparation.",
+    highlights: [
+      { label: "DIFC Tax Planning & Compliance", href: "/tax-planning-difc" },
+      { label: "Enterprise & CFO Package", href: "/pricing" },
+    ],
+  },
+  {
+    path: "/services/business-incorporation",
+    title: "UAE Business Incorporation & Setup | Dias Accounting",
+    description:
+      "100% foreign ownership company formation in Dubai Mainland (DET) and UAE Free Zones (SHAMS, DMCC, IFZA, DTEC) with Day-1 Corporate Tax registration.",
+    keywords:
+      "business incorporation services uae, company setup dubai, free zone company formation, shams company setup",
+    h1: "Business Setup & Licensing (Commercial & Professional)",
+    eyebrow: "Dubai Mainland (DET), SHAMS, IFZA, DMCC & DIFC",
+    summary:
+      "End-to-end UAE company formation with Day-1 EmaraTax Corporate Tax registration, trade licence selection, bank account readiness, and ongoing fixed-fee IFRS accounting.",
+    highlights: [
+      { label: "UAE Company Setup Guide", href: "/company-setup" },
+      { label: "Sharjah & SHAMS Tax Desk", href: "/corporate-tax-sharjah-shams" },
+    ],
+  },
+  {
+    path: "/services/cfo-advisory",
+    title: "Outsourced CFO Advisory Dubai & UAE | Dias Accounting",
+    description:
+      "Fractional CFO advisory for UAE SMEs and corporate groups: cash flow forecasting, board reporting, QFZP tax governance, and audit-ready financials.",
+    keywords: "outsourced cfo dubai, fractional cfo uae, cash flow forecasting uae",
+    h1: "Outsourced CFO & Advisory",
+    eyebrow: "3x Clutch 2026 UAE Leader · Financial Forecast & Risk Advisory",
+    summary:
+      "Senior fractional CFO oversight for UAE SMEs and holding structures: 12-month cash flow models, management KPI packs, board reporting, 0% QFZP governance, and audit readiness inside fixed-fee annual plans.",
+    highlights: [
+      { label: "Enterprise & CFO Plan (AED 10,000/yr)", href: "/pricing" },
+      { label: "Contact Glen Dias", href: "/contact" },
+    ],
+  },
+];
+
+function escapeHtmlAttr(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function escapeHtmlText(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function escapeXml(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function serializeJsonLd(data) {
+  return JSON.stringify(data)
+    .replace(/</g, "\\u003c")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
+function fitMetaDescription(raw, fallbackTitle = "DiasUAE UAE Accounting & Tax Consultancy") {
+  let text = scrubComplianceCopy(String(raw || ""))
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!text) {
+    text = `${fallbackTitle} — Fixed-fee UAE IFRS bookkeeping, 5% VAT & 9% Corporate Tax compliance by DiasUAE (SHAMS Licence 2646813.01).`;
+  }
+  if (text.length < 120) {
+    const suffix =
+      " Fixed-fee IFRS accounting with unlimited transactions from AED 4,000/yr (+5% VAT) by DiasUAE.";
+    text = `${text.replace(/[.!?]+$/, "")}.${suffix}`;
+  }
+  if (text.length > 158) {
+    const sliced = text.slice(0, 155);
+    const lastSpace = sliced.lastIndexOf(" ");
+    text = `${(lastSpace > 115 ? sliced.slice(0, lastSpace) : sliced).replace(/[.,;:!?\-–—]+$/, "")}...`;
+  }
+  return text;
+}
+
+function toCanonicalUrl(routePath) {
+  const cleaned = String(routePath || "/").trim().replace(/\/+$/, "");
+  if (!cleaned || cleaned === "/") return `${SITE_URL}/`;
+  return `${SITE_URL}${cleaned.startsWith("/") ? cleaned : `/${cleaned}`}`;
+}
+
+function parseIsoDate(raw) {
+  if (!raw || typeof raw !== "string") return undefined;
+  const trimmed = raw.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed;
+  if (/^\d{4}-\d{2}-\d{2}T/.test(trimmed)) return trimmed.slice(0, 10);
+  const parsed = Date.parse(trimmed);
+  if (Number.isNaN(parsed)) return undefined;
+  return new Date(parsed).toISOString().slice(0, 10);
+}
+
+function formatReadableDate(iso) {
+  const parsed = Date.parse(iso || "");
+  if (Number.isNaN(parsed)) return "2026";
+  return new Date(parsed).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+function replaceMetaByName(html, name, value) {
+  const escaped = escapeHtmlAttr(value);
+  const regex = new RegExp(`<meta\\s+name="${name}"\\s+content="[^"]*"\\s*/?>`, "gi");
+  if (regex.test(html)) {
+    let replacedFirst = false;
+    return html.replace(regex, () => {
+      if (replacedFirst) return "";
+      replacedFirst = true;
+      return `<meta name="${name}" content="${escaped}" />`;
+    });
+  }
+  return html.replace(
+    "</head>",
+    () => `    <meta name="${name}" content="${escaped}" />\n  </head>`
+  );
+}
+
+function replaceMetaByProperty(html, property, value) {
+  const escaped = escapeHtmlAttr(value);
+  const regex = new RegExp(`<meta\\s+property="${property}"\\s+content="[^"]*"\\s*/?>`, "gi");
+  if (regex.test(html)) {
+    let replacedFirst = false;
+    return html.replace(regex, () => {
+      if (replacedFirst) return "";
+      replacedFirst = true;
+      return `<meta property="${property}" content="${escaped}" />`;
+    });
+  }
+  return html.replace(
+    "</head>",
+    () => `    <meta property="${property}" content="${escaped}" />\n  </head>`
+  );
+}
+
+function buildStaticShellHtml({ eyebrow, h1, summary, bodyHtml = "", highlights = [], postMeta = null }) {
+  const navLinks = [
+    ["Home", "/"],
+    ["Services", "/services"],
+    ["Pricing", "/pricing"],
+    ["DIFC Tax", "/tax-planning-difc"],
+    ["Sharjah & SHAMS Tax", "/corporate-tax-sharjah-shams"],
+    ["Dividends Audit", "/dividends-audit"],
+    ["Tax Calculator", "/uae-tax-planner"],
+    ["Insights", "/blog"],
+    ["Contact", "/contact"],
+  ]
+    .map(
+      ([label, href]) =>
+        `<a href="${escapeHtmlAttr(href)}" style="color:#070d19;text-decoration:none;font-size:0.875rem;font-weight:600;">${escapeHtmlText(label)}</a>`
+    )
+    .join(" ");
+
+  const metaLine = postMeta
+    ? `<p style="font-size:0.875rem;color:#475569;margin:0 0 1.25rem 0;">By <strong style="color:#070d19;">Glen Dias</strong> &middot; <time datetime="${escapeHtmlAttr(postMeta.publishedIso)}">${escapeHtmlText(postMeta.publishedDate)}</time> &middot; ${escapeHtmlText(postMeta.category)}</p>`
+    : "";
+
+  const featuredImg = postMeta?.featuredImage
+    ? `<figure style="margin:0 0 1.75rem 0;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;"><img src="${escapeHtmlAttr(postMeta.featuredImage)}" alt="${escapeHtmlAttr(h1)}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;display:block;" /></figure>`
+    : "";
+
+  const highlightsHtml =
+    highlights.length > 0
+      ? `<section aria-label="Key UAE Accounting and Tax Resources" style="margin-top:2rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.125rem;font-weight:700;color:#070d19;margin:0 0 0.75rem 0;">Explore Related UAE Tax &amp; Accounting Resources</h2><ul style="margin:0;padding-left:1.25rem;line-height:1.8;">${highlights
+          .map(
+            (item) =>
+              `<li><a href="${escapeHtmlAttr(item.href)}" style="color:#1b4332;font-weight:600;text-decoration:underline;">${escapeHtmlText(item.label)}</a></li>`
+          )
+          .join("")}</ul></section>`
+      : "";
+
+  return [
+    `<div style="min-height:100vh;display:flex;flex-direction:column;background:#ffffff;color:#070d19;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;">`,
+    `<header style="border-bottom:1px solid #e2e8f0;background:#ffffff;padding:1rem 1.5rem;">`,
+    `<div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">`,
+    `<a href="/" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.125rem;font-weight:800;color:#070d19;text-decoration:none;">DiasUAE <span style="color:#856422;font-size:0.75rem;font-weight:700;">SHAMS Licence 2646813.01</span></a>`,
+    `<nav aria-label="Primary Navigation" style="display:flex;flex-wrap:wrap;gap:1rem;">${navLinks}</nav>`,
+    `</div>`,
+    `</header>`,
+    `<main id="main-content" style="flex:1;max-width:960px;width:100%;margin:0 auto;padding:3rem 1.5rem;box-sizing:border-box;">`,
+    eyebrow
+      ? `<p style="font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#856422;margin:0 0 0.75rem 0;">${escapeHtmlText(eyebrow)}</p>`
+      : "",
+    `<h1 style="font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(1.85rem,4vw,2.75rem);font-weight:800;color:#070d19;letter-spacing:-0.02em;line-height:1.15;margin:0 0 1rem 0;">${escapeHtmlText(h1)}</h1>`,
+    metaLine,
+    `<p style="font-size:1.05rem;color:#475569;line-height:1.7;margin:0 0 1.5rem 0;">${escapeHtmlText(summary)}</p>`,
+    featuredImg,
+    bodyHtml ? `<article style="color:#334155;line-height:1.75;font-size:1rem;">${bodyHtml}</article>` : "",
+    highlightsHtml,
+    `</main>`,
+    `<footer style="border-top:1px solid #e2e8f0;background:#f8fafc;padding:2rem 1.5rem;font-size:0.875rem;color:#475569;">`,
+    `<div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;">`,
+    `<div><strong style="color:#070d19;">Dias Accounting and Tax Consulting LLC (DiasUAE)</strong> &middot; SHAMS Licence 2646813.01 &middot; 3x Clutch 2026 UAE Leader &middot; WhatsApp +971 52 922 6958</div>`,
+    `<div style="display:flex;flex-wrap:wrap;gap:1rem;">`,
+    `<a href="/corporate-tax-sharjah-shams" style="color:#1b4332;font-weight:600;text-decoration:none;">Corporate Tax &amp; Accounting in Sharjah &amp; SHAMS</a>`,
+    `<a href="/tax-planning-difc" style="color:#1b4332;font-weight:600;text-decoration:none;">DIFC Tax Planning</a>`,
+    `<a href="/pricing" style="color:#1b4332;font-weight:600;text-decoration:none;">Fixed-Fee Pricing</a>`,
+    `<a href="/privacy-policy" style="color:#475569;text-decoration:none;">Privacy Policy</a>`,
+    `</div>`,
+    `</div>`,
+    `</footer>`,
+    `</div>`,
+  ].join("");
+}
+
+function buildRouteDocument(template, routeMeta, staticInnerHtml, hydrationScript = "") {
+  let doc = template;
+
+  doc = doc.replace(
+    /<title>[\s\S]*?<\/title>/i,
+    () => `<title>${escapeHtmlText(routeMeta.title)}</title>`
+  );
+  doc = replaceMetaByName(doc, "title", routeMeta.title);
+  doc = replaceMetaByName(doc, "description", routeMeta.description);
+  doc = replaceMetaByName(doc, "keywords", routeMeta.keywords);
+  doc = replaceMetaByName(doc, "robots", routeMeta.robots || DEFAULT_ROBOTS);
+
+  const escapedCanonical = escapeHtmlAttr(routeMeta.canonicalUrl);
+  doc = doc.replace(
+    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+    () => `<link rel="canonical" href="${escapedCanonical}" />`
+  );
+  doc = doc.replace(
+    /<link\s+rel="alternate"\s+hreflang="en"\s+href="[^"]*"\s*\/?>/i,
+    () => `<link rel="alternate" hreflang="en" href="${escapedCanonical}" />`
+  );
+  doc = doc.replace(
+    /<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/?>/i,
+    () => `<link rel="alternate" hreflang="x-default" href="${escapedCanonical}" />`
+  );
+
+  const ogImage = routeMeta.ogImage || DEFAULT_OG_IMAGE;
+  doc = replaceMetaByProperty(doc, "og:type", routeMeta.ogType || "website");
+  doc = replaceMetaByProperty(doc, "og:url", routeMeta.canonicalUrl);
+  doc = replaceMetaByProperty(doc, "og:title", routeMeta.title);
+  doc = replaceMetaByProperty(doc, "og:description", routeMeta.description);
+  doc = replaceMetaByProperty(doc, "og:image", ogImage);
+  doc = replaceMetaByProperty(doc, "og:image:secure_url", ogImage);
+  doc = replaceMetaByProperty(doc, "og:image:alt", routeMeta.ogImageAlt || routeMeta.title);
+
+  doc = replaceMetaByName(doc, "twitter:url", routeMeta.canonicalUrl);
+  doc = replaceMetaByName(doc, "twitter:title", routeMeta.title);
+  doc = replaceMetaByName(doc, "twitter:description", routeMeta.description);
+  doc = replaceMetaByName(doc, "twitter:image", ogImage);
+  doc = replaceMetaByName(doc, "twitter:image:alt", routeMeta.ogImageAlt || routeMeta.title);
+
+  if (routeMeta.ogType === "article") {
+    const articleTags = [
+      routeMeta.publishedTime
+        ? `    <meta property="article:published_time" content="${escapeHtmlAttr(routeMeta.publishedTime)}" />`
+        : "",
+      routeMeta.modifiedTime
+        ? `    <meta property="article:modified_time" content="${escapeHtmlAttr(routeMeta.modifiedTime)}" />`
+        : "",
+      routeMeta.authorName
+        ? `    <meta property="article:author" content="${escapeHtmlAttr(routeMeta.authorName)}" />`
+        : "",
+      routeMeta.articleSection
+        ? `    <meta property="article:section" content="${escapeHtmlAttr(routeMeta.articleSection)}" />`
+        : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+    if (articleTags) {
+      doc = doc.replace("</head>", () => `${articleTags}\n  </head>`);
+    }
+  }
+
+  if (!routeMeta.keepHomepageFaq) {
+    doc = doc.replace(
+      /\s*<!--\s*JSON-LD Structured Data:\s*Homepage FAQPage[\s\S]*?-->\s*<script\s+type="application\/ld\+json"\s+id="homepage-faq-jsonld">[\s\S]*?<\/script>/i,
+      ""
+    );
+    doc = doc.replace(
+      /\s*<script\s+type="application\/ld\+json"\s+id="homepage-faq-jsonld">[\s\S]*?<\/script>/i,
+      ""
+    );
+  }
+
+  if (Array.isArray(routeMeta.jsonLdScripts) && routeMeta.jsonLdScripts.length > 0) {
+    const blocks = routeMeta.jsonLdScripts
+      .map(
+        (item) =>
+          `    <script type="application/ld+json" id="${escapeHtmlAttr(item.id)}">${serializeJsonLd(item.data)}</script>`
+      )
+      .join("\n");
+    doc = doc.replace("</head>", () => `${blocks}\n  </head>`);
+  }
+
+  const rootDivPattern = /<div\s+id="root"[^>]*>[\s\S]*?<\/div>(?=\s*(?:<script\b|<\/body>))/i;
+  if (!rootDivPattern.test(doc)) {
+    throw new Error(`Could not locate <div id="root"> in dist/index.html for ${routeMeta.path}`);
+  }
+
+  doc = doc.replace(
+    rootDivPattern,
+    () => `<div id="root">${staticInnerHtml}</div>${hydrationScript}`
+  );
+
+  return doc;
+}
+
+function buildBreadcrumbJsonLd(items, id) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": id,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: toCanonicalUrl(item.path),
+    })),
+  };
+}
+
+function inferPrimaryCategory(labels, title) {
+  if (Array.isArray(labels) && labels.length > 0) {
+    const preferred = labels.find(
+      (c) => !/^diasuae$/i.test(c) && !/^dias accounting$/i.test(c)
+    );
+    if (preferred) return preferred;
+    return labels[0];
+  }
+  const lower = String(title || "").toLowerCase();
+  if (lower.includes("vat") || lower.includes("e-invoic")) return "VAT Compliance";
+  if (lower.includes("dividend") || lower.includes("audit")) return "Dividends & Audit";
+  if (lower.includes("difc") || lower.includes("free zone") || lower.includes("shams")) {
+    return "Free Zone & DIFC";
+  }
+  return "UAE Corporate Tax";
+}
+
+async function loadUnifiedBlogPosts() {
+  const snapshotPath = path.join(PUBLIC_DIR, "blogger-posts.json");
+  let posts = [];
+  try {
+    posts = await syncBloggerToPublicJson({
+      outputPath: snapshotPath,
+      allowOfflineFallback: true,
+    });
+  } catch (err) {
+    console.warn(
+      `[Static SEO] Blogger sync unavailable (${err instanceof Error ? err.message : String(err)}). Using cached/fallback posts.`
+    );
+    if (fs.existsSync(snapshotPath)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(snapshotPath, "utf-8"));
+        if (Array.isArray(parsed)) posts = parsed;
+      } catch {
+        posts = [];
+      }
+    }
+  }
+
+  const bySlug = new Map();
+  for (const raw of posts) {
+    const slug = String(raw?.slug || "").trim().toLowerCase();
+    if (!slug || slug.startsWith("draft-") || EXCLUDED_REDIRECTED_SLUGS.has(slug)) {
+      continue;
+    }
+    if (!bySlug.has(slug)) {
+      bySlug.set(slug, {
+        ...raw,
+        slug,
+        title: scrubComplianceCopy(raw.title || ""),
+        excerpt: scrubComplianceCopy(raw.excerpt || ""),
+        image: raw.image ? optimizeBloggerImageUrl(raw.image) : null,
+        contentHtml: sanitizeBloggerHtml(raw.contentHtml || ""),
+      });
+    }
+  }
+
+  if (!bySlug.has(FALLBACK_TOP_TAX_POST.slug)) {
+    bySlug.set(FALLBACK_TOP_TAX_POST.slug, FALLBACK_TOP_TAX_POST);
+  }
+
+  const unified = Array.from(bySlug.values()).sort((a, b) => {
+    const diff = (Date.parse(b.published || "") || 0) - (Date.parse(a.published || "") || 0);
+    if (diff !== 0) return diff;
+    return a.slug.localeCompare(b.slug);
+  });
+
+  if (fs.existsSync(snapshotPath)) {
+    fs.copyFileSync(snapshotPath, path.join(DIST_DIR, "blogger-posts.json"));
+  }
+
+  const previews = unified.slice(0, 6).map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    publishedIso: post.published || "",
+    publishedDate: formatReadableDate(post.published),
+    primaryCategory: inferPrimaryCategory(post.labels, post.title),
+    summary: post.excerpt || "",
+    ...(post.image ? { featuredImage: post.image } : {}),
+  }));
+  const previewsJson = `${JSON.stringify(previews, null, 2)}\n`;
+  fs.writeFileSync(path.join(PUBLIC_DIR, "blogger-previews.json"), previewsJson, "utf-8");
+  fs.writeFileSync(path.join(DIST_DIR, "blogger-previews.json"), previewsJson, "utf-8");
+
+  return unified;
+}
+
+function writeSitemap(allRoutes, postByRoute) {
+  const seen = new Set();
+  const entries = [];
+
+  for (const route of allRoutes) {
+    const cleanPath = route === "/" ? "/" : `/${route.replace(/^\/+/, "").replace(/\/+$/, "")}`;
+    if (cleanPath === "/privacy-policy") continue;
+    if (/^\/blog\/draft-/i.test(cleanPath)) continue;
+    const maybeSlug = cleanPath.startsWith("/blog/") ? cleanPath.slice(6).toLowerCase() : "";
+    if (maybeSlug && EXCLUDED_REDIRECTED_SLUGS.has(maybeSlug)) continue;
+
+    const loc = toCanonicalUrl(cleanPath);
+    if (seen.has(loc)) continue;
+    seen.add(loc);
+    entries.push({ loc, lastmod: postByRoute.get(cleanPath) });
+  }
+
+  const xmlItems = entries
+    .map((item) => {
+      const lastmodLine = item.lastmod ? `\n    <lastmod>${item.lastmod}</lastmod>` : "";
+      return `  <url>\n    <loc>${escapeXml(item.loc)}</loc>${lastmodLine}\n  </url>`;
+    })
+    .join("\n");
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${xmlItems}\n</urlset>\n`;
+  fs.writeFileSync(path.join(DIST_DIR, "sitemap.xml"), xml, "utf-8");
+  fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap.xml"), xml, "utf-8");
+  return entries.length;
+}
+
+function assertSingleH1InsideMain(html, routePath) {
+  const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+  if (!mainMatch) {
+    throw new Error(`[Static SEO] Missing <main> landmark in generated HTML for ${routePath}`);
+  }
+  const allH1s = html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi) || [];
+  const mainH1s = mainMatch[1].match(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi) || [];
+  if (allH1s.length !== 1 || mainH1s.length !== 1) {
+    throw new Error(
+      `[Static SEO] Expected exactly 1 <h1> inside <main> for ${routePath}, found total=${allH1s.length}, inMain=${mainH1s.length}`
+    );
+  }
+}
+
+async function run() {
+  const templatePath = path.join(DIST_DIR, "index.html");
+  if (!fs.existsSync(templatePath)) {
+    throw new Error("dist/index.html not found. Run `vite build` first.");
+  }
+
+  const template = fs.readFileSync(templatePath, "utf-8");
+  const blogPosts = await loadUnifiedBlogPosts();
+  const postByRoute = new Map();
+  const generatedRoutes = [];
+
+  // 1. Pre-render all static routes
+  for (const route of STATIC_ROUTES) {
+    const canonicalUrl = toCanonicalUrl(route.path);
+    const description = fitMetaDescription(route.description, route.title);
+    const highlights = route.isBlogIndex
+      ? blogPosts.slice(0, 15).map((p) => ({ label: p.title, href: `/blog/${p.slug}` }))
+      : route.highlights || [];
+
+    const staticInnerHtml = buildStaticShellHtml({
+      eyebrow: route.eyebrow,
+      h1: route.h1,
+      summary: route.summary,
+      highlights,
+    });
+
+    const jsonLdScripts = [];
+    if (route.path !== "/") {
+      jsonLdScripts.push({
+        id: "page-breadcrumb-jsonld",
+        data: buildBreadcrumbJsonLd(
+          [
+            { name: "Home", path: "/" },
+            { name: route.h1, path: route.path },
+          ],
+          `${canonicalUrl}#breadcrumb`
+        ),
+      });
+    }
+
+    let hydrationScript = "";
+    if (route.path === "/") {
+      const previews = blogPosts.slice(0, 3).map((p) => ({
+        slug: p.slug,
+        title: p.title,
+        publishedIso: p.published || "",
+        publishedDate: formatReadableDate(p.published),
+        primaryCategory: inferPrimaryCategory(p.labels, p.title),
+        summary: p.excerpt || "",
+        ...(p.image ? { featuredImage: p.image } : {}),
+      }));
+      hydrationScript = `\n    <script>window.__DIAS_BLOGGER_PREVIEWS__=${serializeJsonLd(previews)};</script>`;
+    }
+
+    const doc = buildRouteDocument(
+      template,
+      {
+        ...route,
+        description,
+        canonicalUrl,
+        ogType: "website",
+        ogImage: DEFAULT_OG_IMAGE,
+        ogImageAlt: route.title,
+        jsonLdScripts,
+      },
+      staticInnerHtml,
+      hydrationScript
+    );
+
+    assertSingleH1InsideMain(doc, route.path);
+
+    const outPath =
+      route.path === "/"
+        ? path.join(DIST_DIR, "index.html")
+        : path.join(DIST_DIR, route.path.replace(/^\/+/, ""), "index.html");
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, doc, "utf-8");
+    generatedRoutes.push(route.path);
+  }
+
+  // 2. Pre-render every synced blog post (excluding the 5 redirected duplicate slugs)
+  for (const post of blogPosts) {
+    if (EXCLUDED_REDIRECTED_SLUGS.has(post.slug) || post.slug.startsWith("draft-")) {
+      continue;
+    }
+
+    const routePath = `/blog/${post.slug}`;
+    const canonicalUrl = toCanonicalUrl(routePath);
+    const publishedIso = parseIsoDate(post.published) || "2026-01-01";
+    const modifiedIso = parseIsoDate(post.updated || post.published) || publishedIso;
+    postByRoute.set(routePath, modifiedIso);
+
+    const primaryCategory = inferPrimaryCategory(post.labels, post.title);
+    const title = `${post.title} | DiasUAE`;
+    const description = fitMetaDescription(post.excerpt || post.title, post.title);
+    const ogImage = post.image
+      ? post.image.startsWith("http")
+        ? post.image
+        : `${SITE_URL}${post.image.startsWith("/") ? "" : "/"}${post.image}`
+      : DEFAULT_OG_IMAGE;
+
+    const contextualSharjahCallout = /(?:zoho-books|deregistration|e-invoicing|vat)/i.test(
+      post.slug
+    )
+      ? `<aside style="margin-top:2rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #1b4332;border-radius:14px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:700;color:#070d19;margin:0 0 0.5rem 0;">Operating in Sharjah, SHAMS, SAIF Zone, or Hamriyah?</h2><p style="margin:0 0 0.75rem 0;color:#475569;">Review local EmaraTax Corporate Tax registration, 0% QFZP audit rules, 5% VAT filing, and fixed-fee IFRS bookkeeping with unlimited transactions from AED 4,000/year (+ 5% VAT).</p><a href="/corporate-tax-sharjah-shams" style="color:#1b4332;font-weight:700;text-decoration:underline;">Sharjah &amp; SHAMS Tax Guide &rarr;</a></aside>`
+      : "";
+
+    const staticInnerHtml = buildStaticShellHtml({
+      eyebrow: primaryCategory,
+      h1: post.title,
+      summary: post.excerpt || description,
+      bodyHtml: `${post.contentHtml || ""}${contextualSharjahCallout}`,
+      postMeta: {
+        publishedIso,
+        publishedDate: formatReadableDate(post.published),
+        category: primaryCategory,
+        featuredImage: post.image || null,
+      },
+      highlights: [
+        { label: "Corporate Tax & Accounting in Sharjah & SHAMS", href: "/corporate-tax-sharjah-shams" },
+        { label: "DIFC Tax Planning & 0% QFZP Compliance", href: "/tax-planning-difc" },
+        { label: "5-Day Statutory Dividends Audit in Dubai", href: "/dividends-audit" },
+        { label: "UAE Accounting Packages & Monthly Pricing", href: "/pricing" },
+        { label: "2026 UAE Corporate Tax Calculator", href: "/uae-tax-planner" },
+        { label: "UAE 5% VAT Calculator", href: "/uae-vat-calculator" },
+      ],
+    });
+
+    const hydrationPost = {
+      slug: post.slug,
+      id: post.slug,
+      title: post.title,
+      publishedIso: post.published || publishedIso,
+      publishedDate: formatReadableDate(post.published),
+      updatedIso: post.updated || post.published || modifiedIso,
+      updatedDate: formatReadableDate(post.updated || post.published),
+      categories: Array.isArray(post.labels) ? post.labels : [],
+      primaryCategory,
+      summary: post.excerpt || description,
+      ...(post.image ? { featuredImage: post.image } : {}),
+      contentHtml: post.contentHtml || "",
+      contentFormat: "html",
+      readTime: "6 min read",
+      author: {
+        name: "Glen Dias",
+        role: "Managing Director & UAE Accounting & Tax Consultant",
+        avatar:
+          "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120",
+      },
+      keywords:
+        Array.isArray(post.labels) && post.labels.length > 0
+          ? post.labels
+          : ["UAE Corporate Tax", "UAE VAT Compliance", "IFRS Bookkeeping", "DiasUAE"],
+    };
+
+    const hydrationScript = `\n    <script>window.__DIAS_BLOGGER_POSTS__=${serializeJsonLd([hydrationPost])};</script>`;
+
+    const jsonLdScripts = [
+      {
+        id: "page-article-jsonld",
+        data: {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "@id": `${canonicalUrl}#article`,
+          mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+          headline: post.title,
+          description,
+          image: [ogImage],
+          datePublished: publishedIso,
+          dateModified: modifiedIso,
+          author: {
+            "@type": "Person",
+            "@id": `${SITE_URL}/#glendias`,
+            name: "Glen Dias",
+            jobTitle: "Founder, DiasUAE (UAE Accounting & Tax Consultant)",
+          },
+          publisher: { "@id": `${SITE_URL}/#organization` },
+          articleSection: primaryCategory,
+        },
+      },
+      {
+        id: "page-breadcrumb-jsonld",
+        data: buildBreadcrumbJsonLd(
+          [
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+            { name: post.title, path: routePath },
+          ],
+          `${canonicalUrl}#breadcrumb`
+        ),
+      },
+    ];
+
+    const doc = buildRouteDocument(
+      template,
+      {
+        path: routePath,
+        title,
+        description,
+        keywords: `${primaryCategory}, UAE Corporate Tax, 5% UAE VAT, IFRS Bookkeeping, DiasUAE`,
+        robots: DEFAULT_ROBOTS,
+        canonicalUrl,
+        ogType: "article",
+        ogImage,
+        ogImageAlt: post.title,
+        publishedTime: publishedIso,
+        modifiedTime: modifiedIso,
+        authorName: "Glen Dias",
+        articleSection: primaryCategory,
+        keepHomepageFaq: false,
+        jsonLdScripts,
+      },
+      staticInnerHtml,
+      hydrationScript
+    );
+
+    assertSingleH1InsideMain(doc, routePath);
+
+    const outPath = path.join(DIST_DIR, "blog", post.slug, "index.html");
+    const resolvedOut = path.resolve(outPath);
+    if (!resolvedOut.startsWith(DIST_DIR + path.sep)) {
+      throw new Error(`[Static SEO] Unsafe path for blog slug: ${post.slug}`);
+    }
+    fs.mkdirSync(path.dirname(resolvedOut), { recursive: true });
+    fs.writeFileSync(resolvedOut, doc, "utf-8");
+    generatedRoutes.push(routePath);
+  }
+
+  // 3. Remove colliding root-level .html stubs that conflict with cleanUrls directories
+  for (const stub of ["blog.html", "tax-planning-difc.html"]) {
+    const stubPath = path.join(DIST_DIR, stub);
+    if (fs.existsSync(stubPath)) {
+      fs.rmSync(stubPath, { force: true });
+    }
+  }
+
+  // 4. Write unified sitemap.xml (dist + public) excluding /privacy-policy and redirected slugs
+  const sitemapCount = writeSitemap(generatedRoutes, postByRoute);
+
+  console.log(
+    `\n[Static SEO] Pre-rendered ${generatedRoutes.length} static HTML routes (${STATIC_ROUTES.length} core/service pages + ${generatedRoutes.length - STATIC_ROUTES.length} blog posts), verified exactly one <h1> inside <main> on every route, and updated sitemap.xml (${sitemapCount} canonical URLs).\n`
+  );
+}
+
+run().catch((err) => {
+  console.error("\n[Static SEO] Fatal error:", err);
+  process.exit(1);
+});

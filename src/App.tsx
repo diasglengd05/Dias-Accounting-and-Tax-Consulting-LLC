@@ -914,7 +914,8 @@ function MainApp({
 
   if (currentPath === "/admin" || currentPath === "/inquiry-sheet" || currentPath === "/admin/sheet" || currentPath === "/inquiries") {
     return (
-      <div
+      <main
+        id="main-content"
         data-page-transition="content"
         className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center text-[#0D1B2A] p-6 space-y-6 text-center"
       >
@@ -954,12 +955,12 @@ function MainApp({
                 el?.scrollIntoView({ behavior: "smooth" });
               }, 100);
             }}
-            className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-display font-medium px-6 py-3 rounded-xl text-xs transition-all cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#F8FAFC] text-[#0D1B2A] border border-[#CBD5E1] font-display font-medium px-6 py-3 rounded-xl text-xs transition-all cursor-pointer"
           >
             <span>Open In-App Inquiries Hub</span>
           </button>
         </div>
-      </div>
+      </main>
     );
   }
 

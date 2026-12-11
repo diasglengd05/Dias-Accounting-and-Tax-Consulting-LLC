@@ -288,29 +288,31 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
             aria-label="Loading article"
             className="bg-[#FFFFFF] py-14 sm:py-20 border-b border-[#E2E8F0]"
           >
-            <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 animate-pulse">
+            <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
               <div className="space-y-4">
-                <div className="h-4 w-36 rounded-md bg-[#E2E8F0]" />
-                <div className="h-9 w-11/12 rounded-lg bg-[#E2E8F0]" />
-                <div className="h-9 w-3/4 rounded-lg bg-[#E2E8F0]" />
-                <div className="h-5 w-full rounded-md bg-[#F1F5F9]" />
-                <div className="h-5 w-5/6 rounded-md bg-[#F1F5F9]" />
+                <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#856422]">
+                  UAE Tax &amp; Accounting Briefing
+                </span>
+                <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0D1B2A] tracking-tight leading-[1.15] capitalize">
+                  {normalizeSlugParam(blogSlug).replace(/-/g, " ") || "UAE Tax & Accounting Guide"}
+                </h1>
+                <div className="space-y-2 animate-pulse pt-2">
+                  <div className="h-5 w-full rounded-md bg-[#F1F5F9]" />
+                  <div className="h-5 w-5/6 rounded-md bg-[#F1F5F9]" />
+                </div>
               </div>
-              <div className="flex items-center gap-4 pt-4 border-t border-[#E2E8F0]">
+              <div className="flex items-center gap-4 pt-4 border-t border-[#E2E8F0] animate-pulse">
                 <div className="h-10 w-10 rounded-full bg-[#E2E8F0]" />
                 <div className="space-y-2 flex-1">
                   <div className="h-4 w-44 rounded bg-[#E2E8F0]" />
                   <div className="h-3 w-56 rounded bg-[#F1F5F9]" />
                 </div>
               </div>
-              <div className="space-y-3.5 pt-4">
+              <div className="space-y-3.5 pt-4 animate-pulse">
                 <div className="h-4 w-full rounded bg-[#F1F5F9]" />
                 <div className="h-4 w-full rounded bg-[#F1F5F9]" />
                 <div className="h-4 w-11/12 rounded bg-[#F1F5F9]" />
                 <div className="h-4 w-5/6 rounded bg-[#F1F5F9]" />
-                <div className="h-6 w-2/5 rounded bg-[#E2E8F0] mt-6" />
-                <div className="h-4 w-full rounded bg-[#F1F5F9]" />
-                <div className="h-4 w-10/12 rounded bg-[#F1F5F9]" />
               </div>
             </div>
           </section>

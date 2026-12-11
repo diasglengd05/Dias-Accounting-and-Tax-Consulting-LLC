@@ -387,39 +387,21 @@
       })();
     </script>
   </head>
-  <body style="margin: 0; background-color: #040914; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased;">
+  <body style="margin: 0; background-color: #ffffff; color: #070d19; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased;">
     <div id="root">
-      <!-- Luxury Brand Preloader - Renders instantaneously on first load with zero layout shift -->
-      <div style="min-height: 100vh; background-color: #070d19; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; text-align: center; box-sizing: border-box;">
-        <div style="width: 84px; height: 84px; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 4px 24px rgba(197, 160, 89, 0.3));">
-          <img src="/logo.png" alt="DiasUAE — Dias Accounting and Tax Consulting LLC" style="width: 100%; height: 100%; object-fit: contain; transform-origin: center; animation: dias-emblem-rotate 1.35s cubic-bezier(0.45, 0.05, 0.2, 0.95) infinite;" />
+      <main id="main-content" style="min-height: 100vh; background-color: #ffffff; color: #070d19; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem 1.5rem; text-align: center; box-sizing: border-box;">
+        <div style="max-width: 780px; margin: 0 auto;">
+          <p style="font-size: 0.75rem; color: #856422; margin: 0 0 0.75rem 0; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;">
+            DiasUAE · SHAMS-Licensed UAE Accounting &amp; Tax Consultancy (Licence 2646813.01) · 3x Clutch 2026 UAE Leader
+          </p>
+          <h1 style="font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: clamp(1.85rem, 4vw, 2.75rem); font-weight: 800; color: #070d19; letter-spacing: -0.02em; margin: 0 0 1rem 0; line-height: 1.15;">
+            UAE Accounting &amp; Tax Advisory Built for Growing Businesses
+          </h1>
+          <p style="font-size: 1rem; color: #475569; margin: 0 auto 1.5rem auto; max-width: 640px; line-height: 1.65;">
+            DiasUAE (Dias Accounting and Tax Consulting LLC) delivers senior-led IFRS bookkeeping with unlimited transactions, 5% VAT compliance, and 9% Corporate Tax filings across Dubai, DIFC, and SHAMS—on fixed packages from AED 4,000/year (+ 5% VAT).
+          </p>
         </div>
-        <div style="font-size: 0.78rem; color: #c5a059; margin: 0 0 0.6rem 0; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;">
-          DiasUAE · Dias Accounting and Tax Consulting LLC · SHAMS-Licensed UAE Accounting &amp; Tax Consultancy
-        </div>
-        <h1 id="ssr-page-h1" style="font-size: 1.5rem; font-weight: 800; color: #ffffff; letter-spacing: -0.01em; margin: 0 0 0.65rem 0; max-width: 720px; line-height: 1.28;">
-          UAE-Licensed Tax Consultants &amp; IFRS Accounting Firm in Dubai &amp; Sharjah
-        </h1>
-        <p id="ssr-page-subtitle" style="font-size: 0.875rem; color: #cbd5e1; margin: 0 0 1.65rem 0; max-width: 600px; line-height: 1.5;">
-          Double-entry IFRS bookkeeping with unlimited transactions, 5% UAE VAT &amp; 9% Corporate Tax filings by SHAMS-Licensed UAE Accounting &amp; Tax Consultants in Dubai &amp; Sharjah. Fixed fees from AED 4,000/year — free 15-min check.
-        </p>
-        <div style="width: 140px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 9999px; overflow: hidden; position: relative;">
-          <div style="position: absolute; top: 0; left: 0; bottom: 0; width: 45%; background: linear-gradient(90deg, #c5a059, #f5e39c, #10b981); border-radius: 9999px; animation: dias-shimmer-load 1.2s infinite ease-in-out;"></div>
-        </div>
-        <style>
-          @keyframes dias-shimmer-load {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(350%); }
-          }
-          @keyframes dias-emblem-rotate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-          }
-          @media (prefers-reduced-motion: reduce) {
-            img[style*="dias-emblem-rotate"] { animation: none !important; }
-          }
-        </style>
-      </div>
+      </main>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
