@@ -115,13 +115,13 @@
         "type": 301
       },
       {
-        "source": "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027",
-        "destination": "https://diasuae.ae/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026",
+        "source": "/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026",
+        "destination": "https://diasuae.ae/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027",
         "type": 301
       },
       {
-        "source": "/blogs/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027",
-        "destination": "https://diasuae.ae/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026",
+        "source": "/blogs/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026",
+        "destination": "https://diasuae.ae/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027",
         "type": 301
       },
       {
@@ -132,6 +132,36 @@
       {
         "source": "/blogs/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
         "destination": "https://diasuae.ae/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026",
+        "type": 301
+      },
+      {
+        "source": "/blog/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026",
+        "destination": "https://diasuae.ae/blog/uae-mandatory-e-invoicing-2027-guide-peppol-asp-deadlines-cabinet-decision-173-penalties",
+        "type": 301
+      },
+      {
+        "source": "/blogs/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026",
+        "destination": "https://diasuae.ae/blog/uae-mandatory-e-invoicing-2027-guide-peppol-asp-deadlines-cabinet-decision-173-penalties",
+        "type": 301
+      },
+      {
+        "source": "/blog/uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide",
+        "destination": "https://diasuae.ae/blog/uae-mandatory-e-invoicing-2027-guide-peppol-asp-deadlines-cabinet-decision-173-penalties",
+        "type": 301
+      },
+      {
+        "source": "/blogs/uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide",
+        "destination": "https://diasuae.ae/blog/uae-mandatory-e-invoicing-2027-guide-peppol-asp-deadlines-cabinet-decision-173-penalties",
+        "type": 301
+      },
+      {
+        "source": "/blog/ifc-dtec-dividend-audit-rules-0-corporate-tax-compliance-guide-2026",
+        "destination": "https://diasuae.ae/dividends-audit",
+        "type": 301
+      },
+      {
+        "source": "/blogs/ifc-dtec-dividend-audit-rules-0-corporate-tax-compliance-guide-2026",
+        "destination": "https://diasuae.ae/dividends-audit",
         "type": 301
       },
       {

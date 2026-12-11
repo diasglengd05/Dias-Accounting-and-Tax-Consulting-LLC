@@ -22,6 +22,46 @@ const PUBLIC_SNAPSHOT_PATH = path.join(ROOT_DIR, "public", "blogger-posts.json")
 export const BLOGGER_JSON_FEED_URL =
   "https://insights.diasuae.ae/feeds/posts/default?alt=json&max-results=100";
 
+export const EXCLUDED_REDIRECTED_SLUGS = new Set([
+  "uae-tax-residency-certificate-trc-fees-emaratax-guide-2026",
+  "uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
+  "uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026",
+  "uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide",
+  "ifc-dtec-dividend-audit-rules-0-corporate-tax-compliance-guide-2026",
+]);
+
+const CANONICAL_INTERNAL_LINK_REWRITES = new Map([
+  [
+    "/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026",
+    "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027",
+  ],
+  [
+    "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
+    "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026",
+  ],
+  [
+    "/blog/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026",
+    "/blog/uae-mandatory-e-invoicing-2027-guide-peppol-asp-deadlines-cabinet-decision-173-penalties",
+  ],
+  [
+    "/blog/uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide",
+    "/blog/uae-mandatory-e-invoicing-2027-guide-peppol-asp-deadlines-cabinet-decision-173-penalties",
+  ],
+  [
+    "/blog/ifc-dtec-dividend-audit-rules-0-corporate-tax-compliance-guide-2026",
+    "/dividends-audit",
+  ],
+]);
+
+export function optimizeBloggerImageUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return rawUrl;
+  const trimmed = rawUrl.trim();
+  if (!/blogger\.googleusercontent\.com/i.test(trimmed)) return trimmed;
+  return trimmed
+    .replace(/\/s(?:2720|1600)(?=[/-]|$)/gi, "/s1280")
+    .replace(/=s(?:2720|1600)(?=(?:-[a-z0-9]+)*$|[&#])/gi, "=s1280");
+}
+
 function decodeHtmlEntities(str) {
   return String(str || "")
     .replace(/&nbsp;/gi, " ")
@@ -162,10 +202,11 @@ function validateSafeImageUrl(rawUrl) {
   const trimmed = rawUrl.trim();
   if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return trimmed;
   if (!/^https:\/\//i.test(trimmed)) return null;
-  return trimmed
-    .replace(/\/s\d+-c\//i, "/s1200/")
-    .replace(/\/w\d+-h\d+[^/]*\//i, "/s1200/")
-    .replace(/=s\d+-c$/i, "=s1200");
+  const normalized = trimmed
+    .replace(/\/s\d+-c\//i, "/s1280/")
+    .replace(/\/w\d+-h\d+[^/]*\//i, "/s1280/")
+    .replace(/=s\d+-c$/i, "=s1280");
+  return optimizeBloggerImageUrl(normalized);
 }
 
 function extractFirstImageFromHtml(rawHtml) {
@@ -267,6 +308,27 @@ export function sanitizeBloggerHtml(rawHtml) {
       (_m, quote, p) => `href=${quote}${p || "/"}${quote}`
     )
     .replace(
+      /href=(["'])(\/blog\/[^"'?#]+)([?#][^"']*)?\1/gi,
+      (_m, quote, cleanPath, suffix = "") => {
+        const rewritten = CANONICAL_INTERNAL_LINK_REWRITES.get(cleanPath.toLowerCase());
+        return `href=${quote}${rewritten || cleanPath}${suffix}${quote}`;
+      }
+    )
+    .replace(
+      /https?:\/\/blogger\.googleusercontent\.com\/[^"'\s<>)]+/gi,
+      (matchedUrl) => optimizeBloggerImageUrl(matchedUrl)
+    )
+    .replace(/<img\b([^>]*?)(\s*\/?)>/gi, (_m, attrs, selfClose) => {
+      let nextAttrs = attrs.replace(/\bloading\s*=\s*(["'])eager\1/gi, 'loading="lazy"');
+      if (!/\bloading\s*=/i.test(nextAttrs)) {
+        nextAttrs += ' loading="lazy"';
+      }
+      if (!/\bdecoding\s*=/i.test(nextAttrs)) {
+        nextAttrs += ' decoding="async"';
+      }
+      return `<img${nextAttrs}${selfClose}>`;
+    })
+    .replace(
       /\bstyle=(["'])([^"']*)\1/gi,
       (_m, quote, cssText) => `style=${quote}${harmonizeInlineStyleToLightTheme(cssText)}${quote}`
     );
@@ -290,7 +352,14 @@ export function parseBloggerFeed(payload) {
       (l) => l?.rel === "alternate" && typeof l?.href === "string"
     );
     const slug = extractBloggerSlug(altLink?.href, title);
-    if (!slug || slug.startsWith("draft-") || seenSlugs.has(slug)) continue;
+    if (
+      !slug ||
+      slug.startsWith("draft-") ||
+      EXCLUDED_REDIRECTED_SLUGS.has(slug) ||
+      seenSlugs.has(slug)
+    ) {
+      continue;
+    }
     seenSlugs.add(slug);
 
     const published = String(entry?.published?.$t || "").trim();
@@ -397,12 +466,22 @@ export async function syncBloggerToPublicJson({
       try {
         const cached = JSON.parse(fs.readFileSync(outputPath, "utf-8"));
         if (Array.isArray(cached)) {
-          return cached.map((post) => ({
-            ...post,
-            title: scrubComplianceCopy(post?.title || ""),
-            excerpt: scrubComplianceCopy(post?.excerpt || ""),
-            contentHtml: scrubComplianceCopy(post?.contentHtml || ""),
-          }));
+          return cached
+            .filter((post) => {
+              const cleanSlug = normalizeSlug(post?.slug || post?.id || "");
+              return (
+                Boolean(cleanSlug) &&
+                !cleanSlug.startsWith("draft-") &&
+                !EXCLUDED_REDIRECTED_SLUGS.has(cleanSlug)
+              );
+            })
+            .map((post) => ({
+              ...post,
+              title: scrubComplianceCopy(post?.title || ""),
+              excerpt: scrubComplianceCopy(post?.excerpt || ""),
+              image: post?.image ? validateSafeImageUrl(post.image) : null,
+              contentHtml: sanitizeBloggerHtml(post?.contentHtml || ""),
+            }));
         }
       } catch {
         // Ignore malformed cache

@@ -132,6 +132,10 @@ export const GooglePreferredSourceModal: React.FC<GooglePreferredSourceModalProp
                 <img
                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=120"
                   alt="Google Account User"
+                  width={36}
+                  height={36}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full rounded-full object-cover border border-white"
                 />
               </div>

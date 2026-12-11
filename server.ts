@@ -308,16 +308,30 @@ app.use((req, res, next) => {
       return "/blog";
     }
     if (
-      trimmedLower === "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027" ||
-      trimmedLower === "/blogs/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027"
+      trimmedLower === "/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026" ||
+      trimmedLower === "/blogs/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026"
     ) {
-      return "/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026";
+      return "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027";
     }
     if (
       trimmedLower === "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027" ||
       trimmedLower === "/blogs/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027"
     ) {
       return "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026";
+    }
+    if (
+      trimmedLower === "/blog/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026" ||
+      trimmedLower === "/blogs/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026" ||
+      trimmedLower === "/blog/uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide" ||
+      trimmedLower === "/blogs/uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide"
+    ) {
+      return "/blog/uae-mandatory-e-invoicing-2027-guide-peppol-asp-deadlines-cabinet-decision-173-penalties";
+    }
+    if (
+      trimmedLower === "/blog/ifc-dtec-dividend-audit-rules-0-corporate-tax-compliance-guide-2026" ||
+      trimmedLower === "/blogs/ifc-dtec-dividend-audit-rules-0-corporate-tax-compliance-guide-2026"
+    ) {
+      return "/dividends-audit";
     }
     if (trimmedLower === "/insights") {
       return "/blog";

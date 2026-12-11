@@ -14,6 +14,7 @@ import {
   BloggerPost,
   getInitialBloggerPosts,
   mergeWithFallbackPosts,
+  optimizeBloggerImageUrl,
   syncUnifiedBloggerPosts,
 } from "../utils/bloggerFeed";
 
@@ -339,7 +340,7 @@ export const BlogsPage: React.FC<BlogsPageProps> = ({
                   <div className="lg:col-span-5 bg-gradient-to-br from-[#F8FAFC] via-[#FFFFFF] to-[#F1F5F9] border-b lg:border-b-0 lg:border-r border-[#E2E8F0] min-h-[240px] lg:min-h-[320px] relative overflow-hidden flex flex-col justify-between p-8 text-[#0D1B2A]">
                     {featuredPost.featuredImage ? (
                       <img
-                        src={featuredPost.featuredImage}
+                        src={optimizeBloggerImageUrl(featuredPost.featuredImage)}
                         alt={featuredPost.title}
                         width={800}
                         height={450}
@@ -429,7 +430,7 @@ export const BlogsPage: React.FC<BlogsPageProps> = ({
                           {post.featuredImage && (
                             <div className="h-44 w-full overflow-hidden border-b border-[#E2E8F0] bg-[#F8FAFC]">
                               <img
-                                src={post.featuredImage}
+                                src={optimizeBloggerImageUrl(post.featuredImage)}
                                 alt={post.title}
                                 width={640}
                                 height={360}

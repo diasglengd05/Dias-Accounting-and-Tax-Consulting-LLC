@@ -105,16 +105,30 @@ const normalizeAppPath = (rawPath: string): string => {
     return "/blog";
   }
   if (
-    lower === "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027" ||
-    lower === "/blogs/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027"
+    lower === "/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026" ||
+    lower === "/blogs/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026"
   ) {
-    return "/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026";
+    return "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027";
   }
   if (
     lower === "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027" ||
     lower === "/blogs/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027"
   ) {
     return "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026";
+  }
+  if (
+    lower === "/blog/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026" ||
+    lower === "/blogs/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026" ||
+    lower === "/blog/uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide" ||
+    lower === "/blogs/uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide"
+  ) {
+    return "/blog/uae-mandatory-e-invoicing-2027-guide-peppol-asp-deadlines-cabinet-decision-173-penalties";
+  }
+  if (
+    lower === "/blog/ifc-dtec-dividend-audit-rules-0-corporate-tax-compliance-guide-2026" ||
+    lower === "/blogs/ifc-dtec-dividend-audit-rules-0-corporate-tax-compliance-guide-2026"
+  ) {
+    return "/dividends-audit";
   }
   if (lower.startsWith("/blogs/") || lower.startsWith("/blog/")) {
     const cleanSlug = normalizeSlugParam(pathOnly);
@@ -1232,7 +1246,7 @@ function MainApp({
                 </h2>
                 <p className="text-base sm:text-lg text-[#475569] leading-[1.6] max-w-[60ch]">
                   {isAr
-                    ? "حلول امتثال متكاملة للشركات في دبي والشارقة وكافة المناطق الحرة بإشراف وكلاء ضرائب معتمدين."
+                    ? "حلول امتثال متكاملة للشركات في دبي والشارقة وكافة المناطق الحرة بإشراف استشاريي محاسبة وضرائب مرخصين في الإمارات."
                     : "End-to-end compliance for Dubai Mainland, DIFC, SHAMS, and UAE Free Zone companies, signed off by UAE-Licensed Accounting & Tax Consultants."}
                 </p>
               </div>
@@ -1345,10 +1359,29 @@ function MainApp({
                 </a>
 
                 <a
-                  href="/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026"
+                  href="/corporate-tax-sharjah-shams"
                   onClick={(e) => {
                     e.preventDefault();
-                    navigateTo("/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026");
+                    navigateTo("/corporate-tax-sharjah-shams");
+                  }}
+                  className="group rounded-xl bg-white border border-[#E2E8F0] hover:border-[#1B4332] p-4 flex items-center justify-between gap-3 transition-all shadow-xs"
+                >
+                  <div>
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#856422]">
+                      SHAMS Licence 2646813.01 · Sharjah Desk
+                    </span>
+                    <span className="text-sm font-bold text-[#0D1B2A] group-hover:text-[#1B4332] transition-colors">
+                      Sharjah, SHAMS, SAIF Zone &amp; Hamriyah Corporate Tax &amp; Accounting
+                    </span>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0 transition-transform group-hover:translate-x-0.5" />
+                </a>
+
+                <a
+                  href="/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo("/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027");
                   }}
                   className="group rounded-xl bg-white border border-[#E2E8F0] hover:border-[#1B4332] p-4 flex items-center justify-between gap-3 transition-all shadow-xs"
                 >

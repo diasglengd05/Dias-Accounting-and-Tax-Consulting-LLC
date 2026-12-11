@@ -111,10 +111,14 @@ export function generateSitemapXml(domain = "https://diasuae.ae"): string {
   for (const post of unifiedPosts) {
     if (!post?.slug || post.slug.toLowerCase().startsWith("draft-")) continue;
     const lowerSlug = post.slug.toLowerCase();
-    if (
-      lowerSlug === "uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027" ||
-      lowerSlug === "uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027"
-    ) {
+    const REDIRECTED_DUPLICATE_SLUGS = new Set([
+      "uae-tax-residency-certificate-trc-fees-emaratax-guide-2026",
+      "uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
+      "uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026",
+      "uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide",
+      "ifc-dtec-dividend-audit-rules-0-corporate-tax-compliance-guide-2026",
+    ]);
+    if (REDIRECTED_DUPLICATE_SLUGS.has(lowerSlug)) {
       continue;
     }
     const genuineDate = parseGenuineIsoDate(

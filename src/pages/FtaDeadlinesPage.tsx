@@ -859,11 +859,11 @@ export const FtaDeadlinesPage: React.FC<FtaDeadlinesPageProps> = ({
           </a>
 
           <a
-            href="/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026"
+            href="/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027"
             onClick={(e) =>
               handleInternalLink(
                 e,
-                "/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026"
+                "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027"
               )
             }
             className="group rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#1B4332] p-6 flex flex-col justify-between gap-4 transition-all shadow-xs"

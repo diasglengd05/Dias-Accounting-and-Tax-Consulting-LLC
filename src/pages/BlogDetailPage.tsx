@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, BookOpen } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 import PageNavigation from "../components/PageNavigation";
 import PageFooter from "../components/PageFooter";
 import PageMainTransition from "../components/PageMainTransition";
@@ -23,6 +23,7 @@ import {
   getInitialBloggerPosts,
   mergeWithFallbackPosts,
   normalizeSlugParam,
+  optimizeBloggerImageUrl,
   sanitizeBloggerHtml,
   syncUnifiedBloggerPosts,
 } from "../utils/bloggerFeed";
@@ -364,7 +365,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
             {post.featuredImage && (
               <figure className="rounded-2xl overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC] aspect-[16/9]">
                 <img
-                  src={post.featuredImage}
+                  src={optimizeBloggerImageUrl(post.featuredImage)}
                   alt={post.title}
                   width={1200}
                   height={675}
@@ -399,6 +400,37 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
             {(post.slug.toLowerCase().includes("tax-residency-certificate") ||
               /(?:^|-)trc(?:-|$)/i.test(post.slug)) && (
               <TrcChecklistCtaBanner onNavigate={onNavigate} />
+            )}
+
+            {/* Automatic Contextual Sharjah & SHAMS Compliance Callout for High-Intent UAE Guides */}
+            {/(?:zoho-books|deregistration|e-invoicing|vat)/i.test(post.slug) && (
+              <aside
+                aria-label="Sharjah and SHAMS Corporate Tax and VAT Support"
+                className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] border-l-4 border-l-[#1B4332] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-xs"
+              >
+                <div className="space-y-1.5 max-w-xl">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#856422]">
+                    SHAMS Licence 2646813.01 · Sharjah &amp; Free Zone Desk
+                  </span>
+                  <h2 className="font-display text-lg font-bold text-[#070D19] tracking-tight">
+                    Operating in Sharjah, SHAMS, SAIF Zone, or Hamriyah?
+                  </h2>
+                  <p className="text-sm text-[#475569] leading-relaxed">
+                    Review local EmaraTax Corporate Tax registration, 0% QFZP audit rules, 5% VAT filing, e-invoicing readiness, and fixed-fee IFRS bookkeeping with unlimited transactions from AED 4,000/year (+ 5% VAT).
+                  </p>
+                </div>
+                <a
+                  href="/corporate-tax-sharjah-shams"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/corporate-tax-sharjah-shams");
+                  }}
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1B4332] hover:bg-[#143326] text-white text-sm font-semibold transition-colors shrink-0"
+                >
+                  <span>Sharjah &amp; SHAMS Tax Guide</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </aside>
             )}
 
             {/* Bottom Monthly Package Conversion Strip (Business Starter AED 4,000/year & Corporate Growth VAT + CT) */}

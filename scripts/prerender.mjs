@@ -180,8 +180,11 @@ function writeUnifiedSitemap(routes, bloggerPosts) {
 
   const NOINDEX_OR_REDIRECTED_SITEMAP_PATHS = new Set([
     "/privacy-policy",
-    "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027",
+    "/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026",
     "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
+    "/blog/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026",
+    "/blog/uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide",
+    "/blog/ifc-dtec-dividend-audit-rules-0-corporate-tax-compliance-guide-2026",
   ]);
 
   for (const route of routes) {

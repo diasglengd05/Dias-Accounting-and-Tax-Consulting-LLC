@@ -6,6 +6,50 @@ export { normalizeSlugParam };
 export const BLOGGER_FEED_URL =
   "https://insights.diasuae.ae/feeds/posts/default";
 
+export const EXCLUDED_REDIRECTED_SLUGS = new Set<string>([
+  "uae-tax-residency-certificate-trc-fees-emaratax-guide-2026",
+  "uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
+  "uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026",
+  "uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide",
+  "ifc-dtec-dividend-audit-rules-0-corporate-tax-compliance-guide-2026",
+]);
+
+const CANONICAL_INTERNAL_LINK_REWRITES = new Map<string, string>([
+  [
+    "/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026",
+    "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027",
+  ],
+  [
+    "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
+    "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026",
+  ],
+  [
+    "/blog/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026",
+    "/blog/uae-mandatory-e-invoicing-2027-guide-peppol-asp-deadlines-cabinet-decision-173-penalties",
+  ],
+  [
+    "/blog/uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide",
+    "/blog/uae-mandatory-e-invoicing-2027-guide-peppol-asp-deadlines-cabinet-decision-173-penalties",
+  ],
+  [
+    "/blog/ifc-dtec-dividend-audit-rules-0-corporate-tax-compliance-guide-2026",
+    "/dividends-audit",
+  ],
+]);
+
+/**
+ * Rewrites oversized Blogger CDN image URLs (`/s2720/` or `/s1600/`) to `/s1280/`
+ * to reduce mobile LCP payload without changing aspect ratio.
+ */
+export function optimizeBloggerImageUrl(rawUrl?: string): string {
+  if (!rawUrl || typeof rawUrl !== "string") return "";
+  const trimmed = rawUrl.trim();
+  if (!/blogger\.googleusercontent\.com/i.test(trimmed)) return trimmed;
+  return trimmed
+    .replace(/\/s(?:2720|1600)(?=[/-]|$)/gi, "/s1280")
+    .replace(/=s(?:2720|1600)(?=(?:-[a-z0-9]+)*$|[&#])/gi, "=s1280");
+}
+
 export interface BloggerPost {
   slug: string;
   id: string;
@@ -246,10 +290,11 @@ function validateSafeImageUrl(rawUrl?: string): string | undefined {
   const trimmed = rawUrl.trim();
   if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return trimmed;
   if (!/^https:\/\//i.test(trimmed)) return undefined;
-  return trimmed
-    .replace(/\/s\d+-c\//i, "/s1200/")
-    .replace(/\/w\d+-h\d+[^/]*\//i, "/s1200/")
-    .replace(/=s\d+-c$/i, "=s1200");
+  const normalized = trimmed
+    .replace(/\/s\d+-c\//i, "/s1280/")
+    .replace(/\/w\d+-h\d+[^/]*\//i, "/s1280/")
+    .replace(/=s\d+-c$/i, "=s1280");
+  return optimizeBloggerImageUrl(normalized);
 }
 
 function extractFirstImageFromHtml(rawHtml: string): string | undefined {
@@ -409,6 +454,30 @@ export function sanitizeBloggerHtml(rawHtml: string): string {
     /href=(["'])https?:\/\/(?:www\.)?diasuae\.ae(\/[^"']*)?\1/gi,
     (_m, quote, p) => `href=${quote}${p || "/"}${quote}`
   );
+  // Rewrite any internal links pointing to redirected duplicate slugs directly to canonical targets
+  html = html.replace(
+    /href=(["'])(\/blog\/[^"'?#]+)([?#][^"']*)?\1/gi,
+    (_m, quote, cleanPath, suffix = "") => {
+      const rewritten = CANONICAL_INTERNAL_LINK_REWRITES.get(cleanPath.toLowerCase());
+      return `href=${quote}${rewritten || cleanPath}${suffix}${quote}`;
+    }
+  );
+
+  // 5b. Optimize oversized Blogger CDN images (/s2720/ or /s1600/ -> /s1280/) and enforce lazy loading on inline images
+  html = html.replace(
+    /https?:\/\/blogger\.googleusercontent\.com\/[^"'\s<>)]+/gi,
+    (matchedUrl) => optimizeBloggerImageUrl(matchedUrl)
+  );
+  html = html.replace(/<img\b([^>]*?)(\s*\/?)>/gi, (_m, attrs, selfClose) => {
+    let nextAttrs = attrs.replace(/\bloading\s*=\s*(["'])eager\1/gi, 'loading="lazy"');
+    if (!/\bloading\s*=/i.test(nextAttrs)) {
+      nextAttrs += ' loading="lazy"';
+    }
+    if (!/\bdecoding\s*=/i.test(nextAttrs)) {
+      nextAttrs += ' decoding="async"';
+    }
+    return `<img${nextAttrs}${selfClose}>`;
+  });
 
   // 6. Harmonize inline dark-navy styles to light theme
   html = html.replace(
@@ -437,7 +506,14 @@ export function parseBloggerFeedEntries(data: unknown): BloggerPost[] {
       (l: any) => l?.rel === "alternate" && typeof l?.href === "string"
     );
     const slug = extractBloggerSlug(altLink?.href, title);
-    if (!slug || slug.startsWith("draft-") || seenSlugs.has(slug)) continue;
+    if (
+      !slug ||
+      slug.startsWith("draft-") ||
+      EXCLUDED_REDIRECTED_SLUGS.has(slug) ||
+      seenSlugs.has(slug)
+    ) {
+      continue;
+    }
     seenSlugs.add(slug);
 
     const publishedIso = String(entry?.published?.$t || "");
@@ -508,7 +584,9 @@ export function normalizeSnapshotPost(raw: unknown): BloggerPost | null {
     decodeHtmlEntities(String(item.title || "").trim())
   );
   const slug = normalizeSlugParam(String(item.slug || item.id || title || ""));
-  if (!title || !slug || slug.startsWith("draft-")) return null;
+  if (!title || !slug || slug.startsWith("draft-") || EXCLUDED_REDIRECTED_SLUGS.has(slug)) {
+    return null;
+  }
 
   const publishedIso = String(item.publishedIso || item.published || "").trim();
   const updatedIso = String(item.updatedIso || item.updated || publishedIso).trim();
@@ -628,7 +706,13 @@ export function mergeWithFallbackPosts(posts: BloggerPost[]): BloggerPost[] {
   for (const post of posts) {
     if (!post?.slug) continue;
     const cleanSlug = sanitizeSlug(post.slug);
-    if (!cleanSlug || cleanSlug.startsWith("draft-")) continue;
+    if (
+      !cleanSlug ||
+      cleanSlug.startsWith("draft-") ||
+      EXCLUDED_REDIRECTED_SLUGS.has(cleanSlug)
+    ) {
+      continue;
+    }
     if (!bySlug.has(cleanSlug)) {
       bySlug.set(cleanSlug, { ...post, slug: cleanSlug, id: cleanSlug });
     }

@@ -188,7 +188,7 @@ export const PageFooter: React.FC<PageFooterProps> = ({
                   onClick={(e) => handleLink(e, "/corporate-tax-sharjah-shams")}
                   className="hover:text-[#1B4332] transition-colors"
                 >
-                  Sharjah &amp; SHAMS Tax
+                  Corporate Tax &amp; Accounting in Sharjah &amp; SHAMS
                 </a>
               </li>
               <li>

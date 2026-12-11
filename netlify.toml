@@ -123,14 +123,14 @@
   force = true
 
 [[redirects]]
-  from = "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027"
-  to = "/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026"
+  from = "/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026"
+  to = "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/blogs/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027"
-  to = "/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026"
+  from = "/blogs/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026"
+  to = "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027"
   status = 301
   force = true
 
@@ -143,6 +143,42 @@
 [[redirects]]
   from = "/blogs/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027"
   to = "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026"
+  to = "/blog/uae-mandatory-e-invoicing-2027-guide-peppol-asp-deadlines-cabinet-decision-173-penalties"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blogs/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026"
+  to = "/blog/uae-mandatory-e-invoicing-2027-guide-peppol-asp-deadlines-cabinet-decision-173-penalties"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide"
+  to = "/blog/uae-mandatory-e-invoicing-2027-guide-peppol-asp-deadlines-cabinet-decision-173-penalties"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blogs/uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide"
+  to = "/blog/uae-mandatory-e-invoicing-2027-guide-peppol-asp-deadlines-cabinet-decision-173-penalties"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/ifc-dtec-dividend-audit-rules-0-corporate-tax-compliance-guide-2026"
+  to = "/dividends-audit"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blogs/ifc-dtec-dividend-audit-rules-0-corporate-tax-compliance-guide-2026"
+  to = "/dividends-audit"
   status = 301
   force = true
 

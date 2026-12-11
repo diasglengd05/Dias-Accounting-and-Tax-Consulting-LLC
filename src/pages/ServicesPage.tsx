@@ -50,7 +50,7 @@ const SPECIALIZED_HUB_LINKS = [
     title: "UAE Tax Residency Certificate (TRC) 2026 Guide",
     description:
       "Step-by-step EmaraTax eligibility, fees, documentation, and Double Taxation Agreement relief for UAE companies and individuals.",
-    path: "/blog/uae-tax-residency-certificate-trc-fees-emaratax-guide-2026",
+    path: "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027",
   },
   {
     title: "Small Business Tax Relief (0% SBR)",
