@@ -38,7 +38,14 @@ exports.dailyBlogGenerator = async (req, res) => {
     });
   }
 
-  const ai = new GoogleGenAI({ apiKey });
+  const ai = new GoogleGenAI({
+    apiKey,
+    httpOptions: {
+      headers: {
+        "User-Agent": "aistudio-build",
+      },
+    },
+  });
 
   try {
     console.log("[Cloud Function] Step 1: Performing Google Search Grounding for current UAE financial trends...");
@@ -56,7 +63,7 @@ Cite statutory references and dates where available.
 `.trim();
 
     const searchResponse = await ai.models.generateContent({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       contents: searchPrompt,
       config: {
         tools: [{ googleSearch: {} }],
@@ -117,7 +124,7 @@ Respond with a strict, valid JSON object only (no extra markdown explanation bef
 `.trim();
 
     const articleResponse = await ai.models.generateContent({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       contents: synthesisPrompt,
     });
 

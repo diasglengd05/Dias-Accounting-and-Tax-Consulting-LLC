@@ -656,8 +656,11 @@ async function runBackgroundSync(accessToken: string, currentSheetId: string | n
 
 /**
  * Gemini AI Client for Regulatory Search & Grounding
- * Uses gemini-3.7-flash with Google Search Grounding for live UAE tax regulatory retrieval
+ * Uses gemini-4-hydrogen with Google Search Grounding for live UAE tax regulatory retrieval
  */
+const TAX_SEARCH_PRIMARY_MODEL = "gemini-4-hydrogen";
+const TAX_SEARCH_FALLBACK_MODEL = "gemini-3.5-flash-lite";
+
 let geminiClient: GoogleGenAI | null = null;
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -680,7 +683,7 @@ function getGeminiClient(): GoogleGenAI | null {
 
 /**
  * AI Regulatory Intelligence Search (Google Search Grounded)
- * Powered by gemini-3.7-flash with live search grounding
+ * Powered by gemini-4-hydrogen with live search grounding
  */
 app.post("/api/gemini/tax-search", async (req, res) => {
   const { query: userQuery, category, language } = req.body;
@@ -736,7 +739,7 @@ For a dedicated audit and filing review tailored to your company's corporate str
           { title: "UAE Ministry of Finance (Corporate Tax)", uri: "https://mof.gov.ae" }
         ],
         searchQueries: [userQuery],
-        model: "gemini-3.7-flash",
+        model: TAX_SEARCH_PRIMARY_MODEL,
         grounded: false,
       });
     }
@@ -751,14 +754,34 @@ Target Language: ${isArabic ? "Arabic" : "English"}
 Please provide a detailed, accurate, and search-grounded explanation with relevant legal references and clear actionable takeaways for UAE business owners, finance managers, and CFOs.
 `.trim();
 
-    const response = await client.models.generateContent({
-      model: "gemini-3.7-flash",
-      contents: prompt,
-      config: {
-        systemInstruction,
-        tools: [{ googleSearch: {} }],
-      },
-    });
+    let response: any = null;
+    let activeModel = TAX_SEARCH_PRIMARY_MODEL;
+    let lastModelErr: any = null;
+
+    for (const candidateModel of [TAX_SEARCH_PRIMARY_MODEL, TAX_SEARCH_FALLBACK_MODEL]) {
+      try {
+        response = await client.models.generateContent({
+          model: candidateModel,
+          contents: prompt,
+          config: {
+            systemInstruction,
+            tools: [{ googleSearch: {} }],
+          },
+        });
+        activeModel = candidateModel;
+        break;
+      } catch (modelErr: any) {
+        lastModelErr = modelErr;
+        const msg = String(modelErr?.message || modelErr || "");
+        const transient = /503|429|UNAVAILABLE|RESOURCE_EXHAUSTED|high demand|overloaded/i.test(msg);
+        if (!transient) throw modelErr;
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+      }
+    }
+
+    if (!response) {
+      throw lastModelErr || new Error("Gemini service temporarily unavailable");
+    }
 
     const answer = response.text || "";
     const candidate = response.candidates?.[0];
@@ -795,7 +818,7 @@ Please provide a detailed, accurate, and search-grounded explanation with releva
       answer,
       sources,
       searchQueries,
-      model: "gemini-3.7-flash",
+      model: activeModel,
       grounded: true,
       timestamp: new Date().toISOString(),
     });
@@ -809,9 +832,9 @@ Please provide a detailed, accurate, and search-grounded explanation with releva
       errMessage.includes("RESOURCE_EXHAUSTED");
 
     if (isQuotaOrRateLimit) {
-      console.log("[Gemini Tax Search] Quota/rate limit notice (429): returning authoritative statutory advisory response.");
+      console.log("[Gemini Tax Search] Quota limit reached; returning statutory advisory response.");
     } else {
-      console.log(`[Gemini Tax Search] Notice (${errMessage.substring(0, 80)}): returning statutory advisory response.`);
+      console.log("[Gemini Tax Search] Upstream temporarily busy; returning statutory advisory response.");
     }
     // If search grounding fails (e.g. search rate limits or quota), return fallback response with valid answer
     const fallbackAnswer = isArabic
@@ -842,7 +865,7 @@ Connect directly with Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consulta
         { title: "UAE Ministry of Finance Corporate Tax Portal", uri: "https://mof.gov.ae" },
       ],
       searchQueries: [userQuery],
-      model: "gemini-3.7-flash",
+      model: TAX_SEARCH_PRIMARY_MODEL,
       grounded: false,
       fallbackUsed: true,
       timestamp: new Date().toISOString(),

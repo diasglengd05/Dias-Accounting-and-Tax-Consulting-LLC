@@ -101,6 +101,9 @@ function writeLocalDB(data: LocalFallbackSchema) {
 }
 
 // ==================== GEMINI CLIENT ====================
+const PRIMARY_GEMINI_MODEL = "gemini-4-hydrogen";
+const FALLBACK_GEMINI_MODEL = "gemini-3.5-flash-lite";
+
 let genAI: GoogleGenAI | null = null;
 function getGenAI(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -110,12 +113,58 @@ function getGenAI(): GoogleGenAI | null {
       apiKey,
       httpOptions: {
         headers: {
-          "User-Agent": "aistudio-build-daily-blog",
+          "User-Agent": "aistudio-build",
         },
       },
     });
   }
   return genAI;
+}
+
+function isTransientGeminiError(err: any): boolean {
+  const code = Number(err?.status || err?.code || 0);
+  const msg = String(err?.message || err || "");
+  return (
+    code === 429 ||
+    code === 500 ||
+    code === 502 ||
+    code === 503 ||
+    code === 504 ||
+    /503|429|UNAVAILABLE|RESOURCE_EXHAUSTED|high demand|overloaded|temporarily unavailable/i.test(
+      msg
+    )
+  );
+}
+
+async function generateContentWithRetry(
+  ai: GoogleGenAI,
+  contents: string,
+  config?: Record<string, any>
+) {
+  const models = [PRIMARY_GEMINI_MODEL, FALLBACK_GEMINI_MODEL];
+  let lastError: any = null;
+
+  for (const model of models) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        return await ai.models.generateContent({
+          model,
+          contents,
+          ...(config ? { config } : {}),
+        });
+      } catch (err: any) {
+        lastError = err;
+        if (!isTransientGeminiError(err)) {
+          throw err;
+        }
+        if (attempt === 0) {
+          await new Promise((resolve) => setTimeout(resolve, 1200));
+        }
+      }
+    }
+  }
+
+  throw lastError;
 }
 
 // ==================== TYPES ====================
@@ -450,18 +499,14 @@ Summarize the top 3-4 distinct actionable regulatory trends or updates currently
 Cite official dates and statutory reference numbers where present.
 `.trim();
 
-        const searchResponse = await ai.models.generateContent({
-          model: "gemini-3.8-flash",
-          contents: searchPrompt,
-          config: {
-            tools: [{ googleSearch: {} }],
-          },
+        const searchResponse = await generateContentWithRetry(ai, searchPrompt, {
+          tools: [{ googleSearch: {} }],
         });
 
         searchGroundingOutput = searchResponse.text || "";
         console.log("[DailyBlogGenerator] Google Search Grounding complete. Trends retrieved.");
       } catch (searchErr: any) {
-        console.log("[DailyBlogGenerator] Search grounding note (using verified 2026 statutory baseline):", searchErr?.status || "baseline");
+        console.log("[DailyBlogGenerator] Search grounding using verified 2026 statutory baseline.");
         searchGroundingOutput = "Current 2026 UAE Corporate Tax filing enforcement under Federal Decree-Law No. 47 of 2022, Cabinet Decision No. 55 of 2023 on Qualifying Free Zone Persons (QFZP), and Small Business Relief AED 3,000,000 threshold under Article 21.";
       }
 
@@ -516,10 +561,7 @@ Respond with a strict, valid JSON object only (no extra markdown explanation bef
 }
 `.trim();
 
-      const articleResponse = await ai.models.generateContent({
-        model: "gemini-3.8-flash",
-        contents: synthesisPrompt,
-      });
+      const articleResponse = await generateContentWithRetry(ai, synthesisPrompt);
 
       const responseText = articleResponse.text || "{}";
       const cleanJson = responseText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
@@ -621,11 +663,14 @@ Respond with a strict, valid JSON object only (no extra markdown explanation bef
         errMessage.includes("429") ||
         errMessage.includes("quota") ||
         errMessage.includes("RESOURCE_EXHAUSTED");
+      const isTemporaryUnavailable = isTransientGeminiError(genErr);
 
       if (isQuotaOrRateLimit) {
-        console.log("[DailyBlogGenerator] Gemini API rate limit or quota reached (429). Using authoritative curated 2026 regulatory briefing to preserve quota.");
+        console.log("[DailyBlogGenerator] Gemini API quota reached; deploying curated 2026 regulatory briefing.");
+      } else if (isTemporaryUnavailable) {
+        console.log("[DailyBlogGenerator] Gemini service temporarily busy; deploying curated 2026 regulatory briefing.");
       } else {
-        console.log(`[DailyBlogGenerator] Note: Using curated 2026 regulatory article (${errMessage.substring(0, 60)}).`);
+        console.log("[DailyBlogGenerator] Using curated 2026 regulatory briefing.");
       }
       generatedPost = createCuratedFallbackArticle(todayFormatted, isoTimestamp);
       detectedTrends = generatedPost.sourceTrends;

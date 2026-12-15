@@ -398,7 +398,7 @@ export default function TaxAiAdvisorModal({
 
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 text-[11px] text-slate-600">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                <span>Model: <strong>gemini-3.7-flash</strong> with <strong>googleSearch</strong> tool</span>
+                <span>Model: <strong>gemini-4-hydrogen</strong> with <strong>googleSearch</strong> tool</span>
               </div>
             </div>
           )}
