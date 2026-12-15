@@ -3,7 +3,6 @@ import path from "path";
 import fs from "fs";
 import nodemailer from "nodemailer";
 import compression from "compression";
-import { createServer as createViteServer } from "vite";
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { GoogleGenAI } from "@google/genai";
 import { generateOgSvg } from "./server/ogGenerator.ts";
@@ -2212,6 +2211,7 @@ async function bootstrap() {
   });
 
   if (process.env.NODE_ENV !== "production") {
+    const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true, hmr: false },
       appType: "spa",
@@ -2332,22 +2332,42 @@ async function bootstrap() {
   }
 
   // Server Port & Host Configuration:
-  // In Firebase App Hosting & Cloud Run container environments, process.env.PORT is defined (e.g. 8080).
-  // In local development, the runner supplies --port 3000 --host 0.0.0.0.
-  const portArgIndex = process.argv.indexOf("--port");
-  const cliPort = portArgIndex !== -1 ? parseInt(process.argv[portArgIndex + 1], 10) : undefined;
-  const hostArgIndex = process.argv.indexOf("--host");
-  const cliHost = hostArgIndex !== -1 ? process.argv[hostArgIndex + 1] : undefined;
+  // In AI Studio containers (ais-dev-* / ais-pre-*), nginx owns PORT=8080 and proxies to port 3000.
+  // In standalone Cloud Run / Firebase App Hosting, bind directly to process.env.PORT || 8080.
+  const parseCliArg = (flag: string): string | undefined => {
+    const equalsPrefix = `${flag}=`;
+    const eqArg = process.argv.find((arg) => arg.startsWith(equalsPrefix));
+    if (eqArg) return eqArg.slice(equalsPrefix.length);
+    const idx = process.argv.indexOf(flag);
+    return idx !== -1 ? process.argv[idx + 1] : undefined;
+  };
 
-  // In production containers (Firebase App Hosting, Cloud Run), strictly listen on process.env.PORT || 8080.
-  // In local development, default to port 3000 as required by the dev environment.
-  const PORT = process.env.NODE_ENV === "production"
-    ? (process.env.PORT ? parseInt(process.env.PORT, 10) : 8080)
-    : (cliPort || (process.env.PORT ? parseInt(process.env.PORT, 10) : 3000));
+  const cliPortRaw = parseCliArg("--port");
+  const cliPort = cliPortRaw ? parseInt(cliPortRaw, 10) : undefined;
+  const cliHost = parseCliArg("--host");
+
+  const isAiStudioContainer = Boolean(
+    process.env.K_SERVICE?.startsWith("ais-dev-") ||
+    process.env.K_SERVICE?.startsWith("ais-pre-") ||
+    process.env.APP_URL?.includes("ais-dev-") ||
+    process.env.APP_URL?.includes("ais-pre-")
+  );
+
+  const envPort = process.env.PORT ? parseInt(process.env.PORT, 10) : undefined;
+  const defaultPort = isAiStudioContainer
+    ? 3000
+    : process.env.NODE_ENV === "production"
+      ? (envPort || 8080)
+      : 3000;
+
+  const PORT = (cliPort && !Number.isNaN(cliPort)) ? cliPort : defaultPort;
   const HOST = cliHost || "0.0.0.0";
 
-  const server = app.listen(PORT, HOST, () => {
-    console.log(`Server listening on http://${HOST}:${PORT}`);
+  let schedulerStarted = false;
+  const onServerListening = (boundPort: number) => {
+    console.log(`Server listening on http://${HOST}:${boundPort}`);
+    if (schedulerStarted) return;
+    schedulerStarted = true;
 
     // In-process autonomous semi-weekly scheduler (Tuesday & Friday at 06:00 GST)
     const checkScheduledBlogSchedule = async () => {
@@ -2363,15 +2383,25 @@ async function bootstrap() {
     setTimeout(checkScheduledBlogSchedule, 20000);
     // Recurring check every 15 minutes to evaluate Tuesday and Friday 06:00 GST trigger
     setInterval(checkScheduledBlogSchedule, 15 * 60 * 1000);
-  });
+  };
 
-  server.on("error", (err: any) => {
-    if (err.code === "EADDRINUSE") {
-      console.warn(`[Server] Port ${PORT} is in use; retrying or waiting for release...`);
-    } else {
-      console.error("[Server] Listen error:", err);
-    }
-  });
+  const bindServer = (targetPort: number, allowPort3000Fallback: boolean) => {
+    const server = app.listen(targetPort, HOST, () => onServerListening(targetPort));
+    server.on("error", (err: any) => {
+      if (err.code === "EADDRINUSE") {
+        if (allowPort3000Fallback && targetPort !== 3000) {
+          console.warn(`[Server] Port ${targetPort} is in use (proxy container); falling back to port 3000...`);
+          bindServer(3000, false);
+          return;
+        }
+        console.warn(`[Server] Port ${targetPort} is in use; waiting for release...`);
+      } else {
+        console.error("[Server] Listen error:", err);
+      }
+    });
+  };
+
+  bindServer(PORT, true);
 }
 
 bootstrap().catch((err) => {
