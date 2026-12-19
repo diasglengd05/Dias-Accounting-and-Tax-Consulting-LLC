@@ -1030,7 +1030,7 @@ Do not let accounting backlog or looming tax deadlines jeopardize your commercia
       },
       "headline": "Fixed-Fee Accounting for UAE SMEs: Complete Tax & Bookkeeping Packages from AED 4,000/Year",
       "description": "No hidden fees. Fixed-fee UAE SME accounting from AED 4,000/year. Backlog books, VAT & 9% Corporate Tax by a SHAMS-Licensed UAE Accounting & Tax Consultancy. See plans at diasuae.ae/pricing!",
-      "image": "https://diasuae.ae/api/og?title=Fixed-Fee+Accounting+for+UAE+SMEs&author=Glen+Dias&role=UAE+Accounting+%26+Tax+Consultant&tag=Pricing+Solutions",
+      "image": "https://diasuae.ae/og/pricing.jpg",
       "datePublished": "2026-11-06",
       "dateModified": "2026-11-06",
       "author": {
@@ -1196,7 +1196,7 @@ Compare our [fixed-fee accounting packages in Dubai](/pricing), model your 0% Sm
       },
       "headline": "UAE Tax Deadlines Approaching: The 2026 Executive Guide to 9% Corporate Tax Readiness, VAT Filing & Bookkeeping in Dubai & UAE",
       "description": "Struggling with UAE Tax Deadlines? From quarterly VAT returns to the 9% Corporate Tax, compliance is critical. Learn how to maintain audit-ready bookkeeping under IFRS, execute seamless EmaraTax registration, claim 0% Small Business Relief, and avoid severe FTA penalties with Glen Dias.",
-      "image": "https://diasuae.ae/api/og?title=UAE+Tax+Deadlines+Approaching%3A+9%25+Corporate+Tax+%26+VAT+Guide&author=Glen+Dias&role=Certified+Tax+Advisor&tag=Corporate+Tax+Readiness",
+      "image": "https://diasuae.ae/og/tax-calculator.jpg",
       "datePublished": "2026-11-04",
       "dateModified": "2026-11-04",
       "author": {
@@ -1214,14 +1214,14 @@ Compare our [fixed-fee accounting packages in Dubai](/pricing), model your 0% Sm
         "url": "https://diasuae.ae",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://diasuae.ae/icon-192.png"
+          "url": "https://diasuae.ae/logo.png"
         }
       },
       "video": {
         "@type": "VideoObject",
         "name": "UAE Tax Deadlines Approaching: Expert Bookkeeping & FTA Compliance",
         "description": "Official broadcast by Glen Dias on avoiding FTA penalties, staying audit-ready, quarterly VAT filing, and 9% UAE Corporate Tax EmaraTax compliance.",
-        "thumbnailUrl": "https://diasuae.ae/assets/og-image.png",
+        "thumbnailUrl": "https://diasuae.ae/og/tax-calculator.jpg",
         "uploadDate": "2026-11-04",
         "contentUrl": "https://diasuae.ae/assets/aistudio/Acc___Book_39985e8f.mp4"
       },

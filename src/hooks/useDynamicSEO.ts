@@ -15,6 +15,8 @@ import {
   DEFAULT_OG_IMAGE_WIDTH,
   SITE_NAME,
   SITE_URL,
+  inferOgImageType,
+  isVerifiedBrandOgImage,
 } from "../lib/seoConfig";
 
 export interface SEOConfig {
@@ -155,15 +157,20 @@ export function useDynamicSEO({
       setMetaTag("property", "og:url", canonicalUrl);
       setMetaTag("property", "og:type", seoConfig.ogType || "website");
       setMetaTag("property", "og:locale", isAr ? "ar_AE" : "en_AE");
+      setMetaTag("property", "og:locale:alternate", isAr ? "en_AE" : "ar_AE");
 
       const resolvedOgImage = seoConfig.ogImage || DEFAULT_OG_IMAGE;
       setMetaTag("property", "og:image", resolvedOgImage);
       setMetaTag("property", "og:image:secure_url", resolvedOgImage);
-      setMetaTag("property", "og:image:width", DEFAULT_OG_IMAGE_WIDTH);
-      setMetaTag("property", "og:image:height", DEFAULT_OG_IMAGE_HEIGHT);
+      setMetaTag("property", "og:image:type", inferOgImageType(resolvedOgImage));
+      if (isVerifiedBrandOgImage(resolvedOgImage)) {
+        setMetaTag("property", "og:image:width", DEFAULT_OG_IMAGE_WIDTH);
+        setMetaTag("property", "og:image:height", DEFAULT_OG_IMAGE_HEIGHT);
+      }
       setMetaTag("property", "og:image:alt", seoConfig.title);
 
       setMetaTag("name", "twitter:card", "summary_large_image");
+      setMetaTag("name", "twitter:domain", "diasuae.ae");
       setMetaTag("name", "twitter:title", seoConfig.title);
       setMetaTag("name", "twitter:description", seoConfig.description);
       setMetaTag("name", "twitter:url", canonicalUrl);

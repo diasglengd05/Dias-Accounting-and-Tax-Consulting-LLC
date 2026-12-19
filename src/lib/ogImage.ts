@@ -3,6 +3,13 @@
  * Generates on-the-fly customized social sharing previews for blog articles & pages.
  */
 
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_URL,
+  inferOgImageType,
+  resolveRouteOgImage,
+} from "./seoConfig";
+
 export interface OgImageOptions {
   id?: string;
   title: string;
@@ -12,42 +19,45 @@ export interface OgImageOptions {
   date?: string;
   readTime?: string;
   summary?: string;
+  featuredImage?: string;
+  routePath?: string;
 }
 
 /**
- * Builds the dynamic OG image URL for a blog post or custom page
+ * Returns a crawler-safe raster 1200x630 HTTPS OG image URL (JPEG/PNG) compatible with
+ * Twitter/X, LinkedIn, and WhatsApp (never image/svg+xml).
  */
 export function getBlogOgImageUrl(options: OgImageOptions, baseUrl?: string): string {
-  const origin = baseUrl || (typeof window !== "undefined" ? window.location.origin : "");
-  
-  const params = new URLSearchParams();
-  if (options.id) params.set("id", options.id);
-  if (options.title) params.set("title", options.title);
-  if (options.authorName) params.set("author", options.authorName);
-  if (options.authorRole) params.set("role", options.authorRole);
-  if (options.tag) params.set("tag", options.tag);
-  if (options.date) params.set("date", options.date);
-  if (options.readTime) params.set("readTime", options.readTime);
-  if (options.summary) params.set("summary", options.summary.slice(0, 160));
-
-  return `${origin}/api/og?${params.toString()}`;
+  const origin = (baseUrl || SITE_URL).replace(/\/+$/, "");
+  if (
+    options.featuredImage &&
+    !options.featuredImage.includes("/api/og") &&
+    !options.featuredImage.toLowerCase().endsWith(".svg")
+  ) {
+    return options.featuredImage.startsWith("http")
+      ? options.featuredImage
+      : `${origin}${options.featuredImage.startsWith("/") ? "" : "/"}${options.featuredImage}`;
+  }
+  if (options.routePath) {
+    return resolveRouteOgImage(options.routePath);
+  }
+  const haystack = `${options.id || ""} ${options.title || ""} ${options.tag || ""}`.toLowerCase();
+  if (/difc|dtec|qfzp/.test(haystack)) return `${origin}/og/difc-tax.jpg`;
+  if (/sharjah|shams|saif|hamriyah|srtip/.test(haystack)) return `${origin}/og/sharjah-shams.jpg`;
+  if (/dividend/.test(haystack)) return `${origin}/og/dividends-audit.jpg`;
+  if (/pric|package|cost|fee/.test(haystack)) return `${origin}/og/pricing.jpg`;
+  if (/calculator|planner|deadline|small-business-relief|sbr/.test(haystack)) {
+    return `${origin}/og/tax-calculator.jpg`;
+  }
+  return `${origin}/og-image.jpg`;
 }
 
 /**
- * Returns the default primary brand OG image URL
+ * Returns the default primary brand OG image URL (1200x630 raster JPEG < 150 KB).
  */
 export function getDefaultOgImageUrl(baseUrl?: string): string {
-  const origin = baseUrl || (typeof window !== "undefined" ? window.location.origin : "");
-  const params = new URLSearchParams({
-    title: "Corporate Tax, VAT & Bookkeeping Experts Dubai UAE",
-    author: "Glen Dias",
-    role: "UAE Accounting & Tax Consultant & Senior Advisor",
-    tag: "UAE Tax Compliance",
-    date: "2025/2026 Regulations",
-    readTime: "FTA Certified",
-    summary: "Premier FTA-certified tax consultants in Dubai. UAE Corporate Tax (9%), VAT compliance, backlog bookkeeping & Free Zone optimization.",
-  });
-  return `${origin}/api/og?${params.toString()}`;
+  const origin = (baseUrl || SITE_URL).replace(/\/+$/, "");
+  return `${origin}/og-image.jpg`;
 }
 
 /**
@@ -78,7 +88,7 @@ export function updateDocumentOgMeta(meta: {
       const isProperty = selector.includes("property=");
       const isName = selector.includes("name=");
       const isRel = selector.includes("rel=");
-      
+
       const newEl = document.createElement(isRel ? "link" : "meta");
       if (isProperty) {
         const prop = selector.match(/property="([^"]+)"/)?.[1];
@@ -95,11 +105,16 @@ export function updateDocumentOgMeta(meta: {
     }
   };
 
+  const safeImage =
+    meta.ogImage && !meta.ogImage.includes("/api/og") && !meta.ogImage.toLowerCase().endsWith(".svg")
+      ? meta.ogImage
+      : DEFAULT_OG_IMAGE;
+
   // Update Page Title
-  document.title = `${meta.title} | Dias Accounting & Tax Consulting Dubai`;
+  document.title = /\|\s*dias/i.test(meta.title) ? meta.title : `${meta.title} | DiasUAE`;
 
   // Standard Meta Tags
-  setMetaTag('meta[name="title"]', "content", `${meta.title} | Dias Accounting`);
+  setMetaTag('meta[name="title"]', "content", document.title);
   setMetaTag('meta[name="description"]', "content", meta.description);
   if (meta.author) {
     setMetaTag('meta[name="author"]', "content", meta.author);
@@ -108,9 +123,9 @@ export function updateDocumentOgMeta(meta: {
   // Open Graph
   setMetaTag('meta[property="og:title"]', "content", meta.title);
   setMetaTag('meta[property="og:description"]', "content", meta.description);
-  setMetaTag('meta[property="og:image"]', "content", meta.ogImage);
-  setMetaTag('meta[property="og:image:secure_url"]', "content", meta.ogImage);
-  setMetaTag('meta[property="og:image:type"]', "content", "image/svg+xml");
+  setMetaTag('meta[property="og:image"]', "content", safeImage);
+  setMetaTag('meta[property="og:image:secure_url"]', "content", safeImage);
+  setMetaTag('meta[property="og:image:type"]', "content", inferOgImageType(safeImage));
   setMetaTag('meta[property="og:image:width"]', "content", "1200");
   setMetaTag('meta[property="og:image:height"]', "content", "630");
   setMetaTag('meta[property="og:image:alt"]', "content", meta.title);
@@ -122,9 +137,10 @@ export function updateDocumentOgMeta(meta: {
 
   // Twitter Cards
   setMetaTag('meta[name="twitter:card"]', "content", "summary_large_image");
+  setMetaTag('meta[name="twitter:domain"]', "content", "diasuae.ae");
   setMetaTag('meta[name="twitter:title"]', "content", meta.title);
   setMetaTag('meta[name="twitter:description"]', "content", meta.description);
-  setMetaTag('meta[name="twitter:image"]', "content", meta.ogImage);
+  setMetaTag('meta[name="twitter:image"]', "content", safeImage);
   setMetaTag('meta[name="twitter:image:alt"]', "content", meta.title);
   if (meta.url) {
     setMetaTag('meta[name="twitter:url"]', "content", meta.url);

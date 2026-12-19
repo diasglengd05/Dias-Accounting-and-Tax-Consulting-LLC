@@ -36,9 +36,9 @@ export { DIFC_DTEC_FAQS };
 
 const DIFC_CANONICAL_PATH = "/tax-planning-difc";
 const DIFC_PAGE_URL = `https://diasuae.ae${DIFC_CANONICAL_PATH}`;
-const DIFC_PAGE_TITLE = "DIFC Tax Planning & 0% QFZP Compliance Services | DiasUAE";
+const DIFC_PAGE_TITLE = "DIFC Tax Planning & 0% QFZP Compliance (2026–2027) | DiasUAE";
 const DIFC_PAGE_DESC =
-  "DIFC corporate tax planning, 0% QFZP substance, 5% de minimis checks & mandatory IFRS audit readiness for DIFC & Free Zones. WhatsApp +971 52 922 6958.";
+  "DIFC corporate tax consultants for 0% QFZP substance, 5% de minimis checks, mandatory IFRS audits & annual retainers. 3x Clutch 2026 Leader.";
 const DIFC_FAQS_HEADING = "DIFC & DTEC Tax Compliance FAQs";
 
 /**

@@ -177,7 +177,7 @@ const MASTER_DEADLINES: MasterDeadlineRow[] = [
     whoMustComply: "Closing, dissolved, or liquidated UAE entities",
     penalty: "AED 1,000/mo up to AED 10,000 per tax",
     actionLabel: "Deregistration Guide",
-    actionPath: "/blog/uae-corporate-tax-deregistration-liquidation-penalties-2026",
+    actionPath: "/blog/uae-corporate-tax-deregistration-guide-deadline-liquidation-penalties-2026-2027",
     categories: ["5% VAT", "Corporate Tax", "Registration & Deregistration"],
   },
   {

@@ -135,14 +135,38 @@
   force = true
 
 [[redirects]]
-  from = "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027"
-  to = "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026"
+  from = "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026"
+  to = "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/blogs/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027"
-  to = "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026"
+  from = "/blogs/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026"
+  to = "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/uae-corporate-tax-deregistration-liquidation-penalties-2026"
+  to = "/blog/uae-corporate-tax-deregistration-guide-deadline-liquidation-penalties-2026-2027"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blogs/uae-corporate-tax-deregistration-liquidation-penalties-2026"
+  to = "/blog/uae-corporate-tax-deregistration-guide-deadline-liquidation-penalties-2026-2027"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/uae-connected-person-transfer-pricing-rules-director-salary-2026"
+  to = "/blog/uae-transfer-pricing-related-party-connected-persons-guide-2026-2027"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blogs/uae-connected-person-transfer-pricing-rules-director-salary-2026"
+  to = "/blog/uae-transfer-pricing-related-party-connected-persons-guide-2026-2027"
   status = 301
   force = true
 

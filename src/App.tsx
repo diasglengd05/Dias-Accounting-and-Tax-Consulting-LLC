@@ -111,10 +111,22 @@ const normalizeAppPath = (rawPath: string): string => {
     return "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027";
   }
   if (
-    lower === "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027" ||
-    lower === "/blogs/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027"
+    lower === "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026" ||
+    lower === "/blogs/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026"
   ) {
-    return "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026";
+    return "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027";
+  }
+  if (
+    lower === "/blog/uae-corporate-tax-deregistration-liquidation-penalties-2026" ||
+    lower === "/blogs/uae-corporate-tax-deregistration-liquidation-penalties-2026"
+  ) {
+    return "/blog/uae-corporate-tax-deregistration-guide-deadline-liquidation-penalties-2026-2027";
+  }
+  if (
+    lower === "/blog/uae-connected-person-transfer-pricing-rules-director-salary-2026" ||
+    lower === "/blogs/uae-connected-person-transfer-pricing-rules-director-salary-2026"
+  ) {
+    return "/blog/uae-transfer-pricing-related-party-connected-persons-guide-2026-2027";
   }
   if (
     lower === "/blog/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026" ||

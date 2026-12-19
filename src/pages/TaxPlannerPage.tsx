@@ -75,9 +75,9 @@ export const TaxPlannerPage: React.FC<TaxPlannerPageProps> = ({
   }, []);
 
   useEffect(() => {
-    const pageTitle = "UAE Corporate Tax Calculator 2026–2027 (9% & 0% SBR)";
+    const pageTitle = "UAE Tax Calculator 2026–2027 (9% Corporate Tax & 0% SBR)";
     const pageDesc =
-      "Free 2026–2027 UAE Corporate Tax calculator: compare standard 9% CT above AED 375k, Small Business Relief (AED 3M cap) & 0% Free Zone QFZP.";
+      "Free UAE Tax 2027 calculator: instantly compare 9% Corporate Tax above AED 375k, 0% Small Business Relief (to 2029) & 0% Free Zone QFZP. Updated for 2027.";
 
     applyPageSEO({
       title: pageTitle,
@@ -166,6 +166,40 @@ export const TaxPlannerPage: React.FC<TaxPlannerPageProps> = ({
               onCtaClicked={onCtaClicked}
               onWhatsAppClicked={onWhatsAppClicked}
             />
+
+            {/* Visible 2027 Regulatory Summary Box */}
+            <aside
+              aria-labelledby="uae-tax-2027-changes-heading"
+              className="mt-8 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] border-l-4 border-l-[#1B4332] p-6 sm:p-7 shadow-xs"
+            >
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#856422] mb-1.5">
+                2027 Statutory Update
+              </span>
+              <h2
+                id="uae-tax-2027-changes-heading"
+                className="font-display text-lg sm:text-xl font-bold text-[#070D19] tracking-tight mb-3"
+              >
+                What Changes for UAE Tax in 2027?
+              </h2>
+              <ul className="space-y-2.5 text-sm text-[#475569] leading-relaxed list-disc pl-5">
+                <li>
+                  <strong className="text-[#070D19] font-semibold">Mandatory Peppol E-Invoicing Rollout:</strong>{" "}
+                  Phased B2B/B2G compliance begins <strong className="text-[#070D19]">1 Jan 2027</strong> (large businesses &ge; AED 50M revenue) and <strong className="text-[#070D19]">1 Jul 2027</strong> (SMEs &lt; AED 50M), requiring FTA-accredited ASP onboarding.
+                </li>
+                <li>
+                  <strong className="text-[#070D19] font-semibold">IFRS for SMEs (3rd Edition):</strong>{" "}
+                  Updated lease, revenue, and fair-value measurement standards take effect for annual periods beginning on or after 1 January 2027, impacting accounting profit baselines.
+                </li>
+                <li>
+                  <strong className="text-[#070D19] font-semibold">Extended 0% Small Business Relief (Through 2029):</strong>{" "}
+                  Eligible resident entities with revenue &le; AED 3,000,000 can continue electing 0% SBR on EmaraTax for tax periods ending on or before 31 December 2029.
+                </li>
+                <li>
+                  <strong className="text-[#070D19] font-semibold">9-Month Corporate Tax Filing Deadlines:</strong>{" "}
+                  Every registered Mainland and Free Zone company must still file its annual CT return within 9 months of financial year-end (e.g., 30 September for 31 December year-ends).
+                </li>
+              </ul>
+            </aside>
 
             {/* Quiet Statutory Disclaimer */}
             <div className="mt-8 max-w-[760px] mx-auto flex items-start gap-2.5 text-xs text-[#64748B] leading-relaxed px-1">

@@ -8,7 +8,9 @@ export const BLOGGER_FEED_URL =
 
 export const EXCLUDED_REDIRECTED_SLUGS = new Set<string>([
   "uae-tax-residency-certificate-trc-fees-emaratax-guide-2026",
-  "uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
+  "uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026",
+  "uae-corporate-tax-deregistration-liquidation-penalties-2026",
+  "uae-connected-person-transfer-pricing-rules-director-salary-2026",
   "uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026",
   "uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide",
   "ifc-dtec-dividend-audit-rules-0-corporate-tax-compliance-guide-2026",
@@ -20,8 +22,16 @@ const CANONICAL_INTERNAL_LINK_REWRITES = new Map<string, string>([
     "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027",
   ],
   [
-    "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
     "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026",
+    "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
+  ],
+  [
+    "/blog/uae-corporate-tax-deregistration-liquidation-penalties-2026",
+    "/blog/uae-corporate-tax-deregistration-guide-deadline-liquidation-penalties-2026-2027",
+  ],
+  [
+    "/blog/uae-connected-person-transfer-pricing-rules-director-salary-2026",
+    "/blog/uae-transfer-pricing-related-party-connected-persons-guide-2026-2027",
   ],
   [
     "/blog/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026",

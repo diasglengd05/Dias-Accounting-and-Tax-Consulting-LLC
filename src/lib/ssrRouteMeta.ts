@@ -10,6 +10,7 @@ import {
 import {
   DEFAULT_OG_IMAGE,
   SITE_URL,
+  resolveRouteOgImage,
 } from "./seoConfig";
 import {
   type BloggerPost,
@@ -127,7 +128,9 @@ export function getAllPrerenderRoutes(bloggerPosts?: BloggerPost[]): string[] {
     if (lowerSlug.startsWith("draft-")) continue;
     const REDIRECTED_DUPLICATE_SLUGS = new Set([
       "uae-tax-residency-certificate-trc-fees-emaratax-guide-2026",
-      "uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
+      "uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026",
+      "uae-corporate-tax-deregistration-liquidation-penalties-2026",
+      "uae-connected-person-transfer-pricing-rules-director-salary-2026",
       "uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026",
       "uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide",
       "ifc-dtec-dividend-audit-rules-0-corporate-tax-compliance-guide-2026",
@@ -153,8 +156,13 @@ export function resolveSsrRouteHead(
   bloggerPosts?: BloggerPost[]
 ): SsrRouteHead {
   const head = resolveRawSsrRouteHead(rawPath, bloggerPosts);
+  const resolvedOgImage =
+    !head.ogImage || head.ogImage === DEFAULT_OG_IMAGE
+      ? resolveRouteOgImage(head.routePath)
+      : head.ogImage;
   return {
     ...head,
+    ogImage: resolvedOgImage,
     description: fitMetaDescription(head.description),
   };
 }
@@ -225,9 +233,9 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/dividends-audit") {
-    const title = "Dividends Audit Dubai & UAE (5-Day Turnaround) | DiasUAE";
+    const title = "Dividends Audit Dubai & UAE | 5-Day Turnaround | DiasUAE";
     const description =
-      "Fast-track 5-day statutory dividends audit & distributable profit verification for Dubai, DIFC & Free Zone firms. Fixed-fee IFRS books from AED 4,000/yr.";
+      "Need a statutory dividends audit in Dubai, DIFC or Free Zones? Verified distributable profits in 5 business days + clear checklist. WhatsApp +971 52 922 6958.";
     const pageUrl = toCanonicalUrl(cleanPath);
     return {
       routePath: cleanPath,
@@ -274,9 +282,9 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/tax-planning-difc") {
-    const title = "DIFC Tax Planning & 0% QFZP Compliance Services | DiasUAE";
+    const title = "DIFC Tax Planning & 0% QFZP Compliance (2026–2027) | DiasUAE";
     const description =
-      "DIFC corporate tax planning, 0% QFZP substance, 5% de minimis checks & mandatory IFRS audit readiness for DIFC & Free Zones. WhatsApp +971 52 922 6958.";
+      "DIFC corporate tax consultants for 0% QFZP substance, 5% de minimis checks, mandatory IFRS audits & annual retainers. 3x Clutch 2026 Leader.";
     const pageUrl = toCanonicalUrl(cleanPath);
     return {
       routePath: cleanPath,
@@ -443,9 +451,9 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/uae-tax-planner") {
-    const title = "UAE Corporate Tax Calculator 2026–2027 (9% & 0% SBR)";
+    const title = "UAE Tax Calculator 2026–2027 (9% Corporate Tax & 0% SBR)";
     const description =
-      "Free 2026–2027 UAE Corporate Tax calculator: compare standard 9% CT above AED 375k, Small Business Relief (AED 3M cap) & 0% Free Zone QFZP.";
+      "Free UAE Tax 2027 calculator: instantly compare 9% Corporate Tax above AED 375k, 0% Small Business Relief (to 2029) & 0% Free Zone QFZP. Updated for 2027.";
     const pageUrl = toCanonicalUrl(cleanPath);
     return {
       routePath: cleanPath,

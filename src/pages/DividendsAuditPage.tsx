@@ -19,6 +19,7 @@ import ServicePageTemplate from "../components/hub/ServicePageTemplate";
 import { ComplianceTable, ExecutiveCallout } from "../components/hub/ExecutivePrimitives";
 import SameDayQuoteBox from "../components/SameDayQuoteBox";
 import QuickSummaryBox from "../components/QuickSummaryBox";
+import DividendsAuditEstimator from "../components/DividendsAuditEstimator";
 import TaxAgentReviewStrip from "../components/TaxAgentReviewStrip";
 import MonthlyPackageConversionStrip from "../components/MonthlyPackageConversionStrip";
 
@@ -55,9 +56,9 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
   };
 
   useEffect(() => {
-    const pageTitle = "Dividends Audit Dubai & UAE (5-Day Turnaround) | DiasUAE";
+    const pageTitle = "Dividends Audit Dubai & UAE | 5-Day Turnaround | DiasUAE";
     const pageDesc =
-      "Fast-track 5-day statutory dividends audit & distributable profit verification for Dubai, DIFC & Free Zone firms. Fixed-fee IFRS books from AED 4,000/yr.";
+      "Need a statutory dividends audit in Dubai, DIFC or Free Zones? Verified distributable profits in 5 business days + clear checklist. WhatsApp +971 52 922 6958.";
     const canonicalPath = "/dividends-audit";
     const pageUrl = `https://diasuae.ae${canonicalPath}`;
 
@@ -434,11 +435,14 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
       eyebrow="5-Business-Day Turnaround · DIFC & UAE Mainland Statutory Dividends Audit"
       title="Dividends Audit Dubai: 5-Day Statutory IFRS Reports"
       quickSummary={
-        <QuickSummaryBox label="Quick Answer: When Do Dubai & DIFC Companies Need a Dividends Audit?">
-          Dubai Mainland LLCs, DIFC entities, and UAE Free Zone companies need a{" "}
-          <strong className="text-[#0D1B2A] font-semibold">statutory dividends audit</strong> whenever distributing interim or final shareholder profits. Under UAE Commercial Companies Law (Federal Decree-Law No. 32/2021) and DIFC Companies Law, audited IFRS accounts certify realized retained earnings, mandatory 10% legal reserves, and post-payout solvency required by UAE banks and FTA compliance—delivered in{" "}
-          <strong className="text-[#1B4332] font-semibold">5 business days</strong> by DiasUAE (SHAMS Licence 2646813.01, 3x Clutch 2026 UAE Leader).
-        </QuickSummaryBox>
+        <>
+          <QuickSummaryBox label="Quick Answer: When Do Dubai & DIFC Companies Need a Dividends Audit?">
+            Dubai Mainland LLCs, DIFC entities, and UAE Free Zone companies need a{" "}
+            <strong className="text-[#0D1B2A] font-semibold">statutory dividends audit</strong> whenever distributing interim or final shareholder profits. Under UAE Commercial Companies Law (Federal Decree-Law No. 32/2021) and DIFC Companies Law, audited IFRS accounts certify realized retained earnings, mandatory 10% legal reserves, and post-payout solvency required by UAE banks and FTA compliance—delivered in{" "}
+            <strong className="text-[#1B4332] font-semibold">5 business days</strong> by DiasUAE (SHAMS Licence 2646813.01, 3x Clutch 2026 UAE Leader).
+          </QuickSummaryBox>
+          <DividendsAuditEstimator />
+        </>
       }
       subtitle="Guaranteed 5-business-day turnaround for Interim & Final Dividends Audit reports across Dubai Mainland, DIFC, and UAE Free Zones—verifying distributable profits under Federal Decree-Law No. 32 of 2021, bank remittance KYC, and 0% UAE dividend tax protection."
       metadataStrip={[
@@ -456,6 +460,66 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
       customTopSection={statutoryFrameworkSection}
       bottomAttributionSlot={
         <>
+          <section
+            aria-labelledby="ru-dividends-heading"
+            lang="ru"
+            className="bg-[#F8FAFC] py-12 border-b border-[#E2E8F0]"
+          >
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <details
+                open
+                className="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] border-l-4 border-l-[#C5A059] p-6 sm:p-8 shadow-xs"
+              >
+                <summary
+                  id="ru-dividends-heading"
+                  className="font-display text-xl sm:text-2xl font-bold text-[#070D19] tracking-tight cursor-pointer list-none flex flex-wrap items-center justify-between gap-2"
+                >
+                  <span>Аудит дивидендов в Дубае и ОАЭ (Краткая памятка)</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#856422]">
+                    RU · 5 рабочих дней
+                  </span>
+                </summary>
+                <p className="mt-3 text-sm sm:text-[15px] text-[#475569] leading-relaxed max-w-3xl">
+                  Компании в Dubai Mainland, DIFC и Free Zones обязаны подтверждать распределяемую прибыль перед выплатой промежуточных или годовых дивидендов. Команда <strong className="text-[#070D19]">DiasUAE</strong> (SHAMS Licence 2646813.01) проводит проверку по МСФО (IFRS), расчёт обязательного 10% резерва и подготовку сертификата для банка за <strong className="text-[#1B4332]">5 рабочих дней</strong>.
+                </p>
+                <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 space-y-1.5">
+                    <h3 className="font-display text-sm font-bold text-[#070D19]">
+                      Зачем нужен аудит распределяемой прибыли?
+                    </h3>
+                    <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed">
+                      По Федеральному указу-закону № 32/2021 и правилам DIFC выплата дивидендов возможна только из подтверждённой чистой прибыли после формирования 10% законного резерва и проверки платёжеспособности.
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 space-y-1.5">
+                    <h3 className="font-display text-sm font-bold text-[#070D19]">
+                      Какой срок подготовки заключения?
+                    </h3>
+                    <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed">
+                      При наличии актуальной оборотной ведомости и банковских выписок полный аудит дивидендов и письмо для банков ОАЭ (ENBD, FAB, ADCB, Mashreq) выпускаются за 5 рабочих дней.
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 space-y-1.5">
+                    <h3 className="font-display text-sm font-bold text-[#070D19]">
+                      Как получить расчёт и чек-лист?
+                    </h3>
+                    <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed">
+                      Напишите Глену Диасу в{" "}
+                      <a
+                        href="https://wa.me/971529226958?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%BD%D1%83%D0%B6%D0%B5%D0%BD%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%20%D0%B2%20%D0%9E%D0%90%D0%AD."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-[#1B4332] underline"
+                      >
+                        WhatsApp (+971 52 922 6958)
+                      </a>{" "}
+                      для бесплатной 15-минутной консультации и фиксированной стоимости.
+                    </p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </section>
           <MonthlyPackageConversionStrip onNavigate={navigate} />
           <TaxAgentReviewStrip />
         </>

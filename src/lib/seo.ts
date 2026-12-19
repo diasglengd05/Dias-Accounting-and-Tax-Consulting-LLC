@@ -6,6 +6,9 @@ import {
   DEFAULT_OG_IMAGE_WIDTH,
   SITE_NAME,
   SITE_URL,
+  inferOgImageType,
+  isVerifiedBrandOgImage,
+  resolveRouteOgImage,
 } from "./seoConfig";
 
 export const CANONICAL_DOMAIN = SITE_URL;
@@ -582,27 +585,40 @@ export function applyPageSEO({
   ) as HTMLLinkElement | null;
   if (hreflangDefault) hreflangDefault.setAttribute("href", canonicalUrl);
 
-  // Resolve social image (always absolute HTTPS PNG/JPEG; defaults to /og-image.png)
-  const resolvedOgImage = ogImage
+  // Resolve social image (always absolute HTTPS raster PNG/JPEG/WebP; never SVG)
+  const routeDefaultImage = resolveRouteOgImage(cleanPath);
+  const normalizedInputImage = ogImage
     ? ogImage.startsWith("http")
       ? ogImage
       : `${CANONICAL_DOMAIN}${ogImage.startsWith("/") ? "" : "/"}${ogImage}`
-    : DEFAULT_OG_IMAGE;
+    : "";
+  const isUnsupportedSvg =
+    normalizedInputImage.includes("/api/og") ||
+    normalizedInputImage.split("?")[0].toLowerCase().endsWith(".svg");
+  const resolvedOgImage =
+    normalizedInputImage && !isUnsupportedSvg ? normalizedInputImage : routeDefaultImage;
+  const resolvedOgImageType = inferOgImageType(resolvedOgImage);
   const resolvedOgAlt = ogImageAlt || cleanTitle || DEFAULT_OG_IMAGE_ALT;
 
   // Open Graph tags
   upsertMeta("property", "og:site_name", SITE_NAME);
   upsertMeta("property", "og:type", ogType);
   upsertMeta("property", "og:locale", "en_AE");
+  upsertMeta("property", "og:locale:alternate", "ar_AE");
   upsertMeta("property", "og:title", cleanTitle);
   upsertMeta("property", "og:description", cleanDescription);
   upsertMeta("property", "og:url", canonicalUrl);
   upsertMeta("property", "og:image", resolvedOgImage);
   upsertMeta("property", "og:image:secure_url", resolvedOgImage);
-  upsertMeta("property", "og:image:width", DEFAULT_OG_IMAGE_WIDTH);
-  upsertMeta("property", "og:image:height", DEFAULT_OG_IMAGE_HEIGHT);
+  upsertMeta("property", "og:image:type", resolvedOgImageType);
+  if (isVerifiedBrandOgImage(resolvedOgImage)) {
+    upsertMeta("property", "og:image:width", DEFAULT_OG_IMAGE_WIDTH);
+    upsertMeta("property", "og:image:height", DEFAULT_OG_IMAGE_HEIGHT);
+  } else {
+    removeMeta("property", "og:image:width");
+    removeMeta("property", "og:image:height");
+  }
   upsertMeta("property", "og:image:alt", resolvedOgAlt);
-  removeMeta("property", "og:image:type");
 
   // Article-specific Open Graph tags
   if (ogType === "article") {
@@ -623,6 +639,7 @@ export function applyPageSEO({
 
   // Twitter / X Card tags
   upsertMeta("name", "twitter:card", "summary_large_image");
+  upsertMeta("name", "twitter:domain", "diasuae.ae");
   upsertMeta("name", "twitter:title", cleanTitle);
   upsertMeta("name", "twitter:description", cleanDescription);
   upsertMeta("name", "twitter:url", canonicalUrl);

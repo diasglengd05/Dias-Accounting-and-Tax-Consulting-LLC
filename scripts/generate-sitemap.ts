@@ -113,7 +113,9 @@ export function generateSitemapXml(domain = "https://diasuae.ae"): string {
     const lowerSlug = post.slug.toLowerCase();
     const REDIRECTED_DUPLICATE_SLUGS = new Set([
       "uae-tax-residency-certificate-trc-fees-emaratax-guide-2026",
-      "uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
+      "uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026",
+      "uae-corporate-tax-deregistration-liquidation-penalties-2026",
+      "uae-connected-person-transfer-pricing-rules-director-salary-2026",
       "uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026",
       "uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide",
       "ifc-dtec-dividend-audit-rules-0-corporate-tax-compliance-guide-2026",

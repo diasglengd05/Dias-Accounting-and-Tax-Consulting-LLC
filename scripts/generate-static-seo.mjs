@@ -42,9 +42,63 @@ const DIST_DIR = path.join(ROOT_DIR, "dist");
 const PUBLIC_DIR = path.join(ROOT_DIR, "public");
 
 const SITE_URL = "https://diasuae.ae";
-const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
+const OG_IMAGES = {
+  home: `${SITE_URL}/og-image.jpg`,
+  pricing: `${SITE_URL}/og/pricing.jpg`,
+  difc: `${SITE_URL}/og/difc-tax.jpg`,
+  sharjah: `${SITE_URL}/og/sharjah-shams.jpg`,
+  dividends: `${SITE_URL}/og/dividends-audit.jpg`,
+  calculator: `${SITE_URL}/og/tax-calculator.jpg`,
+};
+const DEFAULT_OG_IMAGE = OG_IMAGES.home;
 const DEFAULT_ROBOTS =
   "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
+
+function resolveRouteOgImage(routePath) {
+  const clean = (routePath || "/").split("?")[0].split("#")[0].toLowerCase().replace(/\/+$/, "") || "/";
+  if (clean === "/pricing") return OG_IMAGES.pricing;
+  if (clean === "/tax-planning-difc") return OG_IMAGES.difc;
+  if (clean === "/corporate-tax-sharjah-shams") return OG_IMAGES.sharjah;
+  if (clean === "/dividends-audit") return OG_IMAGES.dividends;
+  if (
+    clean === "/uae-tax-planner" ||
+    clean === "/uae-vat-calculator" ||
+    clean === "/fta-deadlines" ||
+    clean === "/small-business-tax-relief"
+  ) {
+    return OG_IMAGES.calculator;
+  }
+  return OG_IMAGES.home;
+}
+
+function resolveTopicBlogOgImage(slug, title, category) {
+  const haystack = `${slug || ""} ${title || ""} ${category || ""}`.toLowerCase();
+  if (/difc|dtec|qfzp/.test(haystack)) return OG_IMAGES.difc;
+  if (/sharjah|shams|saif|hamriyah|srtip/.test(haystack)) return OG_IMAGES.sharjah;
+  if (/dividend/.test(haystack)) return OG_IMAGES.dividends;
+  if (/pric|package|cost|fee/.test(haystack)) return OG_IMAGES.pricing;
+  if (/calculator|planner|deadline|small-business-relief|sbr/.test(haystack)) {
+    return OG_IMAGES.calculator;
+  }
+  return OG_IMAGES.home;
+}
+
+function inferOgImageType(imageUrl) {
+  const clean = (imageUrl || "").split("?")[0].split("#")[0].toLowerCase();
+  if (clean.endsWith(".png")) return "image/png";
+  if (clean.endsWith(".webp")) return "image/webp";
+  if (clean.endsWith(".gif")) return "image/gif";
+  return "image/jpeg";
+}
+
+function isVerifiedBrandOgImage(imageUrl) {
+  const clean = (imageUrl || "").split("?")[0].split("#")[0].toLowerCase();
+  return (
+    clean === `${SITE_URL}/og-image.jpg` ||
+    clean === `${SITE_URL}/og-image.png` ||
+    clean.startsWith(`${SITE_URL}/og/`)
+  );
+}
 
 const FALLBACK_TOP_TAX_POST = {
   id: "top-tax-mistakes-uae-companies-make",
@@ -111,9 +165,9 @@ const STATIC_ROUTES = [
   },
   {
     path: "/tax-planning-difc",
-    title: "DIFC Tax Planning & 0% QFZP Compliance Services | DiasUAE",
+    title: "DIFC Tax Planning & 0% QFZP Compliance (2026–2027) | DiasUAE",
     description:
-      "DIFC corporate tax planning, 0% QFZP substance, 5% de minimis checks & mandatory IFRS audit readiness for DIFC & Free Zones. WhatsApp +971 52 922 6958.",
+      "DIFC corporate tax consultants for 0% QFZP substance, 5% de minimis checks, mandatory IFRS audits & annual retainers. 3x Clutch 2026 Leader.",
     keywords:
       "DIFC Corporate Tax Planning, DTEC Accounting & Bookkeeping, 0% Qualifying Free Zone Person QFZP Compliance, DIFC Dividend Audits, 5% UAE VAT Filing",
     h1: "DIFC Tax Planning, Compliance & Accounting Services",
@@ -128,9 +182,9 @@ const STATIC_ROUTES = [
   },
   {
     path: "/corporate-tax-sharjah-shams",
-    title: "Corporate Tax & Accounting in Sharjah & SHAMS | DiasUAE",
+    title: "Corporate Tax Consultant Sharjah & SHAMS (2026–2027) | DiasUAE",
     description:
-      "SHAMS-licensed accounting & tax consultancy in Sharjah (Licence 2646813.01). Fixed-fee IFRS books, Corporate Tax & 5% VAT for SHAMS, SAIF, Hamriyah & Mainland.",
+      "SHAMS-licensed tax & accounting consultancy in Sharjah (Licence 2646813.01). Fixed-fee Corporate Tax, 5% VAT & IFRS books from AED 4,000/yr + 5% VAT.",
     keywords:
       "Corporate Tax Sharjah, SHAMS Accounting Firm, Sharjah Media City Tax Consultant, SAIF Zone Corporate Tax, Hamriyah Free Zone ISRS 4400 AUP, SRTIP Accounting Services",
     h1: "Corporate Tax & Accounting Consultants in Sharjah & SHAMS",
@@ -146,9 +200,9 @@ const STATIC_ROUTES = [
   },
   {
     path: "/dividends-audit",
-    title: "Dividends Audit Dubai & UAE (5-Day Turnaround) | DiasUAE",
+    title: "Dividends Audit Dubai & UAE | 5-Day Turnaround | DiasUAE",
     description:
-      "Fast-track 5-day statutory dividends audit & distributable profit verification for Dubai, DIFC & Free Zone firms. Fixed-fee IFRS books from AED 4,000/yr.",
+      "Need a statutory dividends audit in Dubai, DIFC or Free Zones? Verified distributable profits in 5 business days + clear checklist. WhatsApp +971 52 922 6958.",
     keywords:
       "dividends audit dubai, interim and final dividends audit, DIFC statutory dividends audit, UAE mainland dividends audit, dividend distribution certification",
     h1: "Dividends Audit Dubai: 5-Day Statutory IFRS Reports",
@@ -160,6 +214,7 @@ const STATIC_ROUTES = [
       { label: "UAE Accounting Packages & Pricing", href: "/pricing" },
       { label: "Contact DiasUAE Audit Desk", href: "/contact" },
     ],
+    bodyHtml: `<section lang="ru" style="margin-top:2rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #c5a059;border-radius:14px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;font-weight:700;color:#070d19;margin:0 0 0.5rem 0;">Аудит дивидендов в Дубае и ОАЭ (Краткая памятка)</h2><p style="margin:0 0 0.75rem 0;color:#475569;">Компании в Dubai Mainland, DIFC и Free Zones обязаны подтверждать распределяемую прибыль перед выплатой промежуточных или годовых дивидендов. DiasUAE (SHAMS Licence 2646813.01) выпускает отчёт по МСФО (IFRS) и письмо для банка за 5 рабочих дней.</p><h3 style="font-size:1rem;color:#070d19;margin:0.75rem 0 0.25rem 0;">Зачем нужен аудит распределяемой прибыли?</h3><p style="margin:0;color:#475569;">По Федеральному указу-закону № 32/2021 и правилам DIFC выплата дивидендов возможна только из подтверждённой чистой прибыли после 10% резерва.</p><h3 style="font-size:1rem;color:#070d19;margin:0.75rem 0 0.25rem 0;">Какой срок подготовки заключения?</h3><p style="margin:0;color:#475569;">5 рабочих дней при наличии оборотной ведомости и банковских выписок.</p><h3 style="font-size:1rem;color:#070d19;margin:0.75rem 0 0.25rem 0;">Как получить расчёт и чек-лист?</h3><p style="margin:0;color:#475569;">Напишите Глену Диасу в WhatsApp (+971 52 922 6958) для бесплатной 15-минутной консультации.</p></section>`,
   },
   {
     path: "/fta-deadlines",
@@ -199,9 +254,9 @@ const STATIC_ROUTES = [
   },
   {
     path: "/uae-tax-planner",
-    title: "UAE Corporate Tax Calculator 2026–2027 (9% & 0% SBR)",
+    title: "UAE Tax Calculator 2026–2027 (9% Corporate Tax & 0% SBR)",
     description:
-      "Free 2026–2027 UAE Corporate Tax calculator: compare standard 9% CT above AED 375k, Small Business Relief (AED 3M cap) & 0% Free Zone QFZP.",
+      "Free UAE Tax 2027 calculator: instantly compare 9% Corporate Tax above AED 375k, 0% Small Business Relief (to 2029) & 0% Free Zone QFZP. Updated for 2027.",
     keywords:
       "UAE Corporate Tax Calculator 2026, 5% UAE VAT Calculator, Free Zone QFZP Calculator, Small Business Relief AED 3M, DiasUAE",
     h1: "Free 2026 UAE Corporate Tax, Small Business Relief & 5% VAT Calculator",
@@ -213,6 +268,7 @@ const STATIC_ROUTES = [
       { label: "Small Business Relief (0% SBR) Guide", href: "/small-business-tax-relief" },
       { label: "Fixed-Fee Accounting Packages", href: "/pricing" },
     ],
+    bodyHtml: `<aside style="margin-top:2rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #1b4332;border-radius:14px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;font-weight:700;color:#070d19;margin:0 0 0.5rem 0;">What Changes for UAE Tax in 2027?</h2><ul style="margin:0;padding-left:1.25rem;color:#475569;"><li><strong>Mandatory Peppol E-Invoicing Rollout:</strong> Phased B2B/B2G compliance begins 1 Jan 2027 (revenue &ge; AED 50M) and 1 Jul 2027 (SMEs &lt; AED 50M).</li><li><strong>IFRS for SMEs (3rd Edition):</strong> Updated lease, revenue, and fair-value rules apply for annual periods starting 1 Jan 2027.</li><li><strong>Extended 0% Small Business Relief (Through 2029):</strong> Resident entities up to AED 3M revenue remain eligible through 31 Dec 2029.</li><li><strong>9-Month Corporate Tax Filing Deadlines:</strong> All registered entities must file annual CT returns within 9 months of financial year-end.</li></ul></aside>`,
   },
   {
     path: "/uae-vat-calculator",
@@ -764,13 +820,23 @@ function buildRouteDocument(template, routeMeta, staticInnerHtml, hydrationScrip
     () => `<link rel="alternate" hreflang="x-default" href="${escapedCanonical}" />`
   );
 
-  const ogImage = routeMeta.ogImage || DEFAULT_OG_IMAGE;
+  const rawOgImage = routeMeta.ogImage || DEFAULT_OG_IMAGE;
+  const ogImage =
+    rawOgImage.includes("/api/og") || rawOgImage.split("?")[0].toLowerCase().endsWith(".svg")
+      ? DEFAULT_OG_IMAGE
+      : rawOgImage;
+  const ogImageType = inferOgImageType(ogImage);
   doc = replaceMetaByProperty(doc, "og:type", routeMeta.ogType || "website");
   doc = replaceMetaByProperty(doc, "og:url", routeMeta.canonicalUrl);
   doc = replaceMetaByProperty(doc, "og:title", routeMeta.title);
   doc = replaceMetaByProperty(doc, "og:description", routeMeta.description);
   doc = replaceMetaByProperty(doc, "og:image", ogImage);
   doc = replaceMetaByProperty(doc, "og:image:secure_url", ogImage);
+  doc = replaceMetaByProperty(doc, "og:image:type", ogImageType);
+  if (!isVerifiedBrandOgImage(ogImage)) {
+    doc = doc.replace(/\s*<meta\s+property="og:image:width"[^>]*\/?>/gi, "");
+    doc = doc.replace(/\s*<meta\s+property="og:image:height"[^>]*\/?>/gi, "");
+  }
   doc = replaceMetaByProperty(doc, "og:image:alt", routeMeta.ogImageAlt || routeMeta.title);
 
   doc = replaceMetaByName(doc, "twitter:url", routeMeta.canonicalUrl);
@@ -793,6 +859,7 @@ function buildRouteDocument(template, routeMeta, staticInnerHtml, hydrationScrip
       routeMeta.articleSection
         ? `    <meta property="article:section" content="${escapeHtmlAttr(routeMeta.articleSection)}" />`
         : "",
+      `    <meta property="article:publisher" content="https://ae.linkedin.com/company/diasaccounting" />`,
     ]
       .filter(Boolean)
       .join("\n");
@@ -1003,6 +1070,7 @@ async function run() {
       eyebrow: route.eyebrow,
       h1: route.h1,
       summary: route.summary,
+      bodyHtml: route.bodyHtml || "",
       highlights,
     });
 
@@ -1041,7 +1109,7 @@ async function run() {
         description,
         canonicalUrl,
         ogType: "website",
-        ogImage: DEFAULT_OG_IMAGE,
+        ogImage: resolveRouteOgImage(route.path),
         ogImageAlt: route.title,
         jsonLdScripts,
       },
@@ -1079,7 +1147,7 @@ async function run() {
       ? post.image.startsWith("http")
         ? post.image
         : `${SITE_URL}${post.image.startsWith("/") ? "" : "/"}${post.image}`
-      : DEFAULT_OG_IMAGE;
+      : resolveTopicBlogOgImage(post.slug, post.title, primaryCategory);
 
     const contextualSharjahCallout = /(?:zoho-books|deregistration|e-invoicing|vat)/i.test(
       post.slug
@@ -1087,11 +1155,19 @@ async function run() {
       ? `<aside style="margin-top:2rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #1b4332;border-radius:14px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:700;color:#070d19;margin:0 0 0.5rem 0;">Operating in Sharjah, SHAMS, SAIF Zone, or Hamriyah?</h2><p style="margin:0 0 0.75rem 0;color:#475569;">Review local EmaraTax Corporate Tax registration, 0% QFZP audit rules, 5% VAT filing, and fixed-fee IFRS bookkeeping with unlimited transactions from AED 4,000/year (+ 5% VAT).</p><a href="/corporate-tax-sharjah-shams" style="color:#1b4332;font-weight:700;text-decoration:underline;">Sharjah &amp; SHAMS Tax Guide &rarr;</a></aside>`
       : "";
 
+    const contextualDifcSlugs = new Set([
+      "uae-dividends-capital-gains-tax-participation-exemption-guide-2026-2027",
+      "uae-transfer-pricing-related-party-connected-persons-guide-2026-2027",
+    ]);
+    const contextualDifcCallout = contextualDifcSlugs.has(post.slug)
+      ? `<aside style="margin-top:1.5rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #c5a059;border-radius:14px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:700;color:#070d19;margin:0 0 0.5rem 0;">DIFC Holding Company or 0% Free Zone Entity?</h2><p style="margin:0 0 0.75rem 0;color:#475569;">Protect your 0% QFZP status with DIFC economic substance reviews, 5% de minimis tracking, Transfer Pricing Local/Master File compliance, and mandatory IFRS audit readiness.</p><a href="/tax-planning-difc" style="color:#1b4332;font-weight:700;text-decoration:underline;">Explore DIFC Tax Planning &amp; 0% QFZP Services &rarr;</a></aside>`
+      : "";
+
     const staticInnerHtml = buildStaticShellHtml({
       eyebrow: primaryCategory,
       h1: post.title,
       summary: post.excerpt || description,
-      bodyHtml: `${post.contentHtml || ""}${contextualSharjahCallout}`,
+      bodyHtml: `${post.contentHtml || ""}${contextualDifcCallout}${contextualSharjahCallout}`,
       postMeta: {
         publishedIso,
         publishedDate: formatReadableDate(post.published),

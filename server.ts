@@ -313,10 +313,22 @@ app.use((req, res, next) => {
       return "/blog/uae-tax-residency-certificate-trc-corporate-individual-guide-2026-2027";
     }
     if (
-      trimmedLower === "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027" ||
-      trimmedLower === "/blogs/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027"
+      trimmedLower === "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026" ||
+      trimmedLower === "/blogs/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026"
     ) {
-      return "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026";
+      return "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027";
+    }
+    if (
+      trimmedLower === "/blog/uae-corporate-tax-deregistration-liquidation-penalties-2026" ||
+      trimmedLower === "/blogs/uae-corporate-tax-deregistration-liquidation-penalties-2026"
+    ) {
+      return "/blog/uae-corporate-tax-deregistration-guide-deadline-liquidation-penalties-2026-2027";
+    }
+    if (
+      trimmedLower === "/blog/uae-connected-person-transfer-pricing-rules-director-salary-2026" ||
+      trimmedLower === "/blogs/uae-connected-person-transfer-pricing-rules-director-salary-2026"
+    ) {
+      return "/blog/uae-transfer-pricing-related-party-connected-persons-guide-2026-2027";
     }
     if (
       trimmedLower === "/blog/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026" ||
@@ -873,12 +885,45 @@ Connect directly with Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consulta
 });
 
 /**
- * Dynamic Open Graph (OG) Image Generation Endpoint
- * Returns high-resolution 1200x630 SVGs customized on the fly for social sharing & click-through rates
+ * Resolves the best topic-matched 1200x630 raster JPEG OpenGraph card from public/
+ * so Twitter/X, LinkedIn, and WhatsApp always receive a fast, supported raster image (< 200 KB).
+ */
+function resolveRasterOgFile(haystack: string): string {
+  const lower = (haystack || "").toLowerCase();
+  const publicDir = path.join(process.cwd(), "public");
+  let rel = "og-image.jpg";
+  if (/difc|dtec|qfzp/.test(lower)) rel = path.join("og", "difc-tax.jpg");
+  else if (/sharjah|shams|saif|hamriyah|srtip/.test(lower)) rel = path.join("og", "sharjah-shams.jpg");
+  else if (/dividend/.test(lower)) rel = path.join("og", "dividends-audit.jpg");
+  else if (/pric|package|cost|fee/.test(lower)) rel = path.join("og", "pricing.jpg");
+  else if (/calculator|planner|deadline|small-business-relief|sbr/.test(lower)) rel = path.join("og", "tax-calculator.jpg");
+
+  const candidate = path.join(publicDir, rel);
+  if (fs.existsSync(candidate)) return candidate;
+  const fallback = path.join(publicDir, "og-image.jpg");
+  return fs.existsSync(fallback) ? fallback : "";
+}
+
+/**
+ * Dynamic Open Graph (OG) Image Endpoint
+ * Serves verified 1200x630 raster JPEG social cards by default for Twitter, LinkedIn & WhatsApp compatibility.
+ * Pass ?format=svg to explicitly inspect the dynamic SVG variant.
  */
 app.get(["/api/og", "/api/og/image"], (req, res) => {
   try {
-    const { title, author, role, tag, date, readTime, summary, id } = req.query;
+    const { title, author, role, tag, date, readTime, summary, id, format } = req.query;
+
+    if (format !== "svg") {
+      const rasterFile = resolveRasterOgFile(
+        `${typeof id === "string" ? id : ""} ${typeof title === "string" ? title : ""} ${typeof tag === "string" ? tag : ""}`
+      );
+      if (rasterFile) {
+        res.setHeader("Content-Type", "image/jpeg");
+        res.setHeader("Cache-Control", "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800");
+        res.setHeader("Access-Control-Allow-Origin", "*");
+        return res.status(200).sendFile(rasterFile);
+      }
+    }
 
     const svg = generateOgSvg({
       title: typeof title === "string" ? title : undefined,
@@ -896,7 +941,12 @@ app.get(["/api/og", "/api/og/image"], (req, res) => {
     res.setHeader("Access-Control-Allow-Origin", "*");
     return res.status(200).send(svg);
   } catch (err: any) {
-    console.error("[OG Generator] Error generating SVG card:", err);
+    console.error("[OG Generator] Error serving OG card:", err);
+    const fallback = resolveRasterOgFile("");
+    if (fallback) {
+      res.setHeader("Content-Type", "image/jpeg");
+      return res.status(200).sendFile(fallback);
+    }
     res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
     return res.status(200).send(generateOgSvg({}));
   }
@@ -907,9 +957,21 @@ app.get(["/api/og", "/api/og/image"], (req, res) => {
  */
 app.get("/api/og/blog/:id", (req, res) => {
   try {
-    // Strip optional .svg or .png extension from ID parameter
+    const isSvgRequest = req.query.format === "svg" || (req.params.id || "").toLowerCase().endsWith(".svg");
     const blogId = (req.params.id || "").replace(/\.(svg|png|jpg|jpeg|webp)$/i, "");
     const { title, author, role, tag, date, readTime, summary } = req.query;
+
+    if (!isSvgRequest) {
+      const rasterFile = resolveRasterOgFile(
+        `${blogId} ${typeof title === "string" ? title : ""} ${typeof tag === "string" ? tag : ""}`
+      );
+      if (rasterFile) {
+        res.setHeader("Content-Type", "image/jpeg");
+        res.setHeader("Cache-Control", "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800");
+        res.setHeader("Access-Control-Allow-Origin", "*");
+        return res.status(200).sendFile(rasterFile);
+      }
+    }
 
     const svg = generateOgSvg({
       id: blogId,
@@ -928,6 +990,11 @@ app.get("/api/og/blog/:id", (req, res) => {
     return res.status(200).send(svg);
   } catch (err: any) {
     console.error("[OG Generator Blog ID] Error:", err);
+    const fallback = resolveRasterOgFile("");
+    if (fallback) {
+      res.setHeader("Content-Type", "image/jpeg");
+      return res.status(200).sendFile(fallback);
+    }
     res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
     return res.status(200).send(generateOgSvg({}));
   }

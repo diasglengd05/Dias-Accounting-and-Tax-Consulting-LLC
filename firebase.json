@@ -125,13 +125,33 @@
         "type": 301
       },
       {
-        "source": "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
-        "destination": "https://diasuae.ae/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026",
+        "source": "/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026",
+        "destination": "https://diasuae.ae/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
         "type": 301
       },
       {
-        "source": "/blogs/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
-        "destination": "https://diasuae.ae/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026",
+        "source": "/blogs/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026",
+        "destination": "https://diasuae.ae/blog/uae-wps-payroll-gratuity-dews-savings-scheme-ifrs-2026-2027",
+        "type": 301
+      },
+      {
+        "source": "/blog/uae-corporate-tax-deregistration-liquidation-penalties-2026",
+        "destination": "https://diasuae.ae/blog/uae-corporate-tax-deregistration-guide-deadline-liquidation-penalties-2026-2027",
+        "type": 301
+      },
+      {
+        "source": "/blogs/uae-corporate-tax-deregistration-liquidation-penalties-2026",
+        "destination": "https://diasuae.ae/blog/uae-corporate-tax-deregistration-guide-deadline-liquidation-penalties-2026-2027",
+        "type": 301
+      },
+      {
+        "source": "/blog/uae-connected-person-transfer-pricing-rules-director-salary-2026",
+        "destination": "https://diasuae.ae/blog/uae-transfer-pricing-related-party-connected-persons-guide-2026-2027",
+        "type": 301
+      },
+      {
+        "source": "/blogs/uae-connected-person-transfer-pricing-rules-director-salary-2026",
+        "destination": "https://diasuae.ae/blog/uae-transfer-pricing-related-party-connected-persons-guide-2026-2027",
         "type": 301
       },
       {

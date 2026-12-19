@@ -15,6 +15,7 @@ import PageNavigation from "../components/PageNavigation";
 import PageFooter from "../components/PageFooter";
 import PageMainTransition from "../components/PageMainTransition";
 import QuickSummaryBox from "../components/QuickSummaryBox";
+import SharjahZoneTaxChecker from "../components/SharjahZoneTaxChecker";
 import TaxAgentReviewStrip from "../components/TaxAgentReviewStrip";
 import { ClutchAwardBadge, CLUTCH_AWARD_CAPTION } from "../components/ClutchBadges";
 import {
@@ -37,9 +38,9 @@ interface SharjahShamsTaxPageProps {
 export const SHARJAH_SHAMS_CANONICAL_PATH = "/corporate-tax-sharjah-shams";
 export const SHARJAH_SHAMS_PAGE_URL = `${SITE_URL}${SHARJAH_SHAMS_CANONICAL_PATH}`;
 export const SHARJAH_SHAMS_PAGE_TITLE =
-  "Corporate Tax & Accounting in Sharjah & SHAMS | DiasUAE";
+  "Corporate Tax Consultant Sharjah & SHAMS (2026–2027) | DiasUAE";
 export const SHARJAH_SHAMS_PAGE_DESC =
-  "SHAMS-licensed accounting & tax consultancy in Sharjah (Licence 2646813.01). Fixed-fee IFRS books, Corporate Tax & 5% VAT for SHAMS, SAIF, Hamriyah & Mainland.";
+  "SHAMS-licensed tax & accounting consultancy in Sharjah (Licence 2646813.01). Fixed-fee Corporate Tax, 5% VAT & IFRS books from AED 4,000/yr + 5% VAT.";
 
 export function buildSharjahShamsAccountingServiceSchema(): Record<string, unknown> {
   return {
@@ -264,6 +265,9 @@ export const SharjahShamsTaxPage: React.FC<SharjahShamsTaxPageProps> = ({
                 <strong className="text-[#1B4332] font-semibold">0% Small Business Relief</strong> (extended to 2029), while 0% QFZPs must maintain substance, stay within the 5% / AED 5M de minimis cap, and prepare audited statements under{" "}
                 <strong className="text-[#070D19] font-semibold">Ministerial Decision No. 84 of 2025</strong>.
               </QuickSummaryBox>
+
+              {/* Interactive Above-the-Fold Sharjah Zone Tax Checker */}
+              <SharjahZoneTaxChecker />
 
               {/* Dual CTA Buttons */}
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">

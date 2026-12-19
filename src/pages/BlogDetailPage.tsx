@@ -404,6 +404,40 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
               <TrcChecklistCtaBanner onNavigate={onNavigate} />
             )}
 
+            {/* Prominent Contextual DIFC Tax Planning Callout for Participation Exemption & Transfer Pricing Guides */}
+            {(post.slug ===
+              "uae-dividends-capital-gains-tax-participation-exemption-guide-2026-2027" ||
+              post.slug ===
+                "uae-transfer-pricing-related-party-connected-persons-guide-2026-2027") && (
+              <aside
+                aria-label="DIFC Tax Planning and 0% QFZP Compliance"
+                className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] border-l-4 border-l-[#C5A059] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-xs"
+              >
+                <div className="space-y-1.5 max-w-xl">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#856422]">
+                    DIFC &amp; Free Zone Desk · 3x Clutch 2026 UAE Leader
+                  </span>
+                  <h2 className="font-display text-lg font-bold text-[#070D19] tracking-tight">
+                    DIFC Holding Company or 0% Free Zone Entity?
+                  </h2>
+                  <p className="text-sm text-[#475569] leading-relaxed">
+                    Protect your 0% QFZP status with DIFC economic substance reviews, 5% de minimis monitoring, arm&apos;s-length Transfer Pricing schedules, and mandatory IFRS audit readiness.
+                  </p>
+                </div>
+                <a
+                  href="/tax-planning-difc"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/tax-planning-difc");
+                  }}
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1B4332] hover:bg-[#143326] text-white text-sm font-semibold transition-colors shrink-0"
+                >
+                  <span>DIFC Tax Planning &amp; QFZP</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </aside>
+            )}
+
             {/* Automatic Contextual Sharjah & SHAMS Compliance Callout for High-Intent UAE Guides */}
             {/(?:zoho-books|deregistration|e-invoicing|vat)/i.test(post.slug) && (
               <aside

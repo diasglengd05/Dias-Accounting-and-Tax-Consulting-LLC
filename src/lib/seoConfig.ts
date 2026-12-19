@@ -5,11 +5,78 @@
 
 export const SITE_URL = "https://diasuae.ae";
 export const SITE_NAME = "DiasUAE";
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+export const DEFAULT_OG_IMAGE_TYPE = "image/jpeg";
 export const DEFAULT_OG_IMAGE_WIDTH = "1200";
 export const DEFAULT_OG_IMAGE_HEIGHT = "630";
 export const DEFAULT_OG_IMAGE_ALT =
   "DiasUAE (Dias Accounting and Tax Consulting LLC) — UAE Corporate Tax, VAT & Fixed-Fee IFRS Accounting";
+
+export const OG_IMAGES = {
+  home: `${SITE_URL}/og-image.jpg`,
+  pricing: `${SITE_URL}/og/pricing.jpg`,
+  difc: `${SITE_URL}/og/difc-tax.jpg`,
+  sharjah: `${SITE_URL}/og/sharjah-shams.jpg`,
+  dividends: `${SITE_URL}/og/dividends-audit.jpg`,
+  calculator: `${SITE_URL}/og/tax-calculator.jpg`,
+} as const;
+
+export function resolveRouteOgImage(routePath: string): string {
+  const clean = (routePath || "/").split("?")[0].split("#")[0].toLowerCase().replace(/\/+$/, "") || "/";
+  if (clean === "/pricing") return OG_IMAGES.pricing;
+  if (
+    clean === "/tax-planning-difc" ||
+    clean === "/difc-dtec-accounting" ||
+    clean === "/dtec-accounting" ||
+    clean === "/accounting-services-in-dtec"
+  ) {
+    return OG_IMAGES.difc;
+  }
+  if (clean === "/corporate-tax-sharjah-shams") return OG_IMAGES.sharjah;
+  if (
+    clean === "/dividends-audit" ||
+    clean === "/dividends-audit-dubai" ||
+    clean === "/dividends-audit-uae"
+  ) {
+    return OG_IMAGES.dividends;
+  }
+  if (
+    clean === "/uae-tax-planner" ||
+    clean === "/tax-planner" ||
+    clean === "/tax-calculator" ||
+    clean === "/calculator" ||
+    clean === "/corporate-tax-calculator" ||
+    clean === "/tax-savings" ||
+    clean === "/tax-savings-assessment" ||
+    clean === "/uae-vat-calculator" ||
+    clean === "/vat-calculator" ||
+    clean === "/vat-planner" ||
+    clean === "/fta-deadlines" ||
+    clean === "/tax-deadlines" ||
+    clean === "/deadline-calculator" ||
+    clean === "/small-business-tax-relief"
+  ) {
+    return OG_IMAGES.calculator;
+  }
+  return OG_IMAGES.home;
+}
+
+export function inferOgImageType(imageUrl: string): string {
+  const clean = (imageUrl || "").split("?")[0].split("#")[0].toLowerCase();
+  if (clean.endsWith(".png")) return "image/png";
+  if (clean.endsWith(".webp")) return "image/webp";
+  if (clean.endsWith(".gif")) return "image/gif";
+  return "image/jpeg";
+}
+
+export function isVerifiedBrandOgImage(imageUrl: string): boolean {
+  const clean = (imageUrl || "").split("?")[0].split("#")[0].toLowerCase();
+  return (
+    clean === `${SITE_URL}/og-image.jpg` ||
+    clean === `${SITE_URL}/og-image.png` ||
+    clean.startsWith(`${SITE_URL}/og/`)
+  );
+}
 
 export const BUSINESS_ENTITY = {
   id: `${SITE_URL}/#organization`,

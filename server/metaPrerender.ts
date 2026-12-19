@@ -17,7 +17,13 @@ import {
   SHARJAH_SHAMS_FAQS,
 } from "../src/data/pageFaqs.ts";
 
-const DEFAULT_OG_IMAGE = "https://diasuae.ae/og-image.png";
+import {
+  DEFAULT_OG_IMAGE,
+  OG_IMAGES,
+  inferOgImageType,
+  isVerifiedBrandOgImage,
+  resolveRouteOgImage,
+} from "../src/lib/seoConfig.ts";
 
 export interface MetaOverride {
   title?: string;
@@ -25,14 +31,56 @@ export interface MetaOverride {
   keywords?: string;
   url?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   ogType?: "website" | "article";
   author?: string;
   publishedTime?: string;
+  modifiedTime?: string;
   section?: string;
   isArabic?: boolean;
   schemaMarkup?: string;
   h1?: string;
   robots?: string;
+}
+
+interface SyncedBloggerPostEntry {
+  slug?: string;
+  id?: string;
+  title?: string;
+  excerpt?: string;
+  published?: string;
+  updated?: string;
+  labels?: string[];
+  image?: string | null;
+}
+
+let cachedBloggerPosts: SyncedBloggerPostEntry[] = [];
+let cachedBloggerMtimeMs = 0;
+
+function getSyncedBloggerPosts(): SyncedBloggerPostEntry[] {
+  try {
+    const filePath = path.join(process.cwd(), "public", "blogger-posts.json");
+    if (!fs.existsSync(filePath)) return [];
+    const stat = fs.statSync(filePath);
+    if (stat.mtimeMs !== cachedBloggerMtimeMs || cachedBloggerPosts.length === 0) {
+      const raw = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+      cachedBloggerPosts = Array.isArray(raw) ? raw : Array.isArray(raw?.posts) ? raw.posts : [];
+      cachedBloggerMtimeMs = stat.mtimeMs;
+    }
+    return cachedBloggerPosts;
+  } catch {
+    return cachedBloggerPosts;
+  }
+}
+
+function resolveTopicBlogOgImage(slug: string, title: string, tag: string): string {
+  const haystack = `${slug} ${title} ${tag}`.toLowerCase();
+  if (/difc|dtec|qfzp/.test(haystack)) return OG_IMAGES.difc;
+  if (/sharjah|shams|saif|hamriyah|srtip/.test(haystack)) return OG_IMAGES.sharjah;
+  if (/dividend/.test(haystack)) return OG_IMAGES.dividends;
+  if (/pric|package|cost|fee/.test(haystack)) return OG_IMAGES.pricing;
+  if (/calculator|planner|deadline|small-business-relief|sbr/.test(haystack)) return OG_IMAGES.calculator;
+  return DEFAULT_OG_IMAGE;
 }
 
 const KNOWN_BLOGS: Record<string, { title: string; summary: string; author: string; role: string; tag: string; date: string }> = {
@@ -300,8 +348,45 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
   }
 
   if (blogId) {
-    let blog = KNOWN_BLOGS[blogId];
+    let blog: {
+      title: string;
+      summary: string;
+      author: string;
+      role: string;
+      tag: string;
+      date: string;
+      modifiedDate?: string;
+      image?: string;
+    } | undefined = KNOWN_BLOGS[blogId] ? { ...KNOWN_BLOGS[blogId] } : undefined;
     let dynamicSchema: string | undefined = undefined;
+
+    // 1a. Check synced live Blogger posts first for featured image & latest metadata
+    const syncedMatch = getSyncedBloggerPosts().find(
+      (p) => (p.slug || p.id || "").toLowerCase() === blogId
+    );
+    if (syncedMatch) {
+      const syncedImg =
+        typeof syncedMatch.image === "string" &&
+        syncedMatch.image.trim() &&
+        !syncedMatch.image.includes("/api/og") &&
+        !syncedMatch.image.toLowerCase().endsWith(".svg")
+          ? syncedMatch.image.trim()
+          : undefined;
+      if (!blog) {
+        blog = {
+          title: syncedMatch.title || blogId,
+          summary: syncedMatch.excerpt || syncedMatch.title || "",
+          author: "Glen Dias",
+          role: "Managing Director & UAE Accounting & Tax Consultant",
+          tag: Array.isArray(syncedMatch.labels) && syncedMatch.labels[0] ? syncedMatch.labels[0] : "Corporate Tax",
+          date: syncedMatch.published || "2026-11-01",
+          modifiedDate: syncedMatch.updated || syncedMatch.published || "2026-11-01",
+          image: syncedImg,
+        };
+      } else if (syncedImg && !blog.image) {
+        blog.image = syncedImg;
+      }
+    }
 
     if (!blog) {
       const staticMatch =
@@ -339,15 +424,24 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
             }
           }
         }
-      } catch (err) {
+      } catch {
         // silent fallback
       }
     }
 
     if (blog) {
-      const ogImg = DEFAULT_OG_IMAGE;
+      const ogImg = blog.image
+        ? blog.image.startsWith("http")
+          ? blog.image
+          : `${baseUrl}${blog.image.startsWith("/") ? "" : "/"}${blog.image}`
+        : resolveTopicBlogOgImage(blogId, blog.title, blog.tag);
       const canonicalPostUrl = `${baseUrl}/blog/${blogId}`;
       const publishedIso = blog.date.includes("T") ? blog.date : `${blog.date}T09:00:00+04:00`;
+      const modifiedIso = blog.modifiedDate
+        ? blog.modifiedDate.includes("T")
+          ? blog.modifiedDate
+          : `${blog.modifiedDate}T09:00:00+04:00`
+        : publishedIso;
       const normalizedBlogSchema = JSON.stringify({
         "@context": "https://schema.org",
         "@graph": [
@@ -362,7 +456,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
             description: blog.summary,
             image: ogImg,
             datePublished: publishedIso,
-            dateModified: publishedIso,
+            dateModified: modifiedIso,
             author: {
               "@type": "Person",
               name: blog.author || "Glen Dias",
@@ -385,17 +479,19 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       });
 
       return {
-        title: /\|\s*dias/i.test(blog.title) ? blog.title : `${blog.title} | Dias Accounting`,
+        title: /\|\s*dias/i.test(blog.title) ? blog.title : `${blog.title} | DiasUAE`,
         description: blog.summary,
         keywords: `UAE tax guide, ${blog.tag}, corporate tax Dubai, FTA compliance, ${blog.title.toLowerCase()}`,
         url: canonicalPostUrl,
         ogImage: ogImg,
+        ogImageAlt: blog.title,
         ogType: "article",
         author: blog.author,
         publishedTime: publishedIso,
+        modifiedTime: modifiedIso,
         section: blog.tag,
         isArabic,
-        schemaMarkup: normalizedBlogSchema,
+        schemaMarkup: dynamicSchema || normalizedBlogSchema,
         h1: blog.title,
       };
     }
@@ -496,11 +592,11 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       ],
     });
     return {
-      title: "UAE Corporate Tax Calculator 2026–2027 (9% & 0% SBR)",
-      description: "Free 2026–2027 UAE Corporate Tax calculator: compare standard 9% CT above AED 375k, Small Business Relief (AED 3M cap) & 0% Free Zone QFZP.",
+      title: "UAE Tax Calculator 2026–2027 (9% Corporate Tax & 0% SBR)",
+      description: "Free UAE Tax 2027 calculator: instantly compare 9% Corporate Tax above AED 375k, 0% Small Business Relief (to 2029) & 0% Free Zone QFZP. Updated for 2027.",
       keywords: "UAE Corporate Tax Calculator 2026, 5% UAE VAT Calculator, Free Zone QFZP Calculator, Small Business Relief AED 3M, UAE VAT Input Recovery Tool, Dias Accounting",
       url: `${baseUrl}/uae-tax-planner`,
-      ogImage: DEFAULT_OG_IMAGE,
+      ogImage: OG_IMAGES.calculator,
       ogType: "website",
       isArabic,
       schemaMarkup: plannerWebAppSchema,
@@ -514,7 +610,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       description: "Instant UAE 5% VAT calculator for Form 201 invoices, reverse charge & net/gross AED conversions by DiasUAE. Check AED 375,000 VAT thresholds.",
       keywords: "UAE VAT calculator, 5% VAT planner Dubai, FTA Form 201 calculator, VAT registration threshold UAE AED 375k",
       url: `${baseUrl}/uae-vat-calculator`,
-      ogImage: DEFAULT_OG_IMAGE,
+      ogImage: OG_IMAGES.calculator,
       ogType: "website",
       isArabic,
     };
@@ -528,7 +624,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       keywords:
         "UAE FTA tax deadlines 2026 2027, Dec 31 UAE VAT refund cutoff, Mar 31 UAE E-Invoicing ASP deadline, freelancer corporate tax registration 1M, AED 10000 waiver 7 months, Sep 30 corporate tax filing UAE",
       url: `${baseUrl}/fta-deadlines`,
-      ogImage: DEFAULT_OG_IMAGE,
+      ogImage: OG_IMAGES.calculator,
       ogType: "website",
       isArabic,
       h1: "UAE FTA Tax Deadlines 2026–2027: Complete Calendar",
@@ -605,7 +701,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       description: "Fixed-fee UAE accounting packages with unlimited transactions: Starter AED 4,000/yr, Growth AED 6,000/yr, Enterprise & CFO AED 10,000/yr (+5% VAT).",
       keywords: "Corporate Tax, accounting packages dubai, unlimited transactions accounting uae, fixed fee bookkeeping uae, corporate tax return fee, corporate tax consultants in difc, accounting solutions in uae",
       url: `${baseUrl}/pricing`,
-      ogImage: DEFAULT_OG_IMAGE,
+      ogImage: OG_IMAGES.pricing,
       ogType: "website",
       isArabic,
       schemaMarkup: pricingFaqSchema,
@@ -645,9 +741,9 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
     pathname === "/dtec-accounting" ||
     pathname === "/accounting-services-in-dtec"
   ) {
-    const difcTitle = "DIFC Tax Planning & 0% QFZP Compliance Services | DiasUAE";
+    const difcTitle = "DIFC Tax Planning & 0% QFZP Compliance (2026–2027) | DiasUAE";
     const difcDesc =
-      "DIFC corporate tax planning, 0% QFZP substance, 5% de minimis checks & mandatory IFRS audit readiness for DIFC & Free Zones. WhatsApp +971 52 922 6958.";
+      "DIFC corporate tax consultants for 0% QFZP substance, 5% de minimis checks, mandatory IFRS audits & annual retainers. 3x Clutch 2026 Leader.";
     const difcSchema = JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
@@ -686,7 +782,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       description: difcDesc,
       keywords: "Accounting Services DIFC, DIFC Corporate Tax Planning, 0% Qualifying Free Zone Person (QFZP) Compliance, 5% De Minimis Tracking, DIFC Dividend Audits",
       url: `${baseUrl}/tax-planning-difc`,
-      ogImage: DEFAULT_OG_IMAGE,
+      ogImage: OG_IMAGES.difc,
       ogType: "website",
       isArabic,
       schemaMarkup: difcSchema,
@@ -695,9 +791,9 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
   }
 
   if (pathname === "/corporate-tax-sharjah-shams") {
-    const sharjahTitle = "Corporate Tax & Accounting in Sharjah & SHAMS | DiasUAE";
+    const sharjahTitle = "Corporate Tax Consultant Sharjah & SHAMS (2026–2027) | DiasUAE";
     const sharjahDesc =
-      "SHAMS-licensed accounting & tax consultancy in Sharjah (Licence 2646813.01). Fixed-fee IFRS books, Corporate Tax & 5% VAT for SHAMS, SAIF, Hamriyah & Mainland.";
+      "SHAMS-licensed tax & accounting consultancy in Sharjah (Licence 2646813.01). Fixed-fee Corporate Tax, 5% VAT & IFRS books from AED 4,000/yr + 5% VAT.";
     const sharjahSchema = JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
@@ -754,7 +850,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       keywords:
         "Corporate Tax Sharjah, SHAMS Accounting Firm, Sharjah Media City Tax Consultant, SAIF Zone Corporate Tax, Hamriyah Free Zone ISRS 4400 AUP, SRTIP Accounting Services",
       url: `${baseUrl}/corporate-tax-sharjah-shams`,
-      ogImage: DEFAULT_OG_IMAGE,
+      ogImage: OG_IMAGES.sharjah,
       ogType: "website",
       isArabic,
       schemaMarkup: sharjahSchema,
@@ -780,7 +876,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       description: "Check eligibility for 0% UAE Corporate Tax under Small Business Relief (AED 3M revenue cap extended to 2029). Fixed-fee filing & IFRS books by DiasUAE.",
       keywords: "small business tax relief dubai, UAE small business relief, SBR AED 3M revenue, 0% corporate tax dubai, EmaraTax SBR registration",
       url: `${baseUrl}/small-business-tax-relief`,
-      ogImage: DEFAULT_OG_IMAGE,
+      ogImage: OG_IMAGES.calculator,
       ogType: "website",
       isArabic,
     };
@@ -793,7 +889,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
   ) {
     const dividendsUrl = `${baseUrl}/dividends-audit`;
     const dividendsDesc =
-      "Fast-track 5-day statutory dividends audit & distributable profit verification for Dubai, DIFC & Free Zone firms. Fixed-fee IFRS books from AED 4,000/yr.";
+      "Need a statutory dividends audit in Dubai, DIFC or Free Zones? Verified distributable profits in 5 business days + clear checklist. WhatsApp +971 52 922 6958.";
     const dividendsFaqSchema = JSON.stringify(
       buildFAQPageSchema(ALL_DIVIDEND_SCHEMA_FAQS, `${dividendsUrl}#faqs`, {
         url: dividendsUrl,
@@ -802,11 +898,11 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       })
     );
     return {
-      title: "Dividends Audit Dubai & UAE (5-Day Turnaround) | DiasUAE",
+      title: "Dividends Audit Dubai & UAE | 5-Day Turnaround | DiasUAE",
       description: dividendsDesc,
       keywords: "dividends audit dubai, interim and final dividends audit, DIFC statutory dividends audit, UAE mainland dividends audit, dividend distribution certification",
       url: `${baseUrl}/dividends-audit`,
-      ogImage: DEFAULT_OG_IMAGE,
+      ogImage: OG_IMAGES.dividends,
       ogType: "website",
       isArabic,
       schemaMarkup: dividendsFaqSchema,
@@ -1144,13 +1240,36 @@ export function injectMetaIntoHtml(html: string, meta: MetaOverride): string {
     modified = modified.replace(/<meta name="twitter:url" content="[\s\S]*?" \/>/i, `<meta name="twitter:url" content="${meta.url}" />`);
   }
 
-  if (meta.ogImage) {
-    // Replace og:image
-    modified = modified.replace(/<meta property="og:image" content="[\s\S]*?" \/>/i, `<meta property="og:image" content="${meta.ogImage}" />`);
-    // Replace og:image:secure_url
-    modified = modified.replace(/<meta property="og:image:secure_url" content="[\s\S]*?" \/>/i, `<meta property="og:image:secure_url" content="${meta.ogImage}" />`);
-    // Replace twitter:image
-    modified = modified.replace(/<meta name="twitter:image" content="[\s\S]*?" \/>/i, `<meta name="twitter:image" content="${meta.ogImage}" />`);
+  const resolvedOgImage =
+    meta.ogImage && !meta.ogImage.includes("/api/og") && !meta.ogImage.toLowerCase().endsWith(".svg")
+      ? meta.ogImage
+      : resolveRouteOgImage(meta.url ? new URL(meta.url).pathname : "/");
+  const safeOgImage = escapeHtmlAttr(resolvedOgImage);
+  const safeOgImageType = escapeHtmlAttr(inferOgImageType(resolvedOgImage));
+  const safeOgAlt = escapeHtmlAttr(meta.ogImageAlt || meta.title || "DiasUAE — UAE Corporate Tax, VAT & Fixed-Fee IFRS Accounting");
+
+  // Replace og:image, og:image:secure_url, og:image:type, og:image:alt, twitter:image, twitter:image:alt
+  modified = modified.replace(/<meta property="og:image" content="[\s\S]*?" \/>/i, `<meta property="og:image" content="${safeOgImage}" />`);
+  modified = modified.replace(/<meta property="og:image:secure_url" content="[\s\S]*?" \/>/i, `<meta property="og:image:secure_url" content="${safeOgImage}" />`);
+  if (/<meta property="og:image:type" content="[\s\S]*?" \/>/i.test(modified)) {
+    modified = modified.replace(/<meta property="og:image:type" content="[\s\S]*?" \/>/i, `<meta property="og:image:type" content="${safeOgImageType}" />`);
+  } else {
+    modified = modified.replace(
+      /(<meta property="og:image:secure_url"[^>]*\/>)/i,
+      `$1\n    <meta property="og:image:type" content="${safeOgImageType}" />`
+    );
+  }
+  if (!isVerifiedBrandOgImage(resolvedOgImage)) {
+    // External blog featured images may not be 1200x630; omit fixed dimensions so social crawlers inspect natural dimensions cleanly
+    modified = modified.replace(/\s*<meta property="og:image:width" content="[\s\S]*?" \/>/gi, "");
+    modified = modified.replace(/\s*<meta property="og:image:height" content="[\s\S]*?" \/>/gi, "");
+  }
+  modified = modified.replace(/<meta property="og:image:alt" content="[\s\S]*?" \/>/i, `<meta property="og:image:alt" content="${safeOgAlt}" />`);
+  modified = modified.replace(/<meta name="twitter:image" content="[\s\S]*?" \/>/i, `<meta name="twitter:image" content="${safeOgImage}" />`);
+  modified = modified.replace(/<meta name="twitter:image:alt" content="[\s\S]*?" \/>/i, `<meta name="twitter:image:alt" content="${safeOgAlt}" />`);
+
+  if (meta.isArabic) {
+    modified = modified.replace(/<meta property="og:locale" content="[\s\S]*?" \/>/i, `<meta property="og:locale" content="ar_AE" />`);
   }
 
   if (meta.ogType) {
@@ -1160,12 +1279,17 @@ export function injectMetaIntoHtml(html: string, meta: MetaOverride): string {
   if (meta.author && meta.ogType === "article") {
     const safeAuthor = escapeHtmlAttr(meta.author);
     const safeSection = escapeHtmlAttr(meta.section || "Tax Regulations");
-    const articleTags = `
-    <meta property="article:author" content="${safeAuthor}" />
-    <meta property="article:section" content="${safeSection}" />
-    ${meta.publishedTime ? `<meta property="article:published_time" content="${escapeHtmlAttr(meta.publishedTime)}" />` : ""}
-    <meta property="article:publisher" content="https://www.linkedin.com/company/diasaccounting/" />
-    `;
+    const articleTags = [
+      `    <meta property="article:author" content="${safeAuthor}" />`,
+      `    <meta property="article:section" content="${safeSection}" />`,
+      meta.publishedTime ? `    <meta property="article:published_time" content="${escapeHtmlAttr(meta.publishedTime)}" />` : "",
+      meta.modifiedTime || meta.publishedTime
+        ? `    <meta property="article:modified_time" content="${escapeHtmlAttr(meta.modifiedTime || meta.publishedTime || "")}" />`
+        : "",
+      `    <meta property="article:publisher" content="https://ae.linkedin.com/company/diasaccounting" />`,
+    ]
+      .filter(Boolean)
+      .join("\n");
     modified = modified.replace("</head>", `${articleTags}\n  </head>`);
   }
 
