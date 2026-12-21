@@ -1,8 +1,10 @@
 import React, { useEffect } from "react";
 import {
+  ArrowRight,
   Building2,
   FileCheck2,
   Landmark,
+  MessageCircle,
   Scale,
   ShieldCheck,
   TrendingUp,
@@ -56,9 +58,9 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
   };
 
   useEffect(() => {
-    const pageTitle = "Dividends Audit Dubai & UAE | 5-Day Turnaround | DiasUAE";
+    const pageTitle = "Dividends Audit Dubai & UAE: 5-Day Turnaround | DiasUAE";
     const pageDesc =
-      "Need a statutory dividends audit in Dubai, DIFC or Free Zones? Verified distributable profits in 5 business days + clear checklist. WhatsApp +971 52 922 6958.";
+      "Need a statutory dividends audit in Dubai, DIFC or UAE Free Zones? Verify distributable profits in 5 days. Interactive checklist, English & Russian support.";
     const canonicalPath = "/dividends-audit";
     const pageUrl = `https://diasuae.ae${canonicalPath}`;
 
@@ -433,7 +435,35 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
       currentPath="/dividends-audit"
       breadcrumbName="Dividends Audit Dubai"
       eyebrow="5-Business-Day Turnaround · DIFC & UAE Mainland Statutory Dividends Audit"
-      title="Dividends Audit Dubai: 5-Day Statutory IFRS Reports"
+      title="5-Day Statutory Dividends Audit in Dubai, DIFC & UAE Free Zones"
+      subtitle="Distribute profits legally without director liability or bank compliance delays. Run our 30-second document & turnaround checker before moving funds—support available in English and Russian."
+      heroTrustStrip="5 Business-Day Turnaround · Interim & Annual IFRS Verification · DIFC, DMCC, SHAMS & Mainland · Поддержка на русском (Аудит дивидендов в Дубае)"
+      heroActions={
+        <>
+          <a
+            href="#dividends-audit-estimator"
+            onClick={(e) => {
+              e.preventDefault();
+              document
+                .getElementById("dividends-audit-estimator")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+            className="min-h-[48px] px-6 py-3 rounded-xl bg-[#1B4332] hover:bg-[#143326] text-white text-sm font-semibold transition-colors inline-flex items-center gap-2 shadow-xs"
+          >
+            <span>Check Required Audit Documents (30s)</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
+          </a>
+          <a
+            href="https://wa.me/971529226958?text=Hi%20Glen%2C%20I%20would%20like%20to%20reserve%20a%205-day%20statutory%20dividends%20audit%20slot."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[48px] px-5 py-3 rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#0D1B2A] text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors inline-flex items-center gap-2"
+          >
+            <MessageCircle className="w-4 h-4 text-[#C5A059] shrink-0" />
+            <span>WhatsApp Glen Dias for 5-Day Slot</span>
+          </a>
+        </>
+      }
       quickSummary={
         <>
           <QuickSummaryBox label="Quick Answer: When Do Dubai & DIFC Companies Need a Dividends Audit?">
@@ -444,7 +474,6 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
           <DividendsAuditEstimator />
         </>
       }
-      subtitle="Guaranteed 5-business-day turnaround for Interim & Final Dividends Audit reports across Dubai Mainland, DIFC, and UAE Free Zones—verifying distributable profits under Federal Decree-Law No. 32 of 2021, bank remittance KYC, and 0% UAE dividend tax protection."
       metadataStrip={[
         { label: "Guaranteed Turnaround", value: "5 Business Days Statutory Sign-Off" },
         { label: "Scope & Coverage", value: "DIFC & UAE Mainland Statutory Dividends Audit" },

@@ -194,9 +194,9 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/pricing") {
-    const title = "UAE Accounting Packages & Prices (2026–2027) | DiasUAE";
+    const title = "UAE Accounting Packages: AED 4,000/yr Unlimited | DiasUAE";
     const description =
-      "Fixed-fee UAE accounting packages with unlimited transactions: Starter AED 4,000/yr, Growth AED 6,000/yr, Enterprise & CFO AED 10,000/yr (+5% VAT).";
+      "Fixed-fee UAE accounting, 5% VAT & Corporate Tax retainers with unlimited transactions (AED 4k–10k/yr + VAT). Compare all 3 plans & get an instant quote.";
     return {
       routePath: cleanPath,
       title,
@@ -233,9 +233,9 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/dividends-audit") {
-    const title = "Dividends Audit Dubai & UAE | 5-Day Turnaround | DiasUAE";
+    const title = "Dividends Audit Dubai & UAE: 5-Day Turnaround | DiasUAE";
     const description =
-      "Need a statutory dividends audit in Dubai, DIFC or Free Zones? Verified distributable profits in 5 business days + clear checklist. WhatsApp +971 52 922 6958.";
+      "Need a statutory dividends audit in Dubai, DIFC or UAE Free Zones? Verify distributable profits in 5 days. Interactive checklist, English & Russian support.";
     const pageUrl = toCanonicalUrl(cleanPath);
     return {
       routePath: cleanPath,
@@ -282,9 +282,9 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/tax-planning-difc") {
-    const title = "DIFC Tax Planning & 0% QFZP Compliance (2026–2027) | DiasUAE";
+    const title = "DIFC Tax Consultants: 0% QFZP Audit & Filing | DiasUAE";
     const description =
-      "DIFC corporate tax consultants for 0% QFZP substance, 5% de minimis checks, mandatory IFRS audits & annual retainers. 3x Clutch 2026 Leader.";
+      "Protect your 0% DIFC Corporate Tax rate. Check 5% de minimis limits, substance & mandatory IFRS audit rules with a 3x Clutch 2026 UAE Leader. Free review.";
     const pageUrl = toCanonicalUrl(cleanPath);
     return {
       routePath: cleanPath,
@@ -451,9 +451,9 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/uae-tax-planner") {
-    const title = "UAE Tax Calculator 2026–2027 (9% Corporate Tax & 0% SBR)";
+    const title = "UAE Tax Calculator 2027: 9% Corporate Tax & 0% SBR Free";
     const description =
-      "Free UAE Tax 2027 calculator: instantly compare 9% Corporate Tax above AED 375k, 0% Small Business Relief (to 2029) & 0% Free Zone QFZP. Updated for 2027.";
+      "Free interactive UAE Tax 2027 calculator. Instantly test 9% Corporate Tax above AED 375k, 0% Small Business Relief (to 2029) & Free Zone QFZP in 30 seconds.";
     const pageUrl = toCanonicalUrl(cleanPath);
     return {
       routePath: cleanPath,

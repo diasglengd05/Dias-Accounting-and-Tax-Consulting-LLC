@@ -82,9 +82,9 @@ export const PricingPage: React.FC<PricingPageProps> = ({
 
   useEffect(() => {
     applyPageSEO({
-      title: "UAE Accounting Packages & Prices (2026–2027) | DiasUAE",
+      title: "UAE Accounting Packages: AED 4,000/yr Unlimited | DiasUAE",
       description:
-        "Fixed-fee UAE accounting packages with unlimited transactions: Starter AED 4,000/yr, Growth AED 6,000/yr, Enterprise & CFO AED 10,000/yr (+5% VAT).",
+        "Fixed-fee UAE accounting, 5% VAT & Corporate Tax retainers with unlimited transactions (AED 4k–10k/yr + VAT). Compare all 3 plans & get an instant quote.",
       canonicalPath: "/pricing",
       keywords:
         "UAE annual accounting packages, unlimited transactions bookkeeping Dubai, Dubai bookkeeping pricing from AED 4000, UAE VAT Form 201 and Corporate Tax package, Business Starter accounting UAE, Corporate Growth SME tax package",
@@ -152,52 +152,55 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#0D1B2A] tracking-tight leading-[1.14]"
                 style={{ textWrap: "balance" } as React.CSSProperties}
               >
-                UAE Accounting &amp; Tax Pricing — Unlimited Transactions
+                Fixed-Fee UAE Accounting &amp; Tax Packages — With Unlimited Transactions
               </h1>
 
-              <div className="max-w-4xl mx-auto rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 sm:p-8 space-y-4 text-center">
-                <p className="font-display text-lg sm:text-xl font-bold text-[#0D1B2A] leading-snug">
-                  Every DiasUAE annual plan includes unlimited transactions—no per-entry surcharges or surprise invoices.
-                </p>
-                <p className="text-[#475569] text-base sm:text-[17px] leading-[1.65] max-w-[68ch] mx-auto">
-                  Choose Business Starter at AED 4,000/year, Corporate Growth at AED 6,000/year, or Enterprise &amp; CFO at AED 10,000/year (all + 5% VAT), backed by DiasUAE (SHAMS Licence 2646813.01), a 3x Clutch 2026 UAE Leader.
-                </p>
+              <p className="text-[#475569] text-base sm:text-[17px] leading-[1.65] max-w-[68ch] mx-auto">
+                No per-invoice surcharges and no AED 53k+ junior-hire overhead. Compare all three annual IFRS, 5% VAT &amp; Corporate Tax retainers side by side—backed by a 3x Clutch 2026 UAE Leader.
+              </p>
 
-                <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
-                  <a
-                    href="https://wa.me/971529226958?text=Hi%20Glen%2C%20I%20am%20reviewing%20the%20DiasUAE%20pricing%20plans%20and%20want%20help%20picking%20the%20right%20tier%20for%20our%20business."
-                    target="_blank"
-                    rel="noopener"
-                    className="min-h-[48px] px-6 py-3 rounded-xl bg-[#1B4332] hover:bg-[#143326] text-white text-sm font-semibold transition-colors inline-flex items-center gap-2 shadow-xs"
-                  >
-                    <MessageCircle className="w-4 h-4 shrink-0" />
-                    <span>Ask Glen on WhatsApp (+971 52 922 6958)</span>
-                  </a>
-                  <a
-                    href="/uae-tax-planner"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate("/uae-tax-planner");
-                    }}
-                    className="min-h-[48px] px-5 py-3 rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#0D1B2A] text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors inline-flex items-center gap-1.5"
-                  >
-                    <span>Estimate 2026 Tax First</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" />
-                  </a>
-                </div>
+              <p className="max-w-4xl mx-auto rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-4 py-3 text-xs sm:text-sm font-semibold text-[#1B4332] leading-relaxed shadow-xs">
+                Starter: AED 4,000/yr · Growth (VAT + CT): AED 6,000/yr · Enterprise &amp; CFO: AED 10,000/yr (all + 5% VAT · Unlimited Transactions)
+              </p>
+
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
+                <a
+                  href="#compare-plans"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document
+                      .getElementById("compare-plans")
+                      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }}
+                  className="min-h-[48px] px-6 py-3 rounded-xl bg-[#1B4332] hover:bg-[#143326] text-white text-sm font-semibold transition-colors inline-flex items-center gap-2 shadow-xs"
+                >
+                  <span>Compare Plans &amp; In-House Savings</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </a>
+                <a
+                  href="https://wa.me/971529226958?text=Hi%20Glen%2C%20I%20am%20reviewing%20the%20DiasUAE%20pricing%20plans%20and%20would%20like%20a%20custom%20scope%20quote."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[48px] px-5 py-3 rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#0D1B2A] text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors inline-flex items-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#C5A059] shrink-0" />
+                  <span>WhatsApp for a Custom Scope</span>
+                </a>
               </div>
             </div>
           </div>
         </section>
 
         {/* Single-Source-of-Truth Shared Pricing Section (Identical tiers to Homepage) */}
-        <PricingSection
-          headingLevel="h2"
-          hideHeader
-          showFullPricingLink={false}
-          onNavigate={onNavigate}
-          onPreselectedCallBooking={handlePlanBooking}
-        />
+        <div id="compare-plans" className="scroll-mt-20">
+          <PricingSection
+            headingLevel="h2"
+            hideHeader
+            showFullPricingLink={false}
+            onNavigate={onNavigate}
+            onPreselectedCallBooking={handlePlanBooking}
+          />
+        </div>
 
         {/* Side-by-Side Fixed-Fee Annual Pricing Comparison Table (SSR-Visible for AI Mode & Google Search) */}
         <section

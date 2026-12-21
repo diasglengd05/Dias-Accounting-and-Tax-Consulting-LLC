@@ -38,9 +38,9 @@ interface SharjahShamsTaxPageProps {
 export const SHARJAH_SHAMS_CANONICAL_PATH = "/corporate-tax-sharjah-shams";
 export const SHARJAH_SHAMS_PAGE_URL = `${SITE_URL}${SHARJAH_SHAMS_CANONICAL_PATH}`;
 export const SHARJAH_SHAMS_PAGE_TITLE =
-  "Corporate Tax Consultant Sharjah & SHAMS (2026–2027) | DiasUAE";
+  "Corporate Tax Consultant Sharjah & SHAMS (2027) | DiasUAE";
 export const SHARJAH_SHAMS_PAGE_DESC =
-  "SHAMS-licensed tax & accounting consultancy in Sharjah (Licence 2646813.01). Fixed-fee Corporate Tax, 5% VAT & IFRS books from AED 4,000/yr + 5% VAT.";
+  "SHAMS-licensed tax & accounting firm in Sharjah (Licence 2646813.01). Check 0% SBR vs. 0% QFZP, SAIF/Hamriyah AUP rules & fixed fees from AED 4,000/yr.";
 
 export function buildSharjahShamsAccountingServiceSchema(): Record<string, unknown> {
   return {
@@ -247,15 +247,45 @@ export const SharjahShamsTaxPage: React.FC<SharjahShamsTaxPageProps> = ({
                 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[#070D19] tracking-tight leading-[1.12]"
                 style={{ textWrap: "balance" } as React.CSSProperties}
               >
-                Corporate Tax &amp; Accounting Consultants in Sharjah &amp; SHAMS
+                SHAMS-Licensed Corporate Tax &amp; Accounting Consultants in Sharjah
               </h1>
+
+              <p className="text-[#475569] text-base sm:text-lg leading-[1.65] max-w-[68ch]">
+                Built locally for SHAMS, SAIF Zone, Hamriyah Free Zone, SRTIP, and Sharjah Mainland businesses. Select your Sharjah zone below to check 0% Small Business Relief, 0% QFZP audit rules, and 2026 ISRS 4400 AUP requirements.
+              </p>
 
               {/* Trust Strip */}
               <p className="rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] px-4 py-3 text-xs sm:text-sm font-semibold text-[#1B4332] leading-relaxed shadow-xs">
-                SHAMS Licence 2646813.01 · 3x Clutch 2026 UAE Leader · Fixed-Fee Unlimited Transactions · WhatsApp +971 52 922 6958
+                SHAMS Licence 2646813.01 · Local Sharjah &amp; Dubai Team · Unlimited Transactions from AED 4,000/yr (+ 5% VAT) · 2027 Peppol E-Invoicing Ready
               </p>
 
-              {/* Quick Answer Box (50-60 words directly under H1) */}
+              {/* Dual CTA Buttons */}
+              <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                <a
+                  href="#sharjah-zone-tax-checker"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document
+                      .getElementById("sharjah-zone-tax-checker")
+                      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }}
+                  className="min-h-[50px] px-6 py-3 rounded-xl bg-[#1B4332] hover:bg-[#143326] text-white text-sm sm:text-base font-semibold transition-colors inline-flex items-center justify-center gap-2 shadow-sm"
+                >
+                  <span>Check Your Sharjah Zone Tax Rules</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </a>
+                <a
+                  href={WHATSAPP_SHARJAH_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[50px] px-6 py-3 rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#070D19] text-[#070D19] hover:text-[#1B4332] text-sm sm:text-base font-semibold transition-colors inline-flex items-center justify-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0 text-[#C5A059]" aria-hidden="true" />
+                  <span>WhatsApp Our Sharjah Team</span>
+                </a>
+              </div>
+
+              {/* Quick Answer Box (50-60 words directly under hero) */}
               <QuickSummaryBox label="Quick Answer: Sharjah & SHAMS Corporate Tax Compliance (2026–2027)">
                 Sharjah Mainland LLCs and Free Zone entities in{" "}
                 <strong className="text-[#070D19] font-semibold">SHAMS (Sharjah Media City)</strong>,{" "}
@@ -268,28 +298,6 @@ export const SharjahShamsTaxPage: React.FC<SharjahShamsTaxPageProps> = ({
 
               {/* Interactive Above-the-Fold Sharjah Zone Tax Checker */}
               <SharjahZoneTaxChecker />
-
-              {/* Dual CTA Buttons */}
-              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-                <a
-                  href={WHATSAPP_SHARJAH_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[50px] px-6 py-3 rounded-xl bg-[#1B4332] hover:bg-[#143326] text-white text-sm sm:text-base font-semibold transition-colors inline-flex items-center justify-center gap-2 shadow-sm"
-                >
-                  <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>WhatsApp Glen (+971 52 922 6958)</span>
-                </a>
-                <a
-                  href="/uae-tax-planner"
-                  onClick={(e) => handleLinkClick(e, "/uae-tax-planner")}
-                  className="min-h-[50px] px-6 py-3 rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#070D19] text-[#070D19] hover:text-[#1B4332] text-sm sm:text-base font-semibold transition-colors inline-flex items-center justify-center gap-2"
-                >
-                  <Calculator className="w-4 h-4 shrink-0 text-[#C5A059]" aria-hidden="true" />
-                  <span>Calculate Your 2026–2027 Tax</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                </a>
-              </div>
             </div>
           </div>
         </section>

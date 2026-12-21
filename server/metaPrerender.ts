@@ -592,15 +592,15 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       ],
     });
     return {
-      title: "UAE Tax Calculator 2026–2027 (9% Corporate Tax & 0% SBR)",
-      description: "Free UAE Tax 2027 calculator: instantly compare 9% Corporate Tax above AED 375k, 0% Small Business Relief (to 2029) & 0% Free Zone QFZP. Updated for 2027.",
-      keywords: "UAE Corporate Tax Calculator 2026, 5% UAE VAT Calculator, Free Zone QFZP Calculator, Small Business Relief AED 3M, UAE VAT Input Recovery Tool, Dias Accounting",
+      title: "UAE Tax Calculator 2027: 9% Corporate Tax & 0% SBR Free",
+      description: "Free interactive UAE Tax 2027 calculator. Instantly test 9% Corporate Tax above AED 375k, 0% Small Business Relief (to 2029) & Free Zone QFZP in 30 seconds.",
+      keywords: "UAE Corporate Tax Calculator 2027, 5% UAE VAT Calculator, Free Zone QFZP Calculator, Small Business Relief AED 3M, UAE VAT Input Recovery Tool, Dias Accounting",
       url: `${baseUrl}/uae-tax-planner`,
       ogImage: OG_IMAGES.calculator,
       ogType: "website",
       isArabic,
       schemaMarkup: plannerWebAppSchema,
-      h1: "2026 UAE Corporate Tax & 5% VAT Calculator",
+      h1: "Free UAE Tax 2027 Calculator — 9% Corporate Tax, 0% SBR & Free Zone QFZP",
     };
   }
 
@@ -697,15 +697,15 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       ]
     });
     return {
-      title: "UAE Accounting Packages & Prices (2026–2027) | DiasUAE",
-      description: "Fixed-fee UAE accounting packages with unlimited transactions: Starter AED 4,000/yr, Growth AED 6,000/yr, Enterprise & CFO AED 10,000/yr (+5% VAT).",
+      title: "UAE Accounting Packages: AED 4,000/yr Unlimited | DiasUAE",
+      description: "Fixed-fee UAE accounting, 5% VAT & Corporate Tax retainers with unlimited transactions (AED 4k–10k/yr + VAT). Compare all 3 plans & get an instant quote.",
       keywords: "Corporate Tax, accounting packages dubai, unlimited transactions accounting uae, fixed fee bookkeeping uae, corporate tax return fee, corporate tax consultants in difc, accounting solutions in uae",
       url: `${baseUrl}/pricing`,
       ogImage: OG_IMAGES.pricing,
       ogType: "website",
       isArabic,
       schemaMarkup: pricingFaqSchema,
-      h1: "UAE Accounting & Tax Pricing — Unlimited Transactions",
+      h1: "Fixed-Fee UAE Accounting & Tax Packages — With Unlimited Transactions",
     };
   }
 
@@ -741,16 +741,16 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
     pathname === "/dtec-accounting" ||
     pathname === "/accounting-services-in-dtec"
   ) {
-    const difcTitle = "DIFC Tax Planning & 0% QFZP Compliance (2026–2027) | DiasUAE";
+    const difcTitle = "DIFC Tax Consultants: 0% QFZP Audit & Filing | DiasUAE";
     const difcDesc =
-      "DIFC corporate tax consultants for 0% QFZP substance, 5% de minimis checks, mandatory IFRS audits & annual retainers. 3x Clutch 2026 Leader.";
+      "Protect your 0% DIFC Corporate Tax rate. Check 5% de minimis limits, substance & mandatory IFRS audit rules with a 3x Clutch 2026 UAE Leader. Free review.";
     const difcSchema = JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "Service",
           "@id": `${baseUrl}/tax-planning-difc#service`,
-          name: "Accounting Services DIFC & 0% Free Zone Tax Advisory",
+          name: "DIFC Corporate Tax Consultants: Protect Your 0% QFZP Status in 2026–2027",
           url: `${baseUrl}/tax-planning-difc`,
           description: difcDesc,
           provider: { "@id": `${baseUrl}/#organization` },
@@ -786,14 +786,14 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       ogType: "website",
       isArabic,
       schemaMarkup: difcSchema,
-      h1: "Accounting Services DIFC & 0% Free Zone Tax Advisory",
+      h1: "DIFC Corporate Tax Consultants: Protect Your 0% QFZP Status in 2026–2027",
     };
   }
 
   if (pathname === "/corporate-tax-sharjah-shams") {
-    const sharjahTitle = "Corporate Tax Consultant Sharjah & SHAMS (2026–2027) | DiasUAE";
+    const sharjahTitle = "Corporate Tax Consultant Sharjah & SHAMS (2027) | DiasUAE";
     const sharjahDesc =
-      "SHAMS-licensed tax & accounting consultancy in Sharjah (Licence 2646813.01). Fixed-fee Corporate Tax, 5% VAT & IFRS books from AED 4,000/yr + 5% VAT.";
+      "SHAMS-licensed tax & accounting firm in Sharjah (Licence 2646813.01). Check 0% SBR vs. 0% QFZP, SAIF/Hamriyah AUP rules & fixed fees from AED 4,000/yr.";
     const sharjahSchema = JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
@@ -889,7 +889,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
   ) {
     const dividendsUrl = `${baseUrl}/dividends-audit`;
     const dividendsDesc =
-      "Need a statutory dividends audit in Dubai, DIFC or Free Zones? Verified distributable profits in 5 business days + clear checklist. WhatsApp +971 52 922 6958.";
+      "Need a statutory dividends audit in Dubai, DIFC or UAE Free Zones? Verify distributable profits in 5 days. Interactive checklist, English & Russian support.";
     const dividendsFaqSchema = JSON.stringify(
       buildFAQPageSchema(ALL_DIVIDEND_SCHEMA_FAQS, `${dividendsUrl}#faqs`, {
         url: dividendsUrl,
@@ -898,7 +898,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       })
     );
     return {
-      title: "Dividends Audit Dubai & UAE | 5-Day Turnaround | DiasUAE",
+      title: "Dividends Audit Dubai & UAE: 5-Day Turnaround | DiasUAE",
       description: dividendsDesc,
       keywords: "dividends audit dubai, interim and final dividends audit, DIFC statutory dividends audit, UAE mainland dividends audit, dividend distribution certification",
       url: `${baseUrl}/dividends-audit`,
@@ -906,7 +906,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       ogType: "website",
       isArabic,
       schemaMarkup: dividendsFaqSchema,
-      h1: "Dividends Audit Dubai: 5-Day Statutory IFRS Reports",
+      h1: "5-Day Statutory Dividends Audit in Dubai, DIFC & UAE Free Zones",
     };
   }
 

@@ -75,9 +75,9 @@ export const TaxPlannerPage: React.FC<TaxPlannerPageProps> = ({
   }, []);
 
   useEffect(() => {
-    const pageTitle = "UAE Tax Calculator 2026–2027 (9% Corporate Tax & 0% SBR)";
+    const pageTitle = "UAE Tax Calculator 2027: 9% Corporate Tax & 0% SBR Free";
     const pageDesc =
-      "Free UAE Tax 2027 calculator: instantly compare 9% Corporate Tax above AED 375k, 0% Small Business Relief (to 2029) & 0% Free Zone QFZP. Updated for 2027.";
+      "Free interactive UAE Tax 2027 calculator. Instantly test 9% Corporate Tax above AED 375k, 0% Small Business Relief (to 2029) & Free Zone QFZP in 30 seconds.";
 
     applyPageSEO({
       title: pageTitle,
@@ -129,12 +129,12 @@ export const TaxPlannerPage: React.FC<TaxPlannerPageProps> = ({
       />
 
       <PageMainTransition id="main-content">
-        {/* Clean Centered Header */}
-        <section className="bg-[#FFFFFF] pt-12 pb-8 lg:pt-16 lg:pb-10 border-b border-[#E2E8F0]">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        {/* Clean Centered Header (compact for immediate above-the-fold calculator visibility) */}
+        <section className="bg-[#FFFFFF] pt-8 pb-6 lg:pt-10 lg:pb-7 border-b border-[#E2E8F0]">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <nav
               aria-label="Breadcrumb"
-              className="flex items-center justify-center gap-1.5 text-xs font-medium text-[#475569] mb-5"
+              className="flex items-center justify-center gap-1.5 text-xs font-medium text-[#475569] mb-3.5"
             >
               <button
                 type="button"
@@ -144,20 +144,26 @@ export const TaxPlannerPage: React.FC<TaxPlannerPageProps> = ({
                 Home
               </button>
               <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-              <span className="text-[#0D1B2A] font-semibold">2026 UAE Tax Calculator</span>
+              <span className="text-[#0D1B2A] font-semibold">UAE Tax 2027 Calculator</span>
             </nav>
 
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#0D1B2A] tracking-tight leading-[1.15]">
-              Free 2026 UAE Corporate Tax, Small Business Relief &amp; 5% VAT Calculator
+            <h1
+              className="font-display text-2xl sm:text-3xl lg:text-[38px] font-bold text-[#0D1B2A] tracking-tight leading-[1.14]"
+              style={{ textWrap: "balance" } as React.CSSProperties}
+            >
+              Free UAE Tax 2027 Calculator — 9% Corporate Tax, 0% SBR &amp; Free Zone QFZP
             </h1>
-            <p className="mt-3 text-[#475569] text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
-              Estimate your 2026 Corporate Tax liability, Small Business Relief, Free Zone QFZP status, or 5% VAT recovery in under a minute.
+            <p className="mt-2.5 text-[#475569] text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+              Enter your annual revenue and net profit to model your exact 2026–2027 EmaraTax bill in 30 seconds—no email gate, no sign-up, and updated for Small Business Relief through 2029 and 2027 e-invoicing waves.
+            </p>
+            <p className="mt-3.5 inline-block rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-4 py-2 text-xs sm:text-sm font-semibold text-[#1B4332] leading-relaxed shadow-xs">
+              No Login Required · Updated for 2027 Laws &amp; Deadlines · Side-by-Side 9% vs. 0% SBR vs. 0% QFZP Output
             </p>
           </div>
         </section>
 
         {/* Guided Calculator Surface */}
-        <section className="bg-[#F8FAFC] py-12 lg:py-16">
+        <section className="bg-[#F8FAFC] py-6 lg:py-8">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <UaeTaxCalculatorSuite
               defaultTab={urlDefaultTab}
@@ -199,6 +205,19 @@ export const TaxPlannerPage: React.FC<TaxPlannerPageProps> = ({
                   Every registered Mainland and Free Zone company must still file its annual CT return within 9 months of financial year-end (e.g., 30 September for 31 December year-ends).
                 </li>
               </ul>
+              <p className="mt-4 text-sm text-[#475569]">
+                Read the full breakdown in our{" "}
+                <a
+                  href="/blog/uae-tax-2027-guide-new-laws-deadlines-e-invoicing-fta-penalties"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/blog/uae-tax-2027-guide-new-laws-deadlines-e-invoicing-fta-penalties");
+                  }}
+                  className="font-semibold text-[#1B4332] hover:text-[#143326] underline underline-offset-2"
+                >
+                  UAE Tax 2027 Guide: New Laws, Deadlines, E-Invoicing &amp; FTA Penalties &rarr;
+                </a>
+              </p>
             </aside>
 
             {/* Quiet Statutory Disclaimer */}

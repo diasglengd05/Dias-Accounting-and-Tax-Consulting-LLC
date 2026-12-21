@@ -1,9 +1,11 @@
 import React, { useEffect } from "react";
 import {
+  ArrowRight,
   Building2,
   Check,
   Cpu,
   FileCheck2,
+  MessageCircle,
   Scale,
   ShieldCheck,
   TrendingUp,
@@ -21,6 +23,7 @@ import ServicePageTemplate from "../components/hub/ServicePageTemplate";
 import { ComplianceTable, ExecutiveCallout } from "../components/hub/ExecutivePrimitives";
 import SameDayQuoteBox from "../components/SameDayQuoteBox";
 import QuickSummaryBox from "../components/QuickSummaryBox";
+import DifcQfzpEligibilityCheck from "../components/DifcQfzpEligibilityCheck";
 import TaxAgentReviewStrip from "../components/TaxAgentReviewStrip";
 import MonthlyPackageConversionStrip from "../components/MonthlyPackageConversionStrip";
 import { ClutchAwardBadge, CLUTCH_AWARD_CAPTION } from "../components/ClutchBadges";
@@ -36,9 +39,9 @@ export { DIFC_DTEC_FAQS };
 
 const DIFC_CANONICAL_PATH = "/tax-planning-difc";
 const DIFC_PAGE_URL = `https://diasuae.ae${DIFC_CANONICAL_PATH}`;
-const DIFC_PAGE_TITLE = "DIFC Tax Planning & 0% QFZP Compliance (2026–2027) | DiasUAE";
+const DIFC_PAGE_TITLE = "DIFC Tax Consultants: 0% QFZP Audit & Filing | DiasUAE";
 const DIFC_PAGE_DESC =
-  "DIFC corporate tax consultants for 0% QFZP substance, 5% de minimis checks, mandatory IFRS audits & annual retainers. 3x Clutch 2026 Leader.";
+  "Protect your 0% DIFC Corporate Tax rate. Check 5% de minimis limits, substance & mandatory IFRS audit rules with a 3x Clutch 2026 UAE Leader. Free review.";
 const DIFC_FAQS_HEADING = "DIFC & DTEC Tax Compliance FAQs";
 
 /**
@@ -564,17 +567,47 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
       currentPath={currentPath}
       breadcrumbName="DIFC & DTEC Accounting & Tax"
       eyebrow="DIFC & DTEC Compliance Practice"
-      title="DIFC Tax Planning, Compliance & Accounting Services"
-      quickSummary={
-        <QuickSummaryBox label="Quick Answer: How DIFC Companies Qualify for 0% Corporate Tax">
-          Under <strong className="text-[#0D1B2A] font-semibold">Federal Decree-Law No. 47 of 2022</strong>, a DIFC company qualifies for{" "}
-          <strong className="text-[#1B4332] font-semibold">0% UAE Corporate Tax</strong> as a Qualifying Free Zone Person (QFZP) by maintaining adequate UAE substance, earning Qualifying Income under{" "}
-          <strong className="text-[#0D1B2A] font-semibold">Ministerial Decision No. 229 of 2025</strong>, staying within the{" "}
-          <strong className="text-[#0D1B2A] font-semibold">5% / AED 5M de minimis cap</strong>, and preparing mandatory audited IFRS financial statements under{" "}
-          <strong className="text-[#0D1B2A] font-semibold">Ministerial Decision No. 84 of 2025</strong>.
-        </QuickSummaryBox>
+      title="DIFC Corporate Tax Consultants: Protect Your 0% QFZP Status in 2026–2027"
+      subtitle="One non-qualifying invoice over the 5% / AED 5M de minimis cap—or a missing statutory IFRS audit under MD 84/2025—triggers a 5-year loss of the 0% DIFC rate. Test your exposure and lock in fixed-fee DIFC compliance."
+      heroTrustStrip="3x Clutch 2026 UAE Leader · 0% QFZP De Minimis & Substance Checks · Mandatory IFRS Audit Readiness · Fixed Retainers from AED 6,000/yr (+ 5% VAT)"
+      heroActions={
+        <>
+          <a
+            href="#difc-qfzp-check"
+            onClick={(e) => {
+              e.preventDefault();
+              document
+                .getElementById("difc-qfzp-check")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+            className="min-h-[48px] px-6 py-3 rounded-xl bg-[#1B4332] hover:bg-[#143326] text-white text-sm font-semibold transition-colors inline-flex items-center gap-2 shadow-xs"
+          >
+            <span>Run the 0% DIFC QFZP Eligibility Check</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
+          </a>
+          <a
+            href="https://wa.me/971529226958?text=Hi%20Glen%2C%20I%20would%20like%20to%20book%20a%20free%2010-minute%20DIFC%20Corporate%20Tax%20%26%200%25%20QFZP%20scope%20review."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[48px] px-5 py-3 rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#0D1B2A] text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors inline-flex items-center gap-2"
+          >
+            <MessageCircle className="w-4 h-4 text-[#C5A059] shrink-0" />
+            <span>Book a Free 10-Min DIFC Scope Review</span>
+          </a>
+        </>
       }
-      subtitle="Specialist DIFC tax planning, corporate tax compliance, 0% Qualifying Free Zone Person (QFZP) reviews, 5% de minimis monitoring, and IFRS accounting with unlimited transactions for DIFC & DTEC entities."
+      quickSummary={
+        <>
+          <QuickSummaryBox label="Quick Answer: How DIFC Companies Qualify for 0% Corporate Tax">
+            Under <strong className="text-[#0D1B2A] font-semibold">Federal Decree-Law No. 47 of 2022</strong>, a DIFC company qualifies for{" "}
+            <strong className="text-[#1B4332] font-semibold">0% UAE Corporate Tax</strong> as a Qualifying Free Zone Person (QFZP) by maintaining adequate UAE substance, earning Qualifying Income under{" "}
+            <strong className="text-[#0D1B2A] font-semibold">Ministerial Decision No. 229 of 2025</strong>, staying within the{" "}
+            <strong className="text-[#0D1B2A] font-semibold">5% / AED 5M de minimis cap</strong>, and preparing mandatory audited IFRS financial statements under{" "}
+            <strong className="text-[#0D1B2A] font-semibold">Ministerial Decision No. 84 of 2025</strong>.
+          </QuickSummaryBox>
+          <DifcQfzpEligibilityCheck />
+        </>
+      }
       metadataStrip={[
         { label: "Qualifying Free Zone Rate", value: "0% QFZP on Qualifying Income" },
         { label: "De Minimis Ceiling", value: "Lower of 5% or AED 5,000,000" },

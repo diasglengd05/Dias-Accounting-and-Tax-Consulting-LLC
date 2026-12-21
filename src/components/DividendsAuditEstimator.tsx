@@ -79,7 +79,7 @@ export const DividendsAuditEstimator: React.FC = () => {
   return (
     <div
       id="dividends-audit-estimator"
-      className="mt-4 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] shadow-xs overflow-hidden"
+      className="mt-4 scroll-mt-24 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] shadow-xs overflow-hidden"
     >
       <div className="bg-[#F8FAFC] border-b border-[#E2E8F0] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
         <div>

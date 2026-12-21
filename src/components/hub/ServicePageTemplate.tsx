@@ -43,6 +43,8 @@ export interface ServicePageTemplateProps {
   deliverablesHeading?: string;
   deliverablesSubheading?: string;
   deliverables: ServiceDeliverableCard[];
+  heroTrustStrip?: string;
+  heroActions?: React.ReactNode;
   heroBottomSlot?: React.ReactNode;
   quickSummary?: React.ReactNode;
   customTopSection?: React.ReactNode;
@@ -85,6 +87,8 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
   deliverablesHeading = "What's Included",
   deliverablesSubheading = "Structured deliverables managed directly by senior UAE chartered accountants and tax specialists.",
   deliverables,
+  heroTrustStrip,
+  heroActions,
   heroBottomSlot,
   quickSummary,
   customTopSection,
@@ -157,30 +161,41 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
               <h1 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#0D1B2A] tracking-tight leading-[1.14]">
                 {title}
               </h1>
-              {quickSummary}
               <p className="text-[#475569] text-base sm:text-lg leading-[1.65] max-w-[65ch]">
                 {subtitle}
               </p>
 
+              {heroTrustStrip && (
+                <p className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-4 py-3 text-xs sm:text-sm font-semibold text-[#1B4332] leading-relaxed shadow-xs">
+                  {heroTrustStrip}
+                </p>
+              )}
+
               {/* Max 2 Actions */}
-              <div className="pt-2 flex flex-wrap items-center gap-5">
-                <button
-                  type="button"
-                  onClick={handleBook}
-                  className="min-h-[48px] px-6 py-3 rounded-xl bg-[#1B4332] hover:bg-[#143326] text-white text-sm font-semibold transition-colors cursor-pointer inline-flex items-center gap-2 shadow-xs"
-                >
-                  <span>Book Free Consultation</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate("/pricing")}
-                  className="min-h-[44px] px-1 text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors cursor-pointer inline-flex items-center gap-1.5"
-                >
-                  <span>See Fixed-Fee Pricing</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </button>
-              </div>
+              {heroActions ? (
+                <div className="pt-1 flex flex-wrap items-center gap-3.5">{heroActions}</div>
+              ) : (
+                <div className="pt-2 flex flex-wrap items-center gap-5">
+                  <button
+                    type="button"
+                    onClick={handleBook}
+                    className="min-h-[48px] px-6 py-3 rounded-xl bg-[#1B4332] hover:bg-[#143326] text-white text-sm font-semibold transition-colors cursor-pointer inline-flex items-center gap-2 shadow-xs"
+                  >
+                    <span>Book Free Consultation</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate("/pricing")}
+                    className="min-h-[44px] px-1 text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                  >
+                    <span>See Fixed-Fee Pricing</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </button>
+                </div>
+              )}
+
+              {quickSummary}
             </div>
 
             {/* Clean Horizontal Metadata Strip */}

@@ -95,7 +95,7 @@ export const SharjahZoneTaxChecker: React.FC = () => {
   return (
     <div
       id="sharjah-zone-tax-checker"
-      className="mt-4 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] shadow-xs overflow-hidden max-w-4xl"
+      className="mt-4 scroll-mt-24 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] shadow-xs overflow-hidden max-w-4xl"
     >
       <div className="bg-[#F8FAFC] border-b border-[#E2E8F0] px-5 py-3 flex flex-wrap items-center justify-between gap-2">
         <div>

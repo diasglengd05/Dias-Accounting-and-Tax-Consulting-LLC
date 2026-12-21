@@ -147,33 +147,35 @@ const STATIC_ROUTES = [
   },
   {
     path: "/pricing",
-    title: "UAE Accounting Packages & Prices (2026–2027) | DiasUAE",
+    title: "UAE Accounting Packages: AED 4,000/yr Unlimited | DiasUAE",
     description:
-      "Fixed-fee UAE accounting packages with unlimited transactions: Starter AED 4,000/yr, Growth AED 6,000/yr, Enterprise & CFO AED 10,000/yr (+5% VAT).",
+      "Fixed-fee UAE accounting, 5% VAT & Corporate Tax retainers with unlimited transactions (AED 4k–10k/yr + VAT). Compare all 3 plans & get an instant quote.",
     keywords:
       "UAE annual accounting packages, unlimited transactions bookkeeping Dubai, Dubai bookkeeping pricing from AED 4000, UAE VAT Form 201 and Corporate Tax package",
-    h1: "UAE Accounting & Tax Pricing — Unlimited Transactions",
-    eyebrow: "3x Clutch 2026 UAE Leader · SHAMS Licence 2646813.01",
+    h1: "Fixed-Fee UAE Accounting & Tax Packages — With Unlimited Transactions",
+    eyebrow:
+      "Starter: AED 4,000/yr · Growth (VAT + CT): AED 6,000/yr · Enterprise & CFO: AED 10,000/yr (all + 5% VAT · Unlimited Transactions)",
     summary:
-      "Every DiasUAE annual plan includes unlimited transactions with zero per-entry surcharges: Business Starter at AED 4,000/year, Corporate Growth at AED 6,000/year (including quarterly 5% VAT Form 201 and Corporate Tax filing), and Enterprise & CFO at AED 10,000/year (all + 5% VAT). Operating in Sharjah, SHAMS, SAIF Zone, or Hamriyah? Review Sharjah Corporate Tax & 5% VAT rules.",
+      "No per-invoice surcharges and no AED 53k+ junior-hire overhead. Compare all three annual IFRS, 5% VAT & Corporate Tax retainers side by side—backed by a 3x Clutch 2026 UAE Leader.",
     highlights: [
       { label: "Review Sharjah Corporate Tax & 5% VAT rules", href: "/corporate-tax-sharjah-shams" },
       { label: "DIFC Tax Planning & 0% QFZP Compliance", href: "/tax-planning-difc" },
-      { label: "Estimate 2026 UAE Corporate Tax First", href: "/uae-tax-planner" },
+      { label: "Estimate 2027 UAE Corporate Tax First", href: "/uae-tax-planner" },
       { label: "Book Free Consultation", href: "/contact" },
     ],
   },
   {
     path: "/tax-planning-difc",
-    title: "DIFC Tax Planning & 0% QFZP Compliance (2026–2027) | DiasUAE",
+    title: "DIFC Tax Consultants: 0% QFZP Audit & Filing | DiasUAE",
     description:
-      "DIFC corporate tax consultants for 0% QFZP substance, 5% de minimis checks, mandatory IFRS audits & annual retainers. 3x Clutch 2026 Leader.",
+      "Protect your 0% DIFC Corporate Tax rate. Check 5% de minimis limits, substance & mandatory IFRS audit rules with a 3x Clutch 2026 UAE Leader. Free review.",
     keywords:
       "DIFC Corporate Tax Planning, DTEC Accounting & Bookkeeping, 0% Qualifying Free Zone Person QFZP Compliance, DIFC Dividend Audits, 5% UAE VAT Filing",
-    h1: "DIFC Tax Planning, Compliance & Accounting Services",
-    eyebrow: "DIFC, DTEC & UAE Free Zone 0% QFZP Advisory",
+    h1: "DIFC Corporate Tax Consultants: Protect Your 0% QFZP Status in 2026–2027",
+    eyebrow:
+      "3x Clutch 2026 UAE Leader · 0% QFZP De Minimis & Substance Checks · Mandatory IFRS Audit Readiness · Fixed Retainers from AED 6,000/yr (+ 5% VAT)",
     summary:
-      "Dedicated DIFC and DTEC corporate tax planning, 0% Qualifying Free Zone Person (QFZP) economic substance reviews, 5% de minimis non-qualifying revenue checks, and mandatory IFRS audit readiness backed by fixed-fee packages with unlimited transactions from AED 4,000/year (+ 5% VAT).",
+      "One non-qualifying invoice over the 5% / AED 5M de minimis cap—or a missing statutory IFRS audit under MD 84/2025—triggers a 5-year loss of the 0% DIFC rate. Test your exposure and lock in fixed-fee DIFC compliance.",
     highlights: [
       { label: "5-Day Statutory Dividends Audit in Dubai", href: "/dividends-audit" },
       { label: "Corporate Tax & Accounting in Sharjah & SHAMS", href: "/corporate-tax-sharjah-shams" },
@@ -182,33 +184,35 @@ const STATIC_ROUTES = [
   },
   {
     path: "/corporate-tax-sharjah-shams",
-    title: "Corporate Tax Consultant Sharjah & SHAMS (2026–2027) | DiasUAE",
+    title: "Corporate Tax Consultant Sharjah & SHAMS (2027) | DiasUAE",
     description:
-      "SHAMS-licensed tax & accounting consultancy in Sharjah (Licence 2646813.01). Fixed-fee Corporate Tax, 5% VAT & IFRS books from AED 4,000/yr + 5% VAT.",
+      "SHAMS-licensed tax & accounting firm in Sharjah (Licence 2646813.01). Check 0% SBR vs. 0% QFZP, SAIF/Hamriyah AUP rules & fixed fees from AED 4,000/yr.",
     keywords:
       "Corporate Tax Sharjah, SHAMS Accounting Firm, Sharjah Media City Tax Consultant, SAIF Zone Corporate Tax, Hamriyah Free Zone ISRS 4400 AUP, SRTIP Accounting Services",
-    h1: "Corporate Tax & Accounting Consultants in Sharjah & SHAMS",
-    eyebrow: "SHAMS Licence 2646813.01 · 3x Clutch 2026 UAE Leader · WhatsApp +971 52 922 6958",
+    h1: "SHAMS-Licensed Corporate Tax & Accounting Consultants in Sharjah",
+    eyebrow:
+      "SHAMS Licence 2646813.01 · Local Sharjah & Dubai Team · Unlimited Transactions from AED 4,000/yr (+ 5% VAT) · 2027 Peppol E-Invoicing Ready",
     summary:
-      "Sharjah Mainland LLCs and Free Zone entities in SHAMS (Sharjah Media City), SAIF Zone, Hamriyah Free Zone, and SRTIP must register for UAE Corporate Tax on EmaraTax, maintain 7-year IFRS books, and evaluate 0% QFZP, 0% Small Business Relief (up to AED 3M), or 9% Corporate Tax compliance. DiasUAE operates under SHAMS Licence 2646813.01 with fixed-fee unlimited-transaction packages from AED 4,000/year (+ 5% VAT).",
+      "Built locally for SHAMS, SAIF Zone, Hamriyah Free Zone, SRTIP, and Sharjah Mainland businesses. Select your Sharjah zone below to check 0% Small Business Relief, 0% QFZP audit rules, and 2026 ISRS 4400 AUP requirements.",
     highlights: [
       { label: "Compare Fixed-Fee Accounting Packages", href: "/pricing" },
-      { label: "2026 UAE Corporate Tax Calculator", href: "/uae-tax-planner" },
+      { label: "2027 UAE Corporate Tax Calculator", href: "/uae-tax-planner" },
       { label: "UAE 5% VAT Calculator", href: "/uae-vat-calculator" },
       { label: "DIFC Tax Planning & 0% QFZP Compliance", href: "/tax-planning-difc" },
     ],
   },
   {
     path: "/dividends-audit",
-    title: "Dividends Audit Dubai & UAE | 5-Day Turnaround | DiasUAE",
+    title: "Dividends Audit Dubai & UAE: 5-Day Turnaround | DiasUAE",
     description:
-      "Need a statutory dividends audit in Dubai, DIFC or Free Zones? Verified distributable profits in 5 business days + clear checklist. WhatsApp +971 52 922 6958.",
+      "Need a statutory dividends audit in Dubai, DIFC or UAE Free Zones? Verify distributable profits in 5 days. Interactive checklist, English & Russian support.",
     keywords:
       "dividends audit dubai, interim and final dividends audit, DIFC statutory dividends audit, UAE mainland dividends audit, dividend distribution certification",
-    h1: "Dividends Audit Dubai: 5-Day Statutory IFRS Reports",
-    eyebrow: "Fast-Track 5-Business-Day Statutory Audit Turnaround",
+    h1: "5-Day Statutory Dividends Audit in Dubai, DIFC & UAE Free Zones",
+    eyebrow:
+      "5 Business-Day Turnaround · Interim & Annual IFRS Verification · DIFC, DMCC, SHAMS & Mainland · Поддержка на русском (Аудит дивидендов в Дубае)",
     summary:
-      "Fast-track 5-business-day statutory interim and final dividends audit, distributable profit verification, 10% statutory legal reserve checks under Federal Decree-Law No. 32 of 2021, and bank remittance audit certificates for Dubai Mainland, DIFC, DTEC, DMCC, and SHAMS companies.",
+      "Distribute profits legally without director liability or bank compliance delays. Run our 30-second document & turnaround checker before moving funds—support available in English and Russian.",
     highlights: [
       { label: "DIFC Tax Planning & 0% QFZP Compliance", href: "/tax-planning-difc" },
       { label: "UAE Accounting Packages & Pricing", href: "/pricing" },
@@ -254,21 +258,23 @@ const STATIC_ROUTES = [
   },
   {
     path: "/uae-tax-planner",
-    title: "UAE Tax Calculator 2026–2027 (9% Corporate Tax & 0% SBR)",
+    title: "UAE Tax Calculator 2027: 9% Corporate Tax & 0% SBR Free",
     description:
-      "Free UAE Tax 2027 calculator: instantly compare 9% Corporate Tax above AED 375k, 0% Small Business Relief (to 2029) & 0% Free Zone QFZP. Updated for 2027.",
+      "Free interactive UAE Tax 2027 calculator. Instantly test 9% Corporate Tax above AED 375k, 0% Small Business Relief (to 2029) & Free Zone QFZP in 30 seconds.",
     keywords:
-      "UAE Corporate Tax Calculator 2026, 5% UAE VAT Calculator, Free Zone QFZP Calculator, Small Business Relief AED 3M, DiasUAE",
-    h1: "Free 2026 UAE Corporate Tax, Small Business Relief & 5% VAT Calculator",
-    eyebrow: "Interactive EmaraTax Liability Estimator · 2026–2027",
+      "UAE Corporate Tax Calculator 2027, 5% UAE VAT Calculator, Free Zone QFZP Calculator, Small Business Relief AED 3M, DiasUAE",
+    h1: "Free UAE Tax 2027 Calculator — 9% Corporate Tax, 0% SBR & Free Zone QFZP",
+    eyebrow:
+      "No Login Required · Updated for 2027 Laws & Deadlines · Side-by-Side 9% vs. 0% SBR vs. 0% QFZP Output",
     summary:
-      "Calculate your exact 2026–2027 UAE Corporate Tax liability across Mainland LLCs (0% up to AED 375,000 and 9% above), Small Business Relief (0% up to AED 3,000,000 revenue through 2029), and Qualifying Free Zone Persons (0% QFZP) with instant 5% VAT threshold checks.",
+      "Enter your annual revenue and net profit to model your exact 2026–2027 EmaraTax bill in 30 seconds—no email gate, no sign-up, and updated for Small Business Relief through 2029 and 2027 e-invoicing waves.",
     highlights: [
+      { label: "UAE Tax 2027 Guide: New Laws, Deadlines & E-Invoicing", href: "/blog/uae-tax-2027-guide-new-laws-deadlines-e-invoicing-fta-penalties" },
       { label: "UAE 5% VAT Calculator", href: "/uae-vat-calculator" },
       { label: "Small Business Relief (0% SBR) Guide", href: "/small-business-tax-relief" },
       { label: "Fixed-Fee Accounting Packages", href: "/pricing" },
     ],
-    bodyHtml: `<aside style="margin-top:2rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #1b4332;border-radius:14px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;font-weight:700;color:#070d19;margin:0 0 0.5rem 0;">What Changes for UAE Tax in 2027?</h2><ul style="margin:0;padding-left:1.25rem;color:#475569;"><li><strong>Mandatory Peppol E-Invoicing Rollout:</strong> Phased B2B/B2G compliance begins 1 Jan 2027 (revenue &ge; AED 50M) and 1 Jul 2027 (SMEs &lt; AED 50M).</li><li><strong>IFRS for SMEs (3rd Edition):</strong> Updated lease, revenue, and fair-value rules apply for annual periods starting 1 Jan 2027.</li><li><strong>Extended 0% Small Business Relief (Through 2029):</strong> Resident entities up to AED 3M revenue remain eligible through 31 Dec 2029.</li><li><strong>9-Month Corporate Tax Filing Deadlines:</strong> All registered entities must file annual CT returns within 9 months of financial year-end.</li></ul></aside>`,
+    bodyHtml: `<aside style="margin-top:2rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #1b4332;border-radius:14px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;font-weight:700;color:#070d19;margin:0 0 0.5rem 0;">What Changes for UAE Tax in 2027?</h2><ul style="margin:0 0 0.75rem 0;padding-left:1.25rem;color:#475569;"><li><strong>Mandatory Peppol E-Invoicing Rollout:</strong> Phased B2B/B2G compliance begins 1 Jan 2027 (revenue &ge; AED 50M) and 1 Jul 2027 (SMEs &lt; AED 50M).</li><li><strong>IFRS for SMEs (3rd Edition):</strong> Updated lease, revenue, and fair-value rules apply for annual periods starting 1 Jan 2027.</li><li><strong>Extended 0% Small Business Relief (Through 2029):</strong> Resident entities up to AED 3M revenue remain eligible through 31 Dec 2029.</li><li><strong>9-Month Corporate Tax Filing Deadlines:</strong> All registered entities must file annual CT returns within 9 months of financial year-end.</li></ul><p style="margin:0;color:#475569;">Read the full breakdown in our <a href="/blog/uae-tax-2027-guide-new-laws-deadlines-e-invoicing-fta-penalties" style="color:#1b4332;font-weight:700;text-decoration:underline;">UAE Tax 2027 Guide: New Laws, Deadlines, E-Invoicing &amp; FTA Penalties &rarr;</a></p></aside>`,
   },
   {
     path: "/uae-vat-calculator",
