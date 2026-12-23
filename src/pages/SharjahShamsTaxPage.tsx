@@ -18,6 +18,7 @@ import QuickSummaryBox from "../components/QuickSummaryBox";
 import SharjahZoneTaxChecker from "../components/SharjahZoneTaxChecker";
 import TaxAgentReviewStrip from "../components/TaxAgentReviewStrip";
 import { ClutchAwardBadge, CLUTCH_AWARD_CAPTION } from "../components/ClutchBadges";
+import { AwardTrustBar, PrestigeBadgeThumbnail } from "../components/PrestigeAwards";
 import {
   applyPageSEO,
   buildBreadcrumbSchema,
@@ -78,6 +79,7 @@ export function buildSharjahShamsAccountingServiceSchema(): Record<string, unkno
       "United Arab Emirates",
     ],
     award: [
+      "Middle East Prestige Awards 2026/27 — New International Financial Consultancy of the Year",
       "Clutch 2026 UAE Leader — Top Accounting Company",
       "Clutch 2026 UAE Leader — Top International Tax Law Firm",
       "Clutch 2026 UAE Leader — Top Business Consulting & Financial Advisory",
@@ -284,6 +286,8 @@ export const SharjahShamsTaxPage: React.FC<SharjahShamsTaxPageProps> = ({
                   <span>WhatsApp Our Sharjah Team</span>
                 </a>
               </div>
+
+              <AwardTrustBar eager onNavigate={navigate} />
 
               {/* Quick Answer Box (50-60 words directly under hero) */}
               <QuickSummaryBox label="Quick Answer: Sharjah & SHAMS Corporate Tax Compliance (2026–2027)">
@@ -563,7 +567,10 @@ export const SharjahShamsTaxPage: React.FC<SharjahShamsTaxPageProps> = ({
                   {CLUTCH_AWARD_CAPTION} Every Sharjah Mainland, SHAMS, SAIF Zone, Hamriyah Free Zone, and SRTIP engagement is overseen by Founder Glen Dias at Dias Accounting and Tax Consulting LLC.
                 </p>
               </div>
-              <ClutchAwardBadge size="md" />
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <PrestigeBadgeThumbnail onNavigate={navigate} />
+                <ClutchAwardBadge size="md" />
+              </div>
             </div>
           </div>
         </section>

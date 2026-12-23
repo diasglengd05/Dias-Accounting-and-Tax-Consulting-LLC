@@ -27,6 +27,7 @@ import DifcQfzpEligibilityCheck from "../components/DifcQfzpEligibilityCheck";
 import TaxAgentReviewStrip from "../components/TaxAgentReviewStrip";
 import MonthlyPackageConversionStrip from "../components/MonthlyPackageConversionStrip";
 import { ClutchAwardBadge, CLUTCH_AWARD_CAPTION } from "../components/ClutchBadges";
+import { AwardTrustBar, PrestigeBadgeThumbnail } from "../components/PrestigeAwards";
 
 interface PageProps {
   onNavigate?: (path: string) => void;
@@ -556,7 +557,10 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
               {CLUTCH_AWARD_CAPTION} Ideal for DIFC holding structures, DTEC tech scale-ups, and international founders navigating 0% QFZP rules, Transfer Pricing, and UAE Double Taxation Treaties.
             </p>
           </div>
-          <ClutchAwardBadge size="md" />
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <PrestigeBadgeThumbnail onNavigate={navigate} />
+            <ClutchAwardBadge size="md" />
+          </div>
         </div>
       </div>
     </section>
@@ -596,6 +600,7 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
           </a>
         </>
       }
+      heroTrustBar={<AwardTrustBar eager onNavigate={navigate} />}
       quickSummary={
         <>
           <QuickSummaryBox label="Quick Answer: How DIFC Companies Qualify for 0% Corporate Tax">

@@ -24,6 +24,7 @@ import QuickSummaryBox from "../components/QuickSummaryBox";
 import DividendsAuditEstimator from "../components/DividendsAuditEstimator";
 import TaxAgentReviewStrip from "../components/TaxAgentReviewStrip";
 import MonthlyPackageConversionStrip from "../components/MonthlyPackageConversionStrip";
+import { AwardTrustBar } from "../components/PrestigeAwards";
 
 interface PageProps {
   onNavigate?: (path: string) => void;
@@ -464,6 +465,7 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
           </a>
         </>
       }
+      heroTrustBar={<AwardTrustBar eager onNavigate={navigate} />}
       quickSummary={
         <>
           <QuickSummaryBox label="Quick Answer: When Do Dubai & DIFC Companies Need a Dividends Audit?">

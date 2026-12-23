@@ -44,6 +44,7 @@ export interface ServicePageTemplateProps {
   deliverablesSubheading?: string;
   deliverables: ServiceDeliverableCard[];
   heroTrustStrip?: string;
+  heroTrustBar?: React.ReactNode;
   heroActions?: React.ReactNode;
   heroBottomSlot?: React.ReactNode;
   quickSummary?: React.ReactNode;
@@ -88,6 +89,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
   deliverablesSubheading = "Structured deliverables managed directly by senior UAE chartered accountants and tax specialists.",
   deliverables,
   heroTrustStrip,
+  heroTrustBar,
   heroActions,
   heroBottomSlot,
   quickSummary,
@@ -194,6 +196,8 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                   </button>
                 </div>
               )}
+
+              {heroTrustBar}
 
               {quickSummary}
             </div>

@@ -498,6 +498,113 @@ export function sanitizeBloggerHtml(rawHtml: string): string {
   return scrubComplianceCopy(html).trim();
 }
 
+function normalizeImageMatchKey(url?: string | null): string {
+  if (!url) return "";
+  return String(url)
+    .trim()
+    .toLowerCase()
+    .replace(/[?#].*$/, "")
+    .replace(/\/(?:s\d+(?:-[a-z0-9-]+)?|w\d+(?:-h\d+)?(?:-[a-z0-9-]+)?)\//g, "/");
+}
+
+function extractImageFilename(url?: string | null): string {
+  const key = normalizeImageMatchKey(url);
+  const last = key.split("/").pop() || "";
+  return /\.(png|jpe?g|webp|gif|avif)$/i.test(last) && last.length > 10 ? last : "";
+}
+
+function isSameImageUrl(a?: string | null, b?: string | null): boolean {
+  const normA = normalizeImageMatchKey(a);
+  const normB = normalizeImageMatchKey(b);
+  if (!normA || !normB) return false;
+  if (normA === normB) return true;
+  const fileA = extractImageFilename(normA);
+  const fileB = extractImageFilename(normB);
+  return Boolean(fileA && fileB && fileA === fileB);
+}
+
+/**
+ * Prevents duplicate hero images on blog article pages:
+ * - Removes a leading `<figure>` or standalone `<p>/<a>` wrapping the same image as `featuredImage`
+ *   (keeping all subsequent inline diagrams/matrices untouched).
+ * - If the matching image only appears mid-article inside text/cards (e.g. an award badge),
+ *   preserves the inline graphic and returns `showHeroFigure: false` to avoid a duplicate stretched hero.
+ */
+export function dedupeArticleHeroImage(
+  html: string,
+  featuredImage?: string | null
+): { html: string; showHeroFigure: boolean } {
+  if (!featuredImage || !featuredImage.trim()) {
+    return { html, showHeroFigure: false };
+  }
+  if (!html) {
+    return { html: "", showHeroFigure: true };
+  }
+
+  const firstImgMatch = html.match(/<img\b[^>]*\bsrc\s*=\s*(["'])([^"']+)\1[^>]*>/i);
+  if (!firstImgMatch || firstImgMatch.index === undefined) {
+    return { html, showHeroFigure: true };
+  }
+
+  const firstImgSrc = firstImgMatch[2];
+  if (!isSameImageUrl(firstImgSrc, featuredImage)) {
+    return { html, showHeroFigure: true };
+  }
+
+  const beforeImg = html.slice(0, firstImgMatch.index);
+  const textBefore = beforeImg
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  // Case C: matching image appears mid-article after real body copy (e.g., Clutch badge card)
+  if (textBefore.length >= 80) {
+    return { html, showHeroFigure: false };
+  }
+
+  // Case A: leading <figure>...</figure> wrapping the matching hero image
+  const figurePattern = /<figure\b[^>]*>[\s\S]*?<img\b[^>]*\bsrc\s*=\s*(["'])([^"']+)\1[^>]*>[\s\S]*?<\/figure>/i;
+  const figMatch = html.match(figurePattern);
+  if (figMatch && figMatch.index !== undefined && isSameImageUrl(figMatch[2], featuredImage)) {
+    const textBeforeFig = html
+      .slice(0, figMatch.index)
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (textBeforeFig.length < 80) {
+      const cleaned = (
+        html.slice(0, figMatch.index) + html.slice(figMatch.index + figMatch[0].length)
+      ).trim();
+      return { html: cleaned, showHeroFigure: true };
+    }
+  }
+
+  // Case B: leading standalone <p>...</p> wrapping only the matching hero image (optional <a>)
+  const pPattern = /<p\b[^>]*>\s*(?:<a\b[^>]*>\s*)?<img\b[^>]*\bsrc\s*=\s*(["'])([^"']+)\1[^>]*>(?:\s*<\/a>)?\s*<\/p>/i;
+  const pMatch = html.match(pPattern);
+  if (pMatch && pMatch.index !== undefined && isSameImageUrl(pMatch[2], featuredImage)) {
+    const textBeforeP = html
+      .slice(0, pMatch.index)
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (textBeforeP.length < 80) {
+      const cleaned = (
+        html.slice(0, pMatch.index) + html.slice(pMatch.index + pMatch[0].length)
+      ).trim();
+      return { html: cleaned, showHeroFigure: true };
+    }
+  }
+
+  // Fallback: remove just the leading duplicate <img> tag itself if wrapped in a bare <a> or <div>
+  const imgTagLen = firstImgMatch[0].length;
+  const cleaned = (html.slice(0, firstImgMatch.index) + html.slice(firstImgMatch.index + imgTagLen)).trim();
+  return { html: cleaned, showHeroFigure: true };
+}
+
 export function parseBloggerFeedEntries(data: unknown): BloggerPost[] {
   const feedObj = (data as { feed?: { entry?: unknown[] } })?.feed;
   const entries = Array.isArray(feedObj?.entry) ? feedObj.entry : [];

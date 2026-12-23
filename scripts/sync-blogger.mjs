@@ -346,6 +346,102 @@ export function sanitizeBloggerHtml(rawHtml) {
   return scrubComplianceCopy(html).trim();
 }
 
+function normalizeImageMatchKey(url) {
+  if (!url) return "";
+  return String(url)
+    .trim()
+    .toLowerCase()
+    .replace(/[?#].*$/, "")
+    .replace(/\/(?:s\d+(?:-[a-z0-9-]+)?|w\d+(?:-h\d+)?(?:-[a-z0-9-]+)?)\//g, "/");
+}
+
+function extractImageFilename(url) {
+  const key = normalizeImageMatchKey(url);
+  const last = key.split("/").pop() || "";
+  return /\.(png|jpe?g|webp|gif|avif)$/i.test(last) && last.length > 10 ? last : "";
+}
+
+function isSameImageUrl(a, b) {
+  const normA = normalizeImageMatchKey(a);
+  const normB = normalizeImageMatchKey(b);
+  if (!normA || !normB) return false;
+  if (normA === normB) return true;
+  const fileA = extractImageFilename(normA);
+  const fileB = extractImageFilename(normB);
+  return Boolean(fileA && fileB && fileA === fileB);
+}
+
+export function dedupeArticleHeroImage(html, featuredImage) {
+  if (!featuredImage || !String(featuredImage).trim()) {
+    return { html: html || "", showHeroFigure: false };
+  }
+  if (!html) {
+    return { html: "", showHeroFigure: true };
+  }
+
+  const firstImgMatch = html.match(/<img\b[^>]*\bsrc\s*=\s*(["'])([^"']+)\1[^>]*>/i);
+  if (!firstImgMatch || firstImgMatch.index === undefined) {
+    return { html, showHeroFigure: true };
+  }
+
+  if (!isSameImageUrl(firstImgMatch[2], featuredImage)) {
+    return { html, showHeroFigure: true };
+  }
+
+  const textBefore = html
+    .slice(0, firstImgMatch.index)
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (textBefore.length >= 80) {
+    return { html, showHeroFigure: false };
+  }
+
+  const figurePattern =
+    /<figure\b[^>]*>[\s\S]*?<img\b[^>]*\bsrc\s*=\s*(["'])([^"']+)\1[^>]*>[\s\S]*?<\/figure>/i;
+  const figMatch = html.match(figurePattern);
+  if (figMatch && figMatch.index !== undefined && isSameImageUrl(figMatch[2], featuredImage)) {
+    const textBeforeFig = html
+      .slice(0, figMatch.index)
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (textBeforeFig.length < 80) {
+      const cleaned = (
+        html.slice(0, figMatch.index) + html.slice(figMatch.index + figMatch[0].length)
+      ).trim();
+      return { html: cleaned, showHeroFigure: true };
+    }
+  }
+
+  const pPattern =
+    /<p\b[^>]*>\s*(?:<a\b[^>]*>\s*)?<img\b[^>]*\bsrc\s*=\s*(["'])([^"']+)\1[^>]*>(?:\s*<\/a>)?\s*<\/p>/i;
+  const pMatch = html.match(pPattern);
+  if (pMatch && pMatch.index !== undefined && isSameImageUrl(pMatch[2], featuredImage)) {
+    const textBeforeP = html
+      .slice(0, pMatch.index)
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (textBeforeP.length < 80) {
+      const cleaned = (
+        html.slice(0, pMatch.index) + html.slice(pMatch.index + pMatch[0].length)
+      ).trim();
+      return { html: cleaned, showHeroFigure: true };
+    }
+  }
+
+  const cleaned = (
+    html.slice(0, firstImgMatch.index) +
+    html.slice(firstImgMatch.index + firstImgMatch[0].length)
+  ).trim();
+  return { html: cleaned, showHeroFigure: true };
+}
+
 export function parseBloggerFeed(payload) {
   const entries = Array.isArray(payload?.feed?.entry) ? payload.feed.entry : [];
   const posts = [];

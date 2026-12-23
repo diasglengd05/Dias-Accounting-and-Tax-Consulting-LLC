@@ -19,6 +19,7 @@ import {
 import {
   BloggerPost,
   bloggerPostToBlogPost,
+  dedupeArticleHeroImage,
   findBloggerPostBySlug,
   getInitialBloggerPosts,
   mergeWithFallbackPosts,
@@ -268,9 +269,13 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
         post.contentHtml.includes("</p>"))
   );
 
-  const sanitizedHtml = useMemo(() => {
-    if (!post || !isHtmlContent) return "";
-    return sanitizeBloggerHtml(post.contentHtml);
+  const { sanitizedHtml, showHeroFigure } = useMemo(() => {
+    if (!post || !isHtmlContent) {
+      return { sanitizedHtml: "", showHeroFigure: Boolean(post?.featuredImage) };
+    }
+    const clean = sanitizeBloggerHtml(post.contentHtml);
+    const deduped = dedupeArticleHeroImage(clean, post.featuredImage);
+    return { sanitizedHtml: deduped.html, showHeroFigure: deduped.showHeroFigure };
   }, [post, isHtmlContent]);
 
   return (
@@ -363,8 +368,8 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
             keywords={post.keywords}
             relatedPosts={relatedPosts}
           >
-            {/* Optional Featured Image */}
-            {post.featuredImage && (
+            {/* Optional Featured Image (suppressed when matching image only appears mid-article) */}
+            {post.featuredImage && showHeroFigure && (
               <figure className="rounded-2xl overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC] aspect-[16/9]">
                 <img
                   src={optimizeBloggerImageUrl(post.featuredImage)}

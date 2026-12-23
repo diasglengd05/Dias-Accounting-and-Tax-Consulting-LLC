@@ -24,6 +24,11 @@ import {
   ClutchAwardBadge,
   CLUTCH_AWARD_CAPTION,
 } from "../components/ClutchBadges";
+import {
+  PRESTIGE_AWARD_LABEL,
+  PRESTIGE_BLOG_PATH,
+  PrestigeBannerStrip,
+} from "../components/PrestigeAwards";
 
 interface AboutPageProps {
   onNavigate: (path: string) => void;
@@ -177,9 +182,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-[#64748B]">2026 Industry Awards</dt>
+                  <dt className="text-xs text-[#64748B]">Industry Awards</dt>
                   <dd className="font-semibold text-[#1B4332] mt-0.5">
-                    3x Clutch 2026 UAE Leader
+                    Prestige Awards 2026/27 Winner · 3x Clutch 2026 UAE Leader
                   </dd>
                 </div>
                 <div>
@@ -308,33 +313,61 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               </div>
             </div>
 
-            {/* 3x Clutch 2026 UAE Leader — Independent Industry Recognition */}
-            <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center gap-6 lg:gap-8 shadow-[0_8px_28px_-16px_rgba(13,27,42,0.06)]">
-              <ClutchAwardBadge size="md" />
+            {/* Awards & Recognitions — Prestige Awards 2026/27 Banner + 3x Clutch 2026 UAE Leader */}
+            <div
+              id="awards-recognitions"
+              className="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] p-6 sm:p-8 space-y-6"
+            >
               <div className="space-y-3">
-                <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
-                  3x Clutch 2026 UAE Leader
-                </span>
-                <h3 className="font-display text-lg sm:text-xl font-bold text-[#0D1B2A] tracking-tight">
-                  Official 2026 Clutch Industry Recognition — United Arab Emirates
-                </h3>
-                <ul className="space-y-1.5 text-sm text-[#0D1B2A] font-medium">
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#C5A059] font-bold" aria-hidden="true">•</span>
-                    <span>Top International Tax Law Firm — United Arab Emirates 2026 (Clutch)</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#C5A059] font-bold" aria-hidden="true">•</span>
-                    <span>Top Financial Risk Advisory Consultants Company — United Arab Emirates 2026 (Clutch)</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#C5A059] font-bold" aria-hidden="true">•</span>
-                    <span>Top Financial Forecast Consultants Company — United Arab Emirates 2026 (Clutch)</span>
-                  </li>
-                </ul>
-                <p className="text-sm text-[#475569] leading-[1.65] max-w-[65ch]">
-                  {CLUTCH_AWARD_CAPTION} Alongside our SHAMS-Licensed UAE Accounting & Tax Consultancy credentials (Licence 2646813.01), these distinctions reflect our partner-led rigor across cross-border UAE tax structuring, cash-flow modeling, financial risk governance, IFRS reporting, and Fractional CFO advisory.
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
+                    Awards &amp; Recognitions · 2026/27 Winner
+                  </span>
+                  <a
+                    href={PRESTIGE_BLOG_PATH}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      onNavigate(PRESTIGE_BLOG_PATH);
+                    }}
+                    className="text-xs font-semibold text-[#1B4332] hover:underline"
+                  >
+                    Read Prestige Awards announcement &rarr;
+                  </a>
+                </div>
+                <PrestigeBannerStrip onNavigate={onNavigate} />
+                <p className="text-sm font-semibold text-[#070D19]">
+                  {PRESTIGE_AWARD_LABEL}
                 </p>
+              </div>
+
+              <div className="pt-6 border-t border-[#E2E8F0] flex flex-col lg:flex-row items-start lg:items-center gap-6 lg:gap-8">
+                <ClutchAwardBadge size="md" />
+                <div className="space-y-3">
+                  <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
+                    3x Clutch 2026 UAE Leader · SHAMS Licence 2646813.01
+                  </span>
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-[#0D1B2A] tracking-tight">
+                    Official 2026 Clutch Industry Recognition — United Arab Emirates
+                  </h3>
+                  <ul className="space-y-1.5 text-sm text-[#0D1B2A] font-medium">
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#C5A059] font-bold" aria-hidden="true">•</span>
+                      <span>Top International Tax Law Firm — United Arab Emirates 2026 (Clutch)</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#C5A059] font-bold" aria-hidden="true">•</span>
+                      <span>Top Financial Risk Advisory Consultants Company — United Arab Emirates 2026 (Clutch)</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#C5A059] font-bold" aria-hidden="true">•</span>
+                      <span>Top Financial Forecast Consultants Company — United Arab Emirates 2026 (Clutch)</span>
+                    </li>
+                  </ul>
+                  <p className="text-sm text-[#475569] leading-[1.65] max-w-[65ch]">
+                    {CLUTCH_AWARD_CAPTION} Alongside our SHAMS-Licensed UAE Accounting & Tax Consultancy credentials (Licence 2646813.01), these distinctions reflect our partner-led rigor across cross-border UAE tax structuring, cash-flow modeling, financial risk governance, IFRS reporting, and Fractional CFO advisory.
+                  </p>
+                </div>
               </div>
             </div>
 

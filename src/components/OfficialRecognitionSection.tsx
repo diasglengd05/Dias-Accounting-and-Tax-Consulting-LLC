@@ -1,6 +1,12 @@
 import React from "react";
 import { Award, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { CLUTCH_AWARDS_2026, CLUTCH_PROFILE_URL } from "./ClutchBadges";
+import {
+  PRESTIGE_AWARD_LABEL,
+  PRESTIGE_BADGE_ALT,
+  PRESTIGE_BADGE_SRC,
+  PRESTIGE_BLOG_PATH,
+} from "./PrestigeAwards";
 
 interface OfficialRecognitionSectionProps {
   id?: string;
@@ -13,7 +19,7 @@ export const OfficialRecognitionSection: React.FC<
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className="bg-gradient-to-b from-[#FFFFFF] via-[#F8FAFC] to-[#FFFFFF] text-[#0D1B2A] border-y border-[#E2E8F0] py-14 lg:py-16"
+      className="bg-[#FFFFFF] text-[#070D19] border-y border-[#E2E8F0] py-14 lg:py-16"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Clean Minimal Header */}
@@ -21,13 +27,13 @@ export const OfficialRecognitionSection: React.FC<
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#856422]">
               <Award className="w-4 h-4 text-[#C5A059] shrink-0" aria-hidden="true" />
-              <span>3x Clutch 2026 UAE Leader · United Arab Emirates</span>
+              <span>Prestige Awards 2026/27 Winner · 3x Clutch 2026 UAE Leader</span>
             </div>
             <h2
               id={`${id}-heading`}
-              className="font-display text-2xl sm:text-3xl font-bold text-[#0D1B2A] tracking-tight leading-tight"
+              className="font-display text-2xl sm:text-3xl font-bold text-[#070D19] tracking-tight leading-tight"
             >
-              Official 2026 Recognition
+              Awards &amp; Recognition
             </h2>
           </div>
 
@@ -35,7 +41,7 @@ export const OfficialRecognitionSection: React.FC<
             href={CLUTCH_PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 self-start sm:self-end rounded-xl bg-white hover:bg-[#F8FAFC] border border-[#CBD5E1] hover:border-[#1B4332]/50 px-4 py-2 text-xs sm:text-sm font-semibold text-[#0D1B2A] hover:text-[#1B4332] transition-colors shadow-xs"
+            className="inline-flex items-center gap-2 self-start sm:self-end rounded-xl bg-[#FFFFFF] hover:bg-[#F8FAFC] border border-[#CBD5E1] hover:border-[#1B4332]/50 px-4 py-2 text-xs sm:text-sm font-semibold text-[#070D19] hover:text-[#1B4332] transition-colors"
           >
             <ShieldCheck
               className="w-4 h-4 text-[#1B4332] shrink-0"
@@ -49,8 +55,41 @@ export const OfficialRecognitionSection: React.FC<
           </a>
         </div>
 
-        {/* Three Clickable Equal-Height 2026 Award Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Balanced Centered 4-Card Grid: Prestige Awards 2026/27 + 3 Clutch 2026 Hexagonal Badges */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch justify-items-center">
+          <a
+            href={PRESTIGE_BLOG_PATH}
+            aria-label={PRESTIGE_AWARD_LABEL}
+            className="w-full h-full rounded-2xl bg-[#FFFFFF] border border-[#C5A059] hover:border-[#1B4332] transition-colors p-6 flex flex-col items-center text-center gap-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332]"
+          >
+            <div className="h-[96px] w-[128px] shrink-0 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] p-1.5 flex items-center justify-center">
+              <img
+                src={PRESTIGE_BADGE_SRC}
+                alt={PRESTIGE_BADGE_ALT}
+                width={1535}
+                height={1159}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-contain"
+              />
+            </div>
+
+            <div className="flex-1 flex flex-col justify-between space-y-2.5">
+              <div className="space-y-2">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#856422]">
+                  2026/27 Winner
+                </p>
+                <h3 className="font-display text-base font-bold text-[#070D19] leading-snug tracking-tight">
+                  {PRESTIGE_AWARD_LABEL}
+                </h3>
+              </div>
+              <span className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-[#1B4332] pt-2">
+                <span>Read award announcement</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#1B4332]" aria-hidden="true" />
+              </span>
+            </div>
+          </a>
+
           {CLUTCH_AWARDS_2026.map((award) => (
             <a
               key={award.id}
@@ -58,10 +97,10 @@ export const OfficialRecognitionSection: React.FC<
               target="_blank"
               rel="noopener noreferrer"
               aria-label={award.ariaLabel}
-              className="group rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#C5A059] hover:-translate-y-0.5 transition-all duration-200 p-6 flex flex-col items-center text-center gap-5 shadow-[0_6px_24px_-12px_rgba(13,27,42,0.08)] hover:shadow-[0_14px_34px_-14px_rgba(197,160,89,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332]"
+              className="w-full h-full rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#C5A059] transition-colors p-6 flex flex-col items-center text-center gap-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332]"
             >
               {/* Official Equal-Height Hexagonal Badge PNG */}
-              <div className="w-[88px] h-[88px] shrink-0 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] group-hover:border-[#C5A059]/60 p-2 flex items-center justify-center shadow-xs transition-transform duration-200 group-hover:scale-[1.03]">
+              <div className="h-[96px] w-[96px] shrink-0 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] p-2 flex items-center justify-center">
                 <img
                   src={award.imageSrc}
                   alt={award.imageAlt}
@@ -79,16 +118,13 @@ export const OfficialRecognitionSection: React.FC<
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#856422]">
                     {award.shortLabel}
                   </p>
-                  <h3 className="font-display text-base font-bold text-[#0D1B2A] leading-snug tracking-tight group-hover:text-[#1B4332] transition-colors">
+                  <h3 className="font-display text-base font-bold text-[#070D19] leading-snug tracking-tight">
                     {award.title}
                   </h3>
                 </div>
-                <span className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-[#475569] group-hover:text-[#1B4332] pt-2 transition-colors">
+                <span className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-[#475569] pt-2">
                   <span>View verified Clutch profile</span>
-                  <ArrowUpRight
-                    className="w-3.5 h-3.5 text-[#1B4332] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-                    aria-hidden="true"
-                  />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#1B4332]" aria-hidden="true" />
                 </span>
               </div>
             </a>

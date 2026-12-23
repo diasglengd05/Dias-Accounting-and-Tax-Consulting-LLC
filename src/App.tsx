@@ -36,6 +36,12 @@ import useDynamicSEO from "./hooks/useDynamicSEO";
 import { LanguageProvider, useLanguage } from "./i18n/LanguageContext";
 import LazyMount from "./components/LazyMount";
 import { ClutchAwardBadge, ClutchRatingWidget } from "./components/ClutchBadges";
+import {
+  PRESTIGE_AWARD_LABEL,
+  PRESTIGE_BADGE_ALT,
+  PRESTIGE_BADGE_SRC,
+  PRESTIGE_BLOG_PATH,
+} from "./components/PrestigeAwards";
 import OfficialRecognitionSection from "./components/OfficialRecognitionSection";
 import TaxAgentReviewStrip from "./components/TaxAgentReviewStrip";
 import PageMainTransition, { RouteTransitionProvider } from "./components/PageMainTransition";
@@ -1088,17 +1094,39 @@ function MainApp({
                   </span>
                 </div>
 
-                {/* Official 3x Clutch 2026 Hexagonal Award Badges Strip */}
-                <div className="pt-2 flex flex-wrap items-center gap-4">
+                {/* Official Prestige Awards 2026/27 & 3x Clutch 2026 Award Badges Strip */}
+                <div className="pt-2 flex flex-wrap items-center gap-3.5 sm:gap-4">
+                  <a
+                    href={PRESTIGE_BLOG_PATH}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      navigateTo(PRESTIGE_BLOG_PATH);
+                    }}
+                    aria-label={PRESTIGE_AWARD_LABEL}
+                    className="h-[72px] w-[96px] sm:h-[76px] sm:w-[100px] rounded-xl bg-[#FFFFFF] border border-[#C5A059] p-1.5 flex items-center justify-center shrink-0"
+                  >
+                    <img
+                      src={PRESTIGE_BADGE_SRC}
+                      alt={PRESTIGE_BADGE_ALT}
+                      width={1535}
+                      height={1159}
+                      loading="eager"
+                      decoding="async"
+                      className="w-full h-full object-contain"
+                    />
+                  </a>
                   <ClutchAwardBadge eager={true} size="sm" />
-                  <div className="text-xs text-[#475569] leading-snug max-w-[260px]">
-                    <p className="font-semibold text-[#0D1B2A]">
-                      {isAr ? "فائز بجائزة كلاتش 2026 ثلاث مرات في الإمارات" : "3x Clutch 2026 UAE Leader"}
+                  <div className="text-xs text-[#475569] leading-snug max-w-[300px]">
+                    <p className="font-semibold text-[#070D19]">
+                      {isAr
+                        ? "فائز بجائزة برستيج الشرق الأوسط 2026/27 · كلاتش 2026 (3 مرات)"
+                        : "Middle East Prestige Awards 2026/27 Winner · 3x Clutch 2026 UAE Leader"}
                     </p>
                     <p className="mt-0.5">
                       {isAr
-                        ? "القانون الضريبي الدولي · مخاطر مالية · التوقعات المالية"
-                        : "International Tax Law · Financial Risk · Forecasting"}
+                        ? "أفضل استشارات مالية دولية جديدة · القانون الضريبي الدولي · مخاطر مالية · التوقعات المالية"
+                        : "New International Financial Consultancy of the Year · Tax Law · Risk · Forecasting"}
                     </p>
                   </div>
                 </div>

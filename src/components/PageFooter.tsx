@@ -11,9 +11,14 @@ import {
 } from "lucide-react";
 import {
   ClutchRatingWidget,
-  ClutchAwardBadge,
   CLUTCH_AWARD_CAPTION,
 } from "./ClutchBadges";
+import {
+  PRESTIGE_AWARD_LABEL,
+  PRESTIGE_BADGE_ALT,
+  PRESTIGE_BADGE_SRC,
+  PRESTIGE_BLOG_PATH,
+} from "./PrestigeAwards";
 
 interface PageFooterProps {
   onNavigate: (path: string) => void;
@@ -59,7 +64,7 @@ export const PageFooter: React.FC<PageFooterProps> = ({
             <div className="space-y-1.5 text-xs text-[#475569]">
               <div className="flex items-center gap-2 text-[#1B4332] font-semibold">
                 <ShieldCheck className="w-4 h-4 shrink-0" />
-                <span>SHAMS Licence 2646813.01 · 3x Clutch 2026 UAE Leader</span>
+                <span>SHAMS Licence 2646813.01 · Prestige 2026/27 &amp; 3x Clutch 2026</span>
               </div>
               <p className="text-xs font-medium text-[#0D1B2A]">
                 Founder: Glen Dias · UAE Accounting &amp; Tax Consultancy
@@ -330,15 +335,49 @@ export const PageFooter: React.FC<PageFooterProps> = ({
                 <p>Sat: 10:00 AM – 2:00 PM GST</p>
               </div>
 
-              {/* Visually Separated 3x Clutch 2026 Award Accreditations */}
+              {/* Visually Separated Prestige Awards 2026/27 & 3x Clutch 2026 Award Thumbnails */}
               <div className="pt-4 mt-4 border-t border-[#E2E8F0]">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#856422] mb-3">
-                  3x Clutch 2026 UAE Leader
+                  Prestige Awards 2026/27 · 3x Clutch 2026
                 </p>
                 <div className="space-y-3">
-                  <ClutchAwardBadge size="sm" />
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <a
+                      href={PRESTIGE_BLOG_PATH}
+                      onClick={(e) => handleLink(e, PRESTIGE_BLOG_PATH)}
+                      aria-label={PRESTIGE_AWARD_LABEL}
+                      className="h-[52px] w-[69px] rounded-lg bg-[#FFFFFF] border border-[#C5A059] p-1 flex items-center justify-center shrink-0"
+                    >
+                      <img
+                        src={PRESTIGE_BADGE_SRC}
+                        alt={PRESTIGE_BADGE_ALT}
+                        width={1535}
+                        height={1159}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-contain"
+                      />
+                    </a>
+                    <a
+                      href="https://clutch.co/profile/dias-accounting-tax-consulting"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Top Clutch International Tax Law Firm United Arab Emirates 2026"
+                      className="h-[52px] w-[52px] rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] p-1 flex items-center justify-center shrink-0"
+                    >
+                      <img
+                        src="/clutch-international-tax-law-uae-2026.png"
+                        alt="Top Clutch International Tax Law Firm United Arab Emirates 2026 — DiasUAE"
+                        width={88}
+                        height={88}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-contain"
+                      />
+                    </a>
+                  </div>
                   <p className="text-xs text-[#475569] leading-relaxed">
-                    {CLUTCH_AWARD_CAPTION}
+                    {PRESTIGE_AWARD_LABEL}. {CLUTCH_AWARD_CAPTION}
                   </p>
                 </div>
               </div>

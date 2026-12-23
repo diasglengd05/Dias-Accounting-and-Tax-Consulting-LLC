@@ -6,6 +6,7 @@ import PageMainTransition from "../components/PageMainTransition";
 import PricingSection, { PRICING_OFFER_CATALOG_JSONLD } from "../components/PricingSection";
 import OutsourcedVsInHouseTable from "../components/OutsourcedVsInHouseTable";
 import { ClutchAwardBadge, CLUTCH_AWARD_CAPTION } from "../components/ClutchBadges";
+import { AwardTrustBar, PrestigeBadgeThumbnail } from "../components/PrestigeAwards";
 import {
   applyPageSEO,
   buildBreadcrumbSchema,
@@ -187,6 +188,8 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                   <span>WhatsApp for a Custom Scope</span>
                 </a>
               </div>
+
+              <AwardTrustBar eager onNavigate={onNavigate} className="max-w-3xl mx-auto" />
             </div>
           </div>
         </section>
@@ -395,7 +398,10 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                   {CLUTCH_AWARD_CAPTION} Every fixed-fee package is overseen by Glen Dias, Founder, DiasUAE (UAE Accounting &amp; Tax Consultant), under SHAMS Licence 2646813.01.
                 </p>
               </div>
-              <ClutchAwardBadge size="md" />
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <PrestigeBadgeThumbnail onNavigate={onNavigate} />
+                <ClutchAwardBadge size="md" />
+              </div>
             </div>
           </div>
         </section>

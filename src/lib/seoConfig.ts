@@ -143,6 +143,7 @@ export const BUSINESS_ENTITY = {
     sameAs: ["https://ae.linkedin.com/company/diasaccounting"],
   },
   award: [
+    "Middle East Prestige Awards 2026/27 — New International Financial Consultancy of the Year",
     "3x Clutch 2026 UAE Leader",
     "Top Clutch International Tax Law Firm United Arab Emirates 2026",
     "Top Financial Risk Advisory Consultants Company - United Arab Emirates 2026 (Clutch)",

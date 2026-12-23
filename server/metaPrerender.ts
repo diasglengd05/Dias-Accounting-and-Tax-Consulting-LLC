@@ -817,6 +817,7 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
             "United Arab Emirates",
           ],
           award: [
+            "Middle East Prestige Awards 2026/27 — New International Financial Consultancy of the Year",
             "Clutch 2026 UAE Leader — Top Accounting Company",
             "Clutch 2026 UAE Leader — Top International Tax Law Firm",
             "Clutch 2026 UAE Leader — Top Business Consulting & Financial Advisory",

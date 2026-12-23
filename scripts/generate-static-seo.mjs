@@ -29,6 +29,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import {
   EXCLUDED_REDIRECTED_SLUGS,
+  dedupeArticleHeroImage,
   optimizeBloggerImageUrl,
   sanitizeBloggerHtml,
   scrubComplianceCopy,
@@ -786,13 +787,20 @@ function buildStaticShellHtml({ eyebrow, h1, summary, bodyHtml = "", highlights 
     highlightsHtml,
     `</main>`,
     `<footer style="border-top:1px solid #e2e8f0;background:#f8fafc;padding:2rem 1.5rem;font-size:0.875rem;color:#475569;">`,
-    `<div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;">`,
-    `<div><strong style="color:#070d19;">Dias Accounting and Tax Consulting LLC (DiasUAE)</strong> &middot; SHAMS Licence 2646813.01 &middot; 3x Clutch 2026 UAE Leader &middot; WhatsApp +971 52 922 6958</div>`,
+    `<div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:1rem;">`,
+    `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">`,
+    `<a href="/blog/diasuae-wins-middle-east-prestige-awards-2026-27-new-international-financial-consultancy-of-the-year" style="display:inline-flex;align-items:center;justify-content:center;height:44px;width:58px;background:#ffffff;border:1px solid #c5a059;border-radius:8px;padding:4px;box-sizing:border-box;"><img src="/awards/prestige-awards-2026-27-badge.jpg" alt="Middle East Prestige Awards 2026/27 Winner — New International Financial Consultancy of the Year" width="1535" height="1159" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;" /></a>`,
+    `<a href="https://clutch.co/profile/dias-accounting-tax-consulting" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;height:44px;width:44px;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:4px;box-sizing:border-box;"><img src="/clutch-international-tax-law-uae-2026.png" alt="Top Clutch International Tax Law Firm United Arab Emirates 2026 — DiasUAE" width="88" height="88" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;" /></a>`,
+    `<span style="font-size:0.75rem;font-weight:600;color:#070d19;">Middle East Prestige Awards 2026/27 — New International Financial Consultancy of the Year &middot; 3x Clutch 2026 UAE Leader</span>`,
+    `</div>`,
+    `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;">`,
+    `<div><strong style="color:#070d19;">Dias Accounting and Tax Consulting LLC (DiasUAE)</strong> &middot; SHAMS Licence 2646813.01 &middot; WhatsApp +971 52 922 6958</div>`,
     `<div style="display:flex;flex-wrap:wrap;gap:1rem;">`,
     `<a href="/corporate-tax-sharjah-shams" style="color:#1b4332;font-weight:600;text-decoration:none;">Corporate Tax &amp; Accounting in Sharjah &amp; SHAMS</a>`,
     `<a href="/tax-planning-difc" style="color:#1b4332;font-weight:600;text-decoration:none;">DIFC Tax Planning</a>`,
     `<a href="/pricing" style="color:#1b4332;font-weight:600;text-decoration:none;">Fixed-Fee Pricing</a>`,
     `<a href="/privacy-policy" style="color:#475569;text-decoration:none;">Privacy Policy</a>`,
+    `</div>`,
     `</div>`,
     `</div>`,
     `</footer>`,
@@ -1169,16 +1177,21 @@ async function run() {
       ? `<aside style="margin-top:1.5rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #c5a059;border-radius:14px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:700;color:#070d19;margin:0 0 0.5rem 0;">DIFC Holding Company or 0% Free Zone Entity?</h2><p style="margin:0 0 0.75rem 0;color:#475569;">Protect your 0% QFZP status with DIFC economic substance reviews, 5% de minimis tracking, Transfer Pricing Local/Master File compliance, and mandatory IFRS audit readiness.</p><a href="/tax-planning-difc" style="color:#1b4332;font-weight:700;text-decoration:underline;">Explore DIFC Tax Planning &amp; 0% QFZP Services &rarr;</a></aside>`
       : "";
 
+    const { html: dedupedBodyHtml, showHeroFigure } = dedupeArticleHeroImage(
+      post.contentHtml || "",
+      post.image || null
+    );
+
     const staticInnerHtml = buildStaticShellHtml({
       eyebrow: primaryCategory,
       h1: post.title,
       summary: post.excerpt || description,
-      bodyHtml: `${post.contentHtml || ""}${contextualDifcCallout}${contextualSharjahCallout}`,
+      bodyHtml: `${dedupedBodyHtml}${contextualDifcCallout}${contextualSharjahCallout}`,
       postMeta: {
         publishedIso,
         publishedDate: formatReadableDate(post.published),
         category: primaryCategory,
-        featuredImage: post.image || null,
+        featuredImage: showHeroFigure ? post.image || null : null,
       },
       highlights: [
         { label: "Corporate Tax & Accounting in Sharjah & SHAMS", href: "/corporate-tax-sharjah-shams" },
@@ -1202,7 +1215,7 @@ async function run() {
       primaryCategory,
       summary: post.excerpt || description,
       ...(post.image ? { featuredImage: post.image } : {}),
-      contentHtml: post.contentHtml || "",
+      contentHtml: dedupedBodyHtml,
       contentFormat: "html",
       readTime: "6 min read",
       author: {
