@@ -639,6 +639,8 @@ export function applyPageSEO({
 
   // Twitter / X Card tags
   upsertMeta("name", "twitter:card", "summary_large_image");
+  upsertMeta("name", "twitter:site", "@DiasUAE");
+  upsertMeta("name", "twitter:creator", "@DiasUAE");
   upsertMeta("name", "twitter:domain", "diasuae.ae");
   upsertMeta("name", "twitter:title", cleanTitle);
   upsertMeta("name", "twitter:description", cleanDescription);

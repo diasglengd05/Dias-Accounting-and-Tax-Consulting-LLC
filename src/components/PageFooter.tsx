@@ -1,14 +1,8 @@
 import React from "react";
 import DiasLogo from "./DiasLogo";
 import { GOOGLE_BUSINESS_URL } from "../data/staticData";
-import {
-  Linkedin,
-  Instagram,
-  Youtube,
-  Facebook,
-  Award,
-  ShieldCheck,
-} from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import SocialLinksBar from "./SocialLinksBar";
 import {
   ClutchRatingWidget,
   CLUTCH_AWARD_CAPTION,
@@ -93,58 +87,7 @@ export const PageFooter: React.FC<PageFooterProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-2">
-              <a
-                href="https://www.instagram.com/diasuae.ae/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:border-[#1B4332]/50 text-[#0D1B2A] hover:text-[#1B4332] text-xs font-medium transition-colors shadow-xs"
-                aria-label="DiasUAE on Instagram (@diasuae.ae)"
-              >
-                <Instagram className="w-3.5 h-3.5 text-[#856422] shrink-0" />
-                <span>@diasuae.ae</span>
-              </a>
-              <a
-                href="https://www.youtube.com/@diasuae"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:border-[#1B4332]/50 text-[#0D1B2A] hover:text-[#1B4332] text-xs font-medium transition-colors shadow-xs"
-                aria-label="DiasUAE on YouTube (@diasuae)"
-              >
-                <Youtube className="w-3.5 h-3.5 text-[#856422] shrink-0" />
-                <span>@diasuae</span>
-              </a>
-              <a
-                href="https://ae.linkedin.com/company/diasaccounting"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:border-[#1B4332]/50 text-[#0D1B2A] hover:text-[#1B4332] text-xs font-medium transition-colors shadow-xs"
-                aria-label="DiasUAE on LinkedIn"
-              >
-                <Linkedin className="w-3.5 h-3.5 text-[#856422] shrink-0" />
-                <span>LinkedIn</span>
-              </a>
-              <a
-                href="https://www.facebook.com/diasuae"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:border-[#1B4332]/50 text-[#0D1B2A] hover:text-[#1B4332] text-xs font-medium transition-colors shadow-xs"
-                aria-label="DiasUAE on Facebook"
-              >
-                <Facebook className="w-3.5 h-3.5 text-[#856422] shrink-0" />
-                <span>Facebook</span>
-              </a>
-              <a
-                href="https://clutch.co/profile/dias-accounting-tax-consulting"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:border-[#1B4332]/50 text-[#0D1B2A] hover:text-[#1B4332] text-xs font-medium transition-colors shadow-xs"
-                aria-label="DiasUAE Verified Clutch Profile"
-              >
-                <Award className="w-3.5 h-3.5 text-[#856422] shrink-0" />
-                <span>Clutch</span>
-              </a>
-            </div>
+            <SocialLinksBar className="pt-2" />
           </div>
 
           {/* Column 2: Services */}

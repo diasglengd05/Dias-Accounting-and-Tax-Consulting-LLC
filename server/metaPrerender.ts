@@ -1268,6 +1268,16 @@ export function injectMetaIntoHtml(html: string, meta: MetaOverride): string {
   modified = modified.replace(/<meta property="og:image:alt" content="[\s\S]*?" \/>/i, `<meta property="og:image:alt" content="${safeOgAlt}" />`);
   modified = modified.replace(/<meta name="twitter:image" content="[\s\S]*?" \/>/i, `<meta name="twitter:image" content="${safeOgImage}" />`);
   modified = modified.replace(/<meta name="twitter:image:alt" content="[\s\S]*?" \/>/i, `<meta name="twitter:image:alt" content="${safeOgAlt}" />`);
+  if (/<meta name="twitter:site"/i.test(modified)) {
+    modified = modified.replace(/<meta name="twitter:site" content="[\s\S]*?" \/>/i, `<meta name="twitter:site" content="@DiasUAE" />`);
+  } else {
+    modified = modified.replace(/<meta name="twitter:card" content="[\s\S]*?" \/>/i, `<meta name="twitter:card" content="summary_large_image" />\n    <meta name="twitter:site" content="@DiasUAE" />`);
+  }
+  if (/<meta name="twitter:creator"/i.test(modified)) {
+    modified = modified.replace(/<meta name="twitter:creator" content="[\s\S]*?" \/>/i, `<meta name="twitter:creator" content="@DiasUAE" />`);
+  } else {
+    modified = modified.replace(/<meta name="twitter:site" content="[\s\S]*?" \/>/i, `<meta name="twitter:site" content="@DiasUAE" />\n    <meta name="twitter:creator" content="@DiasUAE" />`);
+  }
 
   if (meta.isArabic) {
     modified = modified.replace(/<meta property="og:locale" content="[\s\S]*?" \/>/i, `<meta property="og:locale" content="ar_AE" />`);

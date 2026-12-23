@@ -137,6 +137,8 @@ export function updateDocumentOgMeta(meta: {
 
   // Twitter Cards
   setMetaTag('meta[name="twitter:card"]', "content", "summary_large_image");
+  setMetaTag('meta[name="twitter:site"]', "content", "@DiasUAE");
+  setMetaTag('meta[name="twitter:creator"]', "content", "@DiasUAE");
   setMetaTag('meta[name="twitter:domain"]', "content", "diasuae.ae");
   setMetaTag('meta[name="twitter:title"]', "content", meta.title);
   setMetaTag('meta[name="twitter:description"]', "content", meta.description);

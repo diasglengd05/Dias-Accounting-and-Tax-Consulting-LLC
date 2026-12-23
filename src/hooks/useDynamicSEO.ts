@@ -170,6 +170,8 @@ export function useDynamicSEO({
       setMetaTag("property", "og:image:alt", seoConfig.title);
 
       setMetaTag("name", "twitter:card", "summary_large_image");
+      setMetaTag("name", "twitter:site", "@DiasUAE");
+      setMetaTag("name", "twitter:creator", "@DiasUAE");
       setMetaTag("name", "twitter:domain", "diasuae.ae");
       setMetaTag("name", "twitter:title", seoConfig.title);
       setMetaTag("name", "twitter:description", seoConfig.description);

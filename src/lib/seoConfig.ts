@@ -154,6 +154,8 @@ export const BUSINESS_ENTITY = {
     "https://www.youtube.com/@diasuae",
     "https://ae.linkedin.com/company/diasaccounting",
     "https://www.facebook.com/diasuae",
+    "https://x.com/DiasUAE",
+    "https://www.threads.com/@diasuae.ae",
     "https://clutch.co/profile/dias-accounting-tax-consulting",
     "https://wa.me/971529226958",
   ],

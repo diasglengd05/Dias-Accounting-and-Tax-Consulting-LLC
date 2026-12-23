@@ -888,9 +888,11 @@ function buildStaticShellHtml({ eyebrow, h1, summary, bodyHtml = "", highlights 
     `<a href="https://clutch.co/profile/dias-accounting-tax-consulting" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;height:44px;width:44px;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:4px;box-sizing:border-box;"><img src="/clutch-international-tax-law-uae-2026.png" alt="Top Clutch International Tax Law Firm United Arab Emirates 2026 — DiasUAE" width="88" height="88" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;" /></a>`,
     `<span style="font-size:0.75rem;font-weight:600;color:#070d19;">Middle East Prestige Awards 2026/27 — New International Financial Consultancy of the Year &middot; 3x Clutch 2026 UAE Leader</span>`,
     `</div>`,
-    `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;">`,
+    `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center;">`,
     `<div><strong style="color:#070d19;">Dias Accounting and Tax Consulting LLC (DiasUAE)</strong> &middot; SHAMS Licence 2646813.01 &middot; WhatsApp +971 52 922 6958</div>`,
-    `<div style="display:flex;flex-wrap:wrap;gap:1rem;">`,
+    `<div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">`,
+    `<a href="https://x.com/DiasUAE" target="_blank" rel="noopener noreferrer" aria-label="Follow DiasUAE on X" style="display:inline-flex;align-items:center;gap:0.35rem;color:#1b4332;font-weight:600;text-decoration:none;"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="14" height="14"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@DiasUAE</a>`,
+    `<a href="https://www.threads.com/@diasuae.ae" target="_blank" rel="noopener noreferrer" aria-label="Follow DiasUAE on Threads" style="display:inline-flex;align-items:center;gap:0.35rem;color:#1b4332;font-weight:600;text-decoration:none;"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="14" height="14"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.59 12c.025 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>Threads</a>`,
     `<a href="/corporate-tax-sharjah-shams" style="color:#1b4332;font-weight:600;text-decoration:none;">Corporate Tax &amp; Accounting in Sharjah &amp; SHAMS</a>`,
     `<a href="/tax-planning-difc" style="color:#1b4332;font-weight:600;text-decoration:none;">DIFC Tax Planning</a>`,
     `<a href="/pricing" style="color:#1b4332;font-weight:600;text-decoration:none;">Fixed-Fee Pricing</a>`,
@@ -948,11 +950,35 @@ function buildRouteDocument(template, routeMeta, staticInnerHtml, hydrationScrip
   }
   doc = replaceMetaByProperty(doc, "og:image:alt", routeMeta.ogImageAlt || routeMeta.title);
 
+  doc = replaceMetaByName(doc, "twitter:card", "summary_large_image");
+  doc = replaceMetaByName(doc, "twitter:site", "@DiasUAE");
+  doc = replaceMetaByName(doc, "twitter:creator", "@DiasUAE");
   doc = replaceMetaByName(doc, "twitter:url", routeMeta.canonicalUrl);
   doc = replaceMetaByName(doc, "twitter:title", routeMeta.title);
   doc = replaceMetaByName(doc, "twitter:description", routeMeta.description);
   doc = replaceMetaByName(doc, "twitter:image", ogImage);
   doc = replaceMetaByName(doc, "twitter:image:alt", routeMeta.ogImageAlt || routeMeta.title);
+
+  // Guarantee X & Threads official profiles exist in global-organization-jsonld sameAs
+  doc = doc.replace(
+    /(<script\s+type="application\/ld\+json"\s+id="global-organization-jsonld">)([\s\S]*?)(<\/script>)/i,
+    (match, openTag, rawJson, closeTag) => {
+      try {
+        const parsed = JSON.parse(rawJson);
+        const sameAs = Array.isArray(parsed.sameAs) ? [...parsed.sameAs] : [];
+        for (const socialUrl of [
+          "https://x.com/DiasUAE",
+          "https://www.threads.com/@diasuae.ae",
+        ]) {
+          if (!sameAs.includes(socialUrl)) sameAs.push(socialUrl);
+        }
+        parsed.sameAs = sameAs;
+        return `${openTag}\n${JSON.stringify(parsed, null, 2)}\n    ${closeTag}`;
+      } catch {
+        return match;
+      }
+    }
+  );
 
   if (routeMeta.ogType === "article") {
     const articleTags = [

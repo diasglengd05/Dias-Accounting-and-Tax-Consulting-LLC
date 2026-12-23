@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import PageNavigation from "../components/PageNavigation";
 import PageFooter from "../components/PageFooter";
+import SocialLinksBar from "../components/SocialLinksBar";
 import PageMainTransition from "../components/PageMainTransition";
 import SectionCTA from "../components/editorial/SectionCTA";
 import {
@@ -201,6 +202,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   </dd>
                 </div>
               </dl>
+              <div className="mt-5 pt-5 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#856422]">
+                  Official Social Channels
+                </span>
+                <SocialLinksBar includeWhatsApp />
+              </div>
             </div>
 
             {/* Quiet Fact Strip */}

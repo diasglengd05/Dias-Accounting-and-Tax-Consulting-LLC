@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import PageNavigation from "../components/PageNavigation";
 import PageFooter from "../components/PageFooter";
+import SocialLinksBar from "../components/SocialLinksBar";
 import PageMainTransition from "../components/PageMainTransition";
 import GoogleOfficeMap from "../components/GoogleOfficeMap";
 import {
@@ -359,6 +360,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       </div>
                     </div>
                   </dl>
+
+                  <div className="pt-5 border-t border-[#E2E8F0] space-y-2.5">
+                    <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#856422]">
+                      Follow DiasUAE
+                    </h3>
+                    <SocialLinksBar />
+                  </div>
                 </div>
               </div>
 
