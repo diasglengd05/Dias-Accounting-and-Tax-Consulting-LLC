@@ -225,6 +225,67 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
             ))}
           </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                zone: "Dubai Mainland LLCs",
+                rule: "Federal Decree-Law No. 32/2021 (CCL) Art. 103 — 10% mandatory statutory legal reserve & AGM dividend resolution before wire release.",
+              },
+              {
+                zone: "DIFC Entities & SPVs",
+                rule: "DIFC Companies Law — realized profits, directors' solvency test, and audited IFRS financial statements for holding/regulated firms.",
+              },
+              {
+                zone: "DMCC Free Zone",
+                rule: "DMCC Authority annual audit mandate — signed IFRS accounts proving distributable retained earnings for corporate bank KYC clearance.",
+              },
+              {
+                zone: "DTEC (DSO)",
+                rule: "Dubai Silicon Oasis Authority — clean cloud IFRS trial balance, interim/final profit verification, and tax provision sign-off.",
+              },
+            ].map((item) => (
+              <div
+                key={item.zone}
+                className="rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] p-4 space-y-1.5"
+              >
+                <p className="text-xs font-bold uppercase tracking-wider text-[#1B4332]">
+                  {item.zone}
+                </p>
+                <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed">
+                  {item.rule}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-5 gap-3" aria-label="Visual 5-Day Dividends Audit Process">
+            {[
+              { day: "Day 1", title: "Scope & MOA", desc: "Trial balance & legal reserve check" },
+              { day: "Day 2", title: "IFRS Testing", desc: "Bank, AR/AP & profit verification" },
+              { day: "Day 3", title: "Tax Provisions", desc: "9% CT, 5% VAT & solvency test" },
+              { day: "Day 4", title: "Resolutions", desc: "Board / AGM packs & draft report" },
+              { day: "Day 5", title: "Bank Sign-Off", desc: "Signed audit & remittance letter" },
+            ].map((node, idx) => (
+              <div
+                key={node.day}
+                className="rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] border-t-2 border-t-[#C5A059] p-4 flex flex-col gap-1.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#1B4332] text-white text-xs font-bold tabular-nums">
+                    {idx + 1}
+                  </span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#856422] tabular-nums">
+                    {node.day}
+                  </span>
+                </div>
+                <p className="font-display text-sm font-bold text-[#070D19] mt-1">
+                  {node.title}
+                </p>
+                <p className="text-xs text-[#475569] leading-snug">{node.desc}</p>
+              </div>
+            ))}
+          </div>
+
           {/* 4-Step 5-Day Dividends Audit Checklist Table */}
           <div className="pt-4 space-y-4">
             <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0D1B2A] tracking-tight">
@@ -497,21 +558,20 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
             className="bg-[#F8FAFC] py-12 border-b border-[#E2E8F0]"
           >
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-              <details
-                open
-                className="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] border-l-4 border-l-[#C5A059] p-6 sm:p-8 shadow-xs"
-              >
-                <summary
-                  id="ru-dividends-heading"
-                  className="font-display text-xl sm:text-2xl font-bold text-[#070D19] tracking-tight cursor-pointer list-none flex flex-wrap items-center justify-between gap-2"
-                >
-                  <span>Аудит дивидендов в Дубае и ОАЭ (Краткая памятка)</span>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#856422]">
-                    RU · 5 рабочих дней
+              <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] border-l-4 border-l-[#C5A059] p-6 sm:p-8 shadow-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <h2
+                    id="ru-dividends-heading"
+                    className="font-display text-xl sm:text-2xl font-bold text-[#070D19] tracking-tight"
+                  >
+                    Аудит дивидендов в Дубае и ОАЭ — за 5 рабочих дней
+                  </h2>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#856422] shrink-0">
+                    RU · EN · 5 рабочих дней
                   </span>
-                </summary>
+                </div>
                 <p className="mt-3 text-sm sm:text-[15px] text-[#475569] leading-relaxed max-w-3xl">
-                  Компании в Dubai Mainland, DIFC и Free Zones обязаны подтверждать распределяемую прибыль перед выплатой промежуточных или годовых дивидендов. Команда <strong className="text-[#070D19]">DiasUAE</strong> (SHAMS Licence 2646813.01) проводит проверку по МСФО (IFRS), расчёт обязательного 10% резерва и подготовку сертификата для банка за <strong className="text-[#1B4332]">5 рабочих дней</strong>.
+                  Компании в Dubai Mainland, DIFC, DMCC и DTEC обязаны подтверждать распределяемую прибыль перед выплатой промежуточных или годовых дивидендов. Команда <strong className="text-[#070D19]">DiasUAE</strong> (SHAMS Licence 2646813.01) проводит проверку по МСФО (IFRS), расчёт обязательного 10% резерва и подготовку сертификата для банка за <strong className="text-[#1B4332]">5 рабочих дней</strong>.
                 </p>
                 <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 space-y-1.5">
@@ -535,20 +595,22 @@ export const DividendsAuditPage: React.FC<PageProps> = ({
                       Как получить расчёт и чек-лист?
                     </h3>
                     <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed">
-                      Напишите Глену Диасу в{" "}
-                      <a
-                        href="https://wa.me/971529226958?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%BD%D1%83%D0%B6%D0%B5%D0%BD%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%20%D0%B2%20%D0%9E%D0%90%D0%AD."
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-semibold text-[#1B4332] underline"
-                      >
-                        WhatsApp (+971 52 922 6958)
-                      </a>{" "}
-                      для бесплатной 15-минутной консультации и фиксированной стоимости.
+                      Напишите Глену Диасу в WhatsApp (+971 52 922 6958) для бесплатной 15-минутной консультации, списка документов и фиксированной стоимости.
                     </p>
                   </div>
                 </div>
-              </details>
+                <div className="mt-5">
+                  <a
+                    href="https://wa.me/971529226958?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%BD%D1%83%D0%B6%D0%B5%D0%BD%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%20%D0%B2%20%D0%94%D1%83%D0%B1%D0%B0%D0%B5."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[46px] px-5 py-2.5 rounded-xl bg-[#1B4332] hover:bg-[#143326] text-white text-sm font-semibold transition-colors inline-flex items-center gap-2"
+                  >
+                    <MessageCircle className="w-4 h-4 text-[#C5A059] shrink-0" />
+                    <span>WhatsApp: +971 52 922 6958 (RU / EN)</span>
+                  </a>
+                </div>
+              </div>
             </div>
           </section>
           <MonthlyPackageConversionStrip onNavigate={navigate} />

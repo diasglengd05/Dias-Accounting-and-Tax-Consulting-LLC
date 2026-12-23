@@ -40,7 +40,7 @@ export { DIFC_DTEC_FAQS };
 
 const DIFC_CANONICAL_PATH = "/tax-planning-difc";
 const DIFC_PAGE_URL = `https://diasuae.ae${DIFC_CANONICAL_PATH}`;
-const DIFC_PAGE_TITLE = "DIFC Tax Consultants: 0% QFZP Audit & Filing | DiasUAE";
+const DIFC_PAGE_TITLE = "DIFC Accounting & Tax Consultants: 0% QFZP Audit | DiasUAE";
 const DIFC_PAGE_DESC =
   "Protect your 0% DIFC Corporate Tax rate. Check 5% de minimis limits, substance & mandatory IFRS audit rules with a 3x Clutch 2026 UAE Leader. Free review.";
 const DIFC_FAQS_HEADING = "DIFC & DTEC Tax Compliance FAQs";
@@ -150,6 +150,47 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
   const jurisdictionSection = (
     <section className="bg-[#FFFFFF] py-16 lg:py-24 border-b border-[#E2E8F0]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        {/* Dedicated DIFC Accounting & Bookkeeping H2 Section */}
+        <div className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 sm:p-8 lg:p-10 space-y-6">
+          <div className="max-w-3xl space-y-2.5">
+            <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#856422]">
+              End-to-End DIFC Finance Desk · Unlimited Transactions
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#070D19] tracking-tight">
+              DIFC Monthly Accounting, Bookkeeping &amp; Compliance Advisory (IFRS + DFSA Ready)
+            </h2>
+            <p className="text-sm sm:text-base text-[#475569] leading-[1.65]">
+              DIFC holding companies, DFSA-regulated advisory firms, and prescribed companies cannot treat bookkeeping as an afterthought. Every retainer pairs monthly IFRS financial close with proactive 0% QFZP protection under Federal Decree-Law No. 47 of 2022.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] p-5 space-y-2">
+              <h3 className="font-display text-base font-bold text-[#070D19]">
+                Monthly IFRS Bookkeeping
+              </h3>
+              <p className="text-sm text-[#475569] leading-relaxed">
+                Double-entry multi-currency ledgers in Zoho Books, Xero, or QuickBooks with unlimited bank reconciliations, monthly P&amp;L, Balance Sheet, and board-ready DFSA reporting packs.
+              </p>
+            </div>
+            <div className="rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] p-5 space-y-2">
+              <h3 className="font-display text-base font-bold text-[#070D19]">
+                5% De Minimis Monitoring
+              </h3>
+              <p className="text-sm text-[#475569] leading-relaxed">
+                Ongoing tracking of Qualifying vs. Non-Qualifying revenue under MD 229/2025 to stay strictly under the lower of 5% or AED 5,000,000—preventing automatic 5-year QFZP loss.
+              </p>
+            </div>
+            <div className="rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] p-5 space-y-2">
+              <h3 className="font-display text-base font-bold text-[#070D19]">
+                Mandatory MD 84/2025 Audits
+              </h3>
+              <p className="text-sm text-[#475569] leading-relaxed">
+                Year-end statutory IFRS audit working papers, Trial Balance schedules, Transfer Pricing disclosures, and direct liaison with DIFC-approved auditors before filing deadlines.
+              </p>
+            </div>
+          </div>
+        </div>
+
         <div className="max-w-2xl space-y-2.5">
           <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#856422]">
             Jurisdiction Specialization

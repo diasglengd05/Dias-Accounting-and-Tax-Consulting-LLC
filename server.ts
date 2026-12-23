@@ -332,7 +332,11 @@ app.use((req, res, next) => {
     }
     if (
       trimmedLower === "/blog/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026" ||
-      trimmedLower === "/blogs/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026" ||
+      trimmedLower === "/blogs/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026"
+    ) {
+      return "/blog/uae-tax-2027-guide-new-laws-deadlines-e-invoicing-fta-penalties";
+    }
+    if (
       trimmedLower === "/blog/uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide" ||
       trimmedLower === "/blogs/uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide"
     ) {

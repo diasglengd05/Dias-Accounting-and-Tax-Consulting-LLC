@@ -51,7 +51,7 @@ const CANONICAL_INTERNAL_LINK_REWRITES = new Map([
   ],
   [
     "/blog/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026",
-    "/blog/uae-mandatory-e-invoicing-2027-guide-peppol-asp-deadlines-cabinet-decision-173-penalties",
+    "/blog/uae-tax-2027-guide-new-laws-deadlines-e-invoicing-fta-penalties",
   ],
   [
     "/blog/uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide",

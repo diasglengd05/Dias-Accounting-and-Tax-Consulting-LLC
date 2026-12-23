@@ -173,6 +173,81 @@ export const TaxPlannerPage: React.FC<TaxPlannerPageProps> = ({
               onWhatsAppClicked={onWhatsAppClicked}
             />
 
+            {/* Crawlable Worked Examples Section */}
+            <section
+              aria-labelledby="how-uae-ct-calculated-heading"
+              className="mt-8 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] p-6 sm:p-8 shadow-xs space-y-5"
+            >
+              <div className="space-y-1.5">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#856422]">
+                  Step-by-Step AED Examples · Decree-Law No. 47
+                </span>
+                <h2
+                  id="how-uae-ct-calculated-heading"
+                  className="font-display text-xl sm:text-2xl font-bold text-[#070D19] tracking-tight"
+                >
+                  How UAE Corporate Tax Is Calculated in 2026–2027
+                </h2>
+                <p className="text-sm text-[#475569] leading-relaxed">
+                  Under Federal Decree-Law No. 47 of 2022, your final EmaraTax liability depends on your revenue ceiling, taxable net profit above AED 375,000, and Free Zone QFZP eligibility.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 space-y-2">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#1B4332]">
+                    1. 0% Small Business Relief (SBR)
+                  </p>
+                  <p className="text-xs text-[#475569] tabular-nums leading-relaxed">
+                    Revenue: <strong className="text-[#070D19]">AED 2,400,000</strong><br />
+                    Net Profit: <strong className="text-[#070D19]">AED 600,000</strong><br />
+                    Article 21 SBR elected (&le; AED 3M cap, extended to 31 Dec 2029)
+                  </p>
+                  <p className="pt-2 border-t border-[#E2E8F0] font-display text-lg font-bold text-[#1B4332] tabular-nums">
+                    Tax Due: AED 0
+                  </p>
+                </div>
+                <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 space-y-2">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#856422]">
+                    2. 9% Mainland Above AED 375k
+                  </p>
+                  <p className="text-xs text-[#475569] tabular-nums leading-relaxed">
+                    Revenue: <strong className="text-[#070D19]">AED 5,000,000</strong><br />
+                    Net Profit: <strong className="text-[#070D19]">AED 1,000,000</strong><br />
+                    (AED 1,000,000 &minus; AED 375,000) &times; 9%
+                  </p>
+                  <p className="pt-2 border-t border-[#E2E8F0] font-display text-lg font-bold text-[#070D19] tabular-nums">
+                    Tax Due: AED 56,250
+                  </p>
+                </div>
+                <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 space-y-2">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#1B4332]">
+                    3. 0% Free Zone QFZP
+                  </p>
+                  <p className="text-xs text-[#475569] tabular-nums leading-relaxed">
+                    Qualifying Rev: <strong className="text-[#070D19]">AED 3,850,000</strong><br />
+                    Non-Qualifying: <strong className="text-[#070D19]">AED 150,000 (3.75%)</strong><br />
+                    Within 5% / AED 5M de minimis + MD 84/2025 audit
+                  </p>
+                  <p className="pt-2 border-t border-[#E2E8F0] font-display text-lg font-bold text-[#1B4332] tabular-nums">
+                    0% on Qualifying Income
+                  </p>
+                </div>
+              </div>
+              <p className="text-sm text-[#475569]">
+                Check every 2027 change, e-invoicing wave, and penalty update in our{" "}
+                <a
+                  href="/blog/uae-tax-2027-guide-new-laws-deadlines-e-invoicing-fta-penalties"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/blog/uae-tax-2027-guide-new-laws-deadlines-e-invoicing-fta-penalties");
+                  }}
+                  className="font-semibold text-[#1B4332] underline underline-offset-2"
+                >
+                  UAE Tax 2027 Guide: New Laws, Deadlines, E-Invoicing &amp; FTA Penalties &rarr;
+                </a>
+              </p>
+            </section>
+
             {/* Visible 2027 Regulatory Summary Box */}
             <aside
               aria-labelledby="uae-tax-2027-changes-heading"

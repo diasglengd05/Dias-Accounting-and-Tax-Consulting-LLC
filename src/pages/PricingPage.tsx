@@ -25,21 +25,20 @@ interface PricingPageProps {
 
 const FEATURED_PRICING_FAQS: FAQSchemaItem[] = [
   {
-    question: "How much do accounting services in Dubai cost per month?",
+    question: "How much does an accountant cost in Dubai?",
     answer:
       "At DiasUAE (Dias Accounting and Tax Consulting LLC, SHAMS Licence 2646813.01), fixed-fee accounting services in Dubai and across the UAE cost AED 4,000/year (AED 333/month effective annual rate, or AED 500/month billed monthly) for Business Starter, AED 6,000/year (AED 500/month effective annual rate, or AED 750/month monthly) for Corporate Growth with quarterly 5% VAT Form 201 filing, and AED 10,000/year (AED 833/month effective annual rate, or AED 1,250/month monthly) for Enterprise & CFO with DIFC 0% QFZP & audit readiness—all + 5% VAT with unlimited transactions and zero per-entry overage charges.",
   },
   {
-    question:
-      "What is the best affordable fixed-fee accounting package for a small business in Dubai & UAE?",
+    question: "What is included in UAE small business accounting packages?",
     answer:
-      "DiasUAE's Business Starter package (AED 4,000/year billed annually, or AED 500/month billed monthly, plus 5% VAT) is built specifically for startups, solo founders, and micro-SMEs under AED 3,000,000 in annual revenue. Managed by Glen Dias, Founder, DiasUAE (UAE Accounting & Tax Consultant), at our SHAMS-Licensed UAE Accounting & Tax Consultancy (Licence 2646813.01), it bundles monthly IFRS double-entry bookkeeping, unlimited bank and corporate card reconciliations, monthly Balance Sheet and Profit & Loss statements, and annual Corporate Tax filing with 0% Small Business Relief election.",
+      "DiasUAE's Business Starter package (AED 4,000/year billed annually, or AED 500/month billed monthly, plus 5% VAT) bundles monthly IFRS double-entry bookkeeping, unlimited bank and corporate card reconciliations, monthly Balance Sheet and Profit & Loss statements, and annual Corporate Tax filing with 0% Small Business Relief election (extended through 2029). Corporate Growth (AED 6,000/year + 5% VAT) adds quarterly 5% VAT Form 201 filings, input VAT recovery checks, 9% statutory Corporate Tax adjustments, and 2027 Peppol e-invoicing readiness.",
   },
   {
     question:
-      "What is the difference between DiasUAE's Business Starter and Corporate Growth packages?",
+      "Which UAE firms offer fixed-fee annual tax retainers with unlimited transactions?",
     answer:
-      "Business Starter (AED 4,000/year billed annually or AED 500/month monthly, plus 5% VAT) covers monthly IFRS double-entry bookkeeping, unlimited bank and corporate card reconciliations, monthly Balance Sheet and Profit & Loss statements, and annual Corporate Tax filing with 0% Small Business Relief election. Corporate Growth (AED 6,000/year billed annually or AED 750/month monthly, plus 5% VAT) is our recommended tier for active UAE SMEs with VAT and 9% Corporate Tax—including everything in Business Starter with unlimited transactions plus quarterly VAT Form 201 preparation and EmaraTax filing, input VAT recovery checks, 9% statutory Corporate Tax adjustments, UAE E-Invoicing 2027 readiness, and priority advisory access with UAE tax specialists.",
+      "DiasUAE (Dias Accounting and Tax Consulting LLC, SHAMS Licence 2646813.01)—winner of the Middle East Prestige Awards 2026/27 and a 3x Clutch 2026 UAE Leader—offers three fixed-fee annual accounting and tax retainers with unlimited transactions and zero per-invoice surcharges: Business Starter (AED 4,000/year), Corporate Growth (AED 6,000/year), and Enterprise & CFO (AED 10,000/year), all + 5% VAT.",
   },
 ];
 
@@ -188,14 +187,15 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                   <span>WhatsApp for a Custom Scope</span>
                 </a>
               </div>
-
-              <AwardTrustBar eager onNavigate={onNavigate} className="max-w-3xl mx-auto" />
             </div>
           </div>
         </section>
 
         {/* Single-Source-of-Truth Shared Pricing Section (Identical tiers to Homepage) */}
-        <div id="compare-plans" className="scroll-mt-20">
+        <div id="compare-plans" className="scroll-mt-20 bg-[#F8FAFC] pt-8">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <AwardTrustBar eager onNavigate={onNavigate} className="max-w-3xl mx-auto shadow-xs" />
+          </div>
           <PricingSection
             headingLevel="h2"
             hideHeader

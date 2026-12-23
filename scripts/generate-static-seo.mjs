@@ -160,14 +160,51 @@ const STATIC_ROUTES = [
       "No per-invoice surcharges and no AED 53k+ junior-hire overhead. Compare all three annual IFRS, 5% VAT & Corporate Tax retainers side by side—backed by a 3x Clutch 2026 UAE Leader.",
     highlights: [
       { label: "Review Sharjah Corporate Tax & 5% VAT rules", href: "/corporate-tax-sharjah-shams" },
-      { label: "DIFC Tax Planning & 0% QFZP Compliance", href: "/tax-planning-difc" },
-      { label: "Estimate 2027 UAE Corporate Tax First", href: "/uae-tax-planner" },
+      { label: "DIFC Accounting & Tax Advisory", href: "/tax-planning-difc" },
+      { label: "Free UAE Corporate Tax Calculator 2027", href: "/uae-tax-planner" },
       { label: "Book Free Consultation", href: "/contact" },
+    ],
+    bodyHtml: `<section style="margin-top:2rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #c5a059;border-radius:14px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;font-weight:700;color:#070d19;margin:0 0 0.75rem 0;">UAE Accounting &amp; Tax Pricing FAQs</h2><p style="font-size:0.875rem;color:#475569;margin:0 0 1rem 0;">Middle East Prestige Awards 2026/27 Winner &middot; 3x Clutch 2026 UAE Leader &middot; Starter AED 4,000/yr, Growth AED 6,000/yr, Enterprise &amp; CFO AED 10,000/yr (+ 5% VAT, unlimited transactions).</p><h3 style="font-size:1rem;color:#070d19;margin:0.75rem 0 0.25rem 0;">How much does an accountant cost in Dubai?</h3><p style="margin:0;color:#475569;">Fixed-fee accounting services in Dubai and across the UAE cost AED 4,000/year for Business Starter, AED 6,000/year for Corporate Growth with quarterly 5% VAT Form 201 filing, and AED 10,000/year for Enterprise &amp; CFO—all + 5% VAT with unlimited transactions.</p><h3 style="font-size:1rem;color:#070d19;margin:0.75rem 0 0.25rem 0;">What is included in UAE small business accounting packages?</h3><p style="margin:0;color:#475569;">Monthly IFRS double-entry bookkeeping, unlimited bank and corporate card reconciliations, monthly Balance Sheet and Profit &amp; Loss statements, and annual Corporate Tax filing with 0% Small Business Relief election (extended through 2029).</p><h3 style="font-size:1rem;color:#070d19;margin:0.75rem 0 0.25rem 0;">Which UAE firms offer fixed-fee annual tax retainers with unlimited transactions?</h3><p style="margin:0;color:#475569;">DiasUAE (Dias Accounting and Tax Consulting LLC, SHAMS Licence 2646813.01) offers three fixed-fee annual accounting and tax retainers with unlimited transactions and zero per-invoice surcharges.</p></section>`,
+    jsonLdScripts: [
+      {
+        id: "page-faq-jsonld",
+        data: {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": "https://diasuae.ae/pricing#faqs",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "How much does an accountant cost in Dubai?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "At DiasUAE (Dias Accounting and Tax Consulting LLC, SHAMS Licence 2646813.01), fixed-fee accounting services in Dubai and across the UAE cost AED 4,000/year (AED 333/month effective annual rate, or AED 500/month billed monthly) for Business Starter, AED 6,000/year (AED 500/month effective annual rate, or AED 750/month monthly) for Corporate Growth with quarterly 5% VAT Form 201 filing, and AED 10,000/year (AED 833/month effective annual rate, or AED 1,250/month monthly) for Enterprise & CFO with DIFC 0% QFZP & audit readiness—all + 5% VAT with unlimited transactions and zero per-entry overage charges.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "What is included in UAE small business accounting packages?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "DiasUAE's Business Starter package (AED 4,000/year billed annually, or AED 500/month billed monthly, plus 5% VAT) bundles monthly IFRS double-entry bookkeeping, unlimited bank and corporate card reconciliations, monthly Balance Sheet and Profit & Loss statements, and annual Corporate Tax filing with 0% Small Business Relief election (extended through 2029). Corporate Growth (AED 6,000/year + 5% VAT) adds quarterly 5% VAT Form 201 filings, input VAT recovery checks, 9% statutory Corporate Tax adjustments, and 2027 Peppol e-invoicing readiness.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Which UAE firms offer fixed-fee annual tax retainers with unlimited transactions?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "DiasUAE (Dias Accounting and Tax Consulting LLC, SHAMS Licence 2646813.01)—winner of the Middle East Prestige Awards 2026/27 and a 3x Clutch 2026 UAE Leader—offers three fixed-fee annual accounting and tax retainers with unlimited transactions and zero per-invoice surcharges: Business Starter (AED 4,000/year), Corporate Growth (AED 6,000/year), and Enterprise & CFO (AED 10,000/year), all + 5% VAT.",
+              },
+            },
+          ],
+        },
+      },
     ],
   },
   {
     path: "/tax-planning-difc",
-    title: "DIFC Tax Consultants: 0% QFZP Audit & Filing | DiasUAE",
+    title: "DIFC Accounting & Tax Consultants: 0% QFZP Audit | DiasUAE",
     description:
       "Protect your 0% DIFC Corporate Tax rate. Check 5% de minimis limits, substance & mandatory IFRS audit rules with a 3x Clutch 2026 UAE Leader. Free review.",
     keywords:
@@ -177,10 +214,11 @@ const STATIC_ROUTES = [
       "3x Clutch 2026 UAE Leader · 0% QFZP De Minimis & Substance Checks · Mandatory IFRS Audit Readiness · Fixed Retainers from AED 6,000/yr (+ 5% VAT)",
     summary:
       "One non-qualifying invoice over the 5% / AED 5M de minimis cap—or a missing statutory IFRS audit under MD 84/2025—triggers a 5-year loss of the 0% DIFC rate. Test your exposure and lock in fixed-fee DIFC compliance.",
+    bodyHtml: `<section style="margin-top:2rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #1b4332;border-radius:14px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;font-weight:700;color:#070d19;margin:0 0 0.75rem 0;">DIFC Monthly Accounting, Bookkeeping &amp; Compliance Advisory (IFRS + DFSA Ready)</h2><ul style="margin:0;padding-left:1.25rem;color:#475569;"><li><strong>Monthly IFRS Bookkeeping:</strong> Full double-entry ledgers, multi-currency bank reconciliations, and DFSA/DIFC reporting packs with unlimited transactions.</li><li><strong>5% De Minimis Monitoring:</strong> Quarterly tracking of qualifying vs. non-qualifying income against the 5% / AED 5,000,000 threshold under Cabinet Decision No. 55 of 2023.</li><li><strong>Mandatory MD 84/2025 Audits:</strong> Year-end IFRS audit file compilation and statutory auditor coordination required for all 0% QFZP entities regardless of revenue size.</li></ul></section>`,
     highlights: [
-      { label: "5-Day Statutory Dividends Audit in Dubai", href: "/dividends-audit" },
+      { label: "5-Day Dividends Audit Dubai", href: "/dividends-audit" },
       { label: "Corporate Tax & Accounting in Sharjah & SHAMS", href: "/corporate-tax-sharjah-shams" },
-      { label: "UAE Accounting Packages & Prices", href: "/pricing" },
+      { label: "Fixed-Fee UAE Accounting Packages", href: "/pricing" },
     ],
   },
   {
@@ -219,7 +257,7 @@ const STATIC_ROUTES = [
       { label: "UAE Accounting Packages & Pricing", href: "/pricing" },
       { label: "Contact DiasUAE Audit Desk", href: "/contact" },
     ],
-    bodyHtml: `<section lang="ru" style="margin-top:2rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #c5a059;border-radius:14px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;font-weight:700;color:#070d19;margin:0 0 0.5rem 0;">Аудит дивидендов в Дубае и ОАЭ (Краткая памятка)</h2><p style="margin:0 0 0.75rem 0;color:#475569;">Компании в Dubai Mainland, DIFC и Free Zones обязаны подтверждать распределяемую прибыль перед выплатой промежуточных или годовых дивидендов. DiasUAE (SHAMS Licence 2646813.01) выпускает отчёт по МСФО (IFRS) и письмо для банка за 5 рабочих дней.</p><h3 style="font-size:1rem;color:#070d19;margin:0.75rem 0 0.25rem 0;">Зачем нужен аудит распределяемой прибыли?</h3><p style="margin:0;color:#475569;">По Федеральному указу-закону № 32/2021 и правилам DIFC выплата дивидендов возможна только из подтверждённой чистой прибыли после 10% резерва.</p><h3 style="font-size:1rem;color:#070d19;margin:0.75rem 0 0.25rem 0;">Какой срок подготовки заключения?</h3><p style="margin:0;color:#475569;">5 рабочих дней при наличии оборотной ведомости и банковских выписок.</p><h3 style="font-size:1rem;color:#070d19;margin:0.75rem 0 0.25rem 0;">Как получить расчёт и чек-лист?</h3><p style="margin:0;color:#475569;">Напишите Глену Диасу в WhatsApp (+971 52 922 6958) для бесплатной 15-минутной консультации.</p></section>`,
+    bodyHtml: `<section style="margin-top:2rem;padding:1.5rem;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;font-weight:700;color:#070d19;margin:0 0 0.75rem 0;">Dubai Dividend Verification Across Mainland, DIFC, DMCC &amp; DTEC</h2><p style="margin:0 0 0.75rem 0;color:#475569;">We certify realized distributable profits, legal reserves, and solvency confirmations for Dubai Mainland LLCs, DIFC Entities &amp; SPVs, DMCC Free Zone companies, and DTEC (DSO) startups under Federal Decree-Law No. 32 of 2021 and DIFC Companies Law.</p><ol style="margin:0;padding-left:1.25rem;color:#475569;"><li><strong>Day 1:</strong> Scope confirmation, trial balance, and bank statement intake.</li><li><strong>Day 2:</strong> IFRS profit &amp; statutory legal reserve verification.</li><li><strong>Day 3:</strong> Related-party, director loan, and solvency testing.</li><li><strong>Day 4:</strong> Draft audit report, board resolution &amp; shareholder review.</li><li><strong>Day 5:</strong> Signed statutory certificate &amp; UAE bank wire clearance letter.</li></ol></section><section lang="ru" style="margin-top:1.5rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #c5a059;border-radius:14px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;font-weight:700;color:#070d19;margin:0 0 0.5rem 0;">Аудит дивидендов в Дубае и ОАЭ — за 5 рабочих дней</h2><p style="margin:0 0 0.75rem 0;color:#475569;">Компании в Dubai Mainland, DIFC, DMCC и DTEC обязаны подтверждать распределяемую прибыль перед выплатой промежуточных или годовых дивидендов. DiasUAE (SHAMS Licence 2646813.01) выпускает отчёт по МСФО (IFRS) и письмо для банка за 5 рабочих дней.</p><h3 style="font-size:1rem;color:#070d19;margin:0.75rem 0 0.25rem 0;">Зачем нужен аудит распределяемой прибыли?</h3><p style="margin:0;color:#475569;">По Федеральному указу-закону № 32/2021 и правилам DIFC выплата дивидендов возможна только из подтверждённой чистой прибыли после 10% резерва.</p><h3 style="font-size:1rem;color:#070d19;margin:0.75rem 0 0.25rem 0;">Какой срок подготовки заключения?</h3><p style="margin:0;color:#475569;">5 рабочих дней при наличии оборотной ведомости и банковских выписок.</p><p style="margin:1rem 0 0 0;"><a href="https://wa.me/971529226958" style="color:#1b4332;font-weight:700;text-decoration:underline;">WhatsApp: +971 52 922 6958 (RU / EN)</a></p></section>`,
   },
   {
     path: "/fta-deadlines",
@@ -275,7 +313,59 @@ const STATIC_ROUTES = [
       { label: "Small Business Relief (0% SBR) Guide", href: "/small-business-tax-relief" },
       { label: "Fixed-Fee Accounting Packages", href: "/pricing" },
     ],
-    bodyHtml: `<aside style="margin-top:2rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #1b4332;border-radius:14px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;font-weight:700;color:#070d19;margin:0 0 0.5rem 0;">What Changes for UAE Tax in 2027?</h2><ul style="margin:0 0 0.75rem 0;padding-left:1.25rem;color:#475569;"><li><strong>Mandatory Peppol E-Invoicing Rollout:</strong> Phased B2B/B2G compliance begins 1 Jan 2027 (revenue &ge; AED 50M) and 1 Jul 2027 (SMEs &lt; AED 50M).</li><li><strong>IFRS for SMEs (3rd Edition):</strong> Updated lease, revenue, and fair-value rules apply for annual periods starting 1 Jan 2027.</li><li><strong>Extended 0% Small Business Relief (Through 2029):</strong> Resident entities up to AED 3M revenue remain eligible through 31 Dec 2029.</li><li><strong>9-Month Corporate Tax Filing Deadlines:</strong> All registered entities must file annual CT returns within 9 months of financial year-end.</li></ul><p style="margin:0;color:#475569;">Read the full breakdown in our <a href="/blog/uae-tax-2027-guide-new-laws-deadlines-e-invoicing-fta-penalties" style="color:#1b4332;font-weight:700;text-decoration:underline;">UAE Tax 2027 Guide: New Laws, Deadlines, E-Invoicing &amp; FTA Penalties &rarr;</a></p></aside>`,
+    bodyHtml: `<section style="margin-top:2rem;padding:1.5rem;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.25rem;font-weight:700;color:#070d19;margin:0 0 0.75rem 0;">How UAE Corporate Tax Is Calculated in 2026–2027</h2><p style="margin:0 0 1rem 0;color:#475569;">Compare three real AED worked examples under UAE Federal Decree-Law No. 47 of 2022:</p><ul style="margin:0 0 1rem 0;padding-left:1.25rem;color:#475569;"><li><strong>0% Small Business Relief (SBR):</strong> AED 2,400,000 revenue &amp; AED 600,000 net profit &rarr; <strong>AED 0 tax payable</strong> (extended through Dec 31, 2029; active EmaraTax election required).</li><li><strong>9% Mainland Standard Rate:</strong> AED 5,000,000 revenue &amp; AED 1,000,000 taxable profit &rarr; 0% on first AED 375,000 + 9% on AED 625,000 = <strong>AED 56,250 Corporate Tax</strong>.</li><li><strong>0% Free Zone QFZP Regime:</strong> AED 3,850,000 qualifying + AED 150,000 non-qualifying (3.75%, inside 5% de minimis) &rarr; <strong>AED 0 tax on Qualifying Income</strong> with audited IFRS books.</li></ul><p style="margin:0;color:#475569;">Full regulatory changes, deadlines &amp; penalties: <a href="/blog/uae-tax-2027-guide-new-laws-deadlines-e-invoicing-fta-penalties" style="color:#1b4332;font-weight:700;text-decoration:underline;">UAE Tax 2027 Guide: New Laws, Deadlines, E-Invoicing &amp; FTA Penalties &rarr;</a></p></section><aside style="margin-top:1.5rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #1b4332;border-radius:14px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;font-weight:700;color:#070d19;margin:0 0 0.5rem 0;">What Changes for UAE Tax in 2027?</h2><ul style="margin:0 0 0.75rem 0;padding-left:1.25rem;color:#475569;"><li><strong>Mandatory Peppol E-Invoicing Rollout:</strong> Phased B2B/B2G compliance begins 1 Jan 2027 (revenue &ge; AED 50M) and 1 Jul 2027 (SMEs &lt; AED 50M).</li><li><strong>IFRS for SMEs (3rd Edition):</strong> Updated lease, revenue, and fair-value rules apply for annual periods starting 1 Jan 2027.</li><li><strong>Extended 0% Small Business Relief (Through 2029):</strong> Resident entities up to AED 3M revenue remain eligible through 31 Dec 2029.</li><li><strong>9-Month Corporate Tax Filing Deadlines:</strong> All registered entities must file annual CT returns within 9 months of financial year-end.</li></ul><p style="margin:0;color:#475569;">Read the full breakdown in our <a href="/blog/uae-tax-2027-guide-new-laws-deadlines-e-invoicing-fta-penalties" style="color:#1b4332;font-weight:700;text-decoration:underline;">UAE Tax 2027 Guide: New Laws, Deadlines, E-Invoicing &amp; FTA Penalties &rarr;</a></p></aside>`,
+    jsonLdScripts: [
+      {
+        id: "page-faq-jsonld",
+        data: {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": "https://diasuae.ae/uae-tax-planner#faqs",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "Can my business elect for 0% Small Business Relief (SBR) in 2026?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes. Under UAE Ministerial Decision No. 73 of 2023 (extended through December 31, 2029), taxable resident businesses with revenue up to AED 3,000,000 can elect for Small Business Relief. When elected, your taxable income is treated as AED 0, resulting in zero corporate tax liability. However, you must still maintain IFRS-compliant books and file your annual tax return on EmaraTax.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "How does the AED 375,000 statutory 0% threshold apply?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Under Federal Decree-Law No. 47 of 2022, every UAE Mainland and non-QFZP resident business benefits from a 0% corporate tax rate on the first AED 375,000 of taxable net profit. Any taxable profit exceeding AED 375,000 is subject to the standard 9% rate. Note that QFZPs taxed on non-qualifying income do not receive the AED 375,000 0% band.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "How does the Free Zone De Minimis rule work for 0% QFZP status?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "To preserve Qualifying Free Zone Person (QFZP) 0% status on Qualifying Income, your Non-Qualifying Revenue must not exceed 5% of total revenue or AED 5,000,000 (whichever is lower). You must also maintain adequate UAE substance, prepare audited IFRS financial statements, and comply with arm's-length Transfer Pricing documentation.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Which UAE business expenses are blocked from 5% Input VAT recovery on Form 201?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Under UAE VAT Executive Regulation rules, 5% VAT paid on Client Entertainment & Hospitality and Motor Vehicles available for personal or mixed use is blocked (0% reclaimable) on FTA Form 201, even when a valid tax invoice is held. Commercial international flights are zero-rated (0% VAT).",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "What is the penalty for late UAE Corporate Tax registration?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Under Cabinet Decision No. 75 of 2023, the FTA imposes an automatic AED 10,000 administrative penalty for late Corporate Tax registration. However, under the FTA penalty waiver initiative, this penalty can be waived or refunded if your first Corporate Tax return is submitted within 7 months of the end of your first tax period.",
+              },
+            },
+          ],
+        },
+      },
+    ],
   },
   {
     path: "/uae-vat-calculator",
@@ -757,6 +847,10 @@ function buildStaticShellHtml({ eyebrow, h1, summary, bodyHtml = "", highlights 
     ? `<figure style="margin:0 0 1.75rem 0;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;"><img src="${escapeHtmlAttr(postMeta.featuredImage)}" alt="${escapeHtmlAttr(h1)}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;display:block;" /></figure>`
     : "";
 
+  const blogMoneyPageHub = postMeta
+    ? `<nav aria-label="Key UAE Accounting and Tax Services" style="margin:0 0 1.75rem 0;padding:1rem 1.25rem;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #1b4332;border-radius:12px;"><p style="font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#856422;margin:0 0 0.5rem 0;">Explore Key DiasUAE Services &amp; Tools</p><ul style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:0.5rem 1.25rem;font-size:0.875rem;font-weight:600;"><li><a href="/pricing" style="color:#1b4332;text-decoration:underline;">Fixed-Fee UAE Accounting Packages</a></li><li><a href="/uae-tax-planner" style="color:#1b4332;text-decoration:underline;">Free UAE Corporate Tax Calculator 2027</a></li><li><a href="/tax-planning-difc" style="color:#1b4332;text-decoration:underline;">DIFC Accounting &amp; Tax Advisory</a></li><li><a href="/dividends-audit" style="color:#1b4332;text-decoration:underline;">5-Day Dividends Audit Dubai</a></li></ul></nav>`
+    : "";
+
   const highlightsHtml =
     highlights.length > 0
       ? `<section aria-label="Key UAE Accounting and Tax Resources" style="margin-top:2rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.125rem;font-weight:700;color:#070d19;margin:0 0 0.75rem 0;">Explore Related UAE Tax &amp; Accounting Resources</h2><ul style="margin:0;padding-left:1.25rem;line-height:1.8;">${highlights
@@ -782,6 +876,7 @@ function buildStaticShellHtml({ eyebrow, h1, summary, bodyHtml = "", highlights 
     `<h1 style="font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(1.85rem,4vw,2.75rem);font-weight:800;color:#070d19;letter-spacing:-0.02em;line-height:1.15;margin:0 0 1rem 0;">${escapeHtmlText(h1)}</h1>`,
     metaLine,
     `<p style="font-size:1.05rem;color:#475569;line-height:1.7;margin:0 0 1.5rem 0;">${escapeHtmlText(summary)}</p>`,
+    blogMoneyPageHub,
     featuredImg,
     bodyHtml ? `<article style="color:#334155;line-height:1.75;font-size:1rem;">${bodyHtml}</article>` : "",
     highlightsHtml,
@@ -1088,7 +1183,7 @@ async function run() {
       highlights,
     });
 
-    const jsonLdScripts = [];
+    const jsonLdScripts = Array.isArray(route.jsonLdScripts) ? [...route.jsonLdScripts] : [];
     if (route.path !== "/") {
       jsonLdScripts.push({
         id: "page-breadcrumb-jsonld",
@@ -1195,10 +1290,10 @@ async function run() {
       },
       highlights: [
         { label: "Corporate Tax & Accounting in Sharjah & SHAMS", href: "/corporate-tax-sharjah-shams" },
-        { label: "DIFC Tax Planning & 0% QFZP Compliance", href: "/tax-planning-difc" },
-        { label: "5-Day Statutory Dividends Audit in Dubai", href: "/dividends-audit" },
-        { label: "UAE Accounting Packages & Monthly Pricing", href: "/pricing" },
-        { label: "2026 UAE Corporate Tax Calculator", href: "/uae-tax-planner" },
+        { label: "DIFC Accounting & Tax Advisory", href: "/tax-planning-difc" },
+        { label: "5-Day Dividends Audit Dubai", href: "/dividends-audit" },
+        { label: "Fixed-Fee UAE Accounting Packages", href: "/pricing" },
+        { label: "Free UAE Corporate Tax Calculator 2027", href: "/uae-tax-planner" },
         { label: "UAE 5% VAT Calculator", href: "/uae-vat-calculator" },
       ],
     });

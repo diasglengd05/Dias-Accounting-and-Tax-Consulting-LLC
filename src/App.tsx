@@ -136,7 +136,11 @@ const normalizeAppPath = (rawPath: string): string => {
   }
   if (
     lower === "/blog/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026" ||
-    lower === "/blogs/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026" ||
+    lower === "/blogs/uae-e-invoicing-mandate-peppol-asp-erp-readiness-2026"
+  ) {
+    return "/blog/uae-tax-2027-guide-new-laws-deadlines-e-invoicing-fta-penalties";
+  }
+  if (
     lower === "/blog/uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide" ||
     lower === "/blogs/uae-mandatory-e-invoicing-2027-deadlines-asp-penalties-guide"
   ) {

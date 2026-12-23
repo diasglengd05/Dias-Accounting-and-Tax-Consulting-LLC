@@ -10,7 +10,7 @@ interface RelatedServiceLink {
 const RELATED_SERVICE_LINKS: readonly RelatedServiceLink[] = [
   {
     href: "/tax-planning-difc",
-    label: "DIFC Tax Planning & 0% QFZP Compliance Services",
+    label: "DIFC Accounting & Tax Advisory",
     tag: "DIFC & Free Zone",
   },
   {
@@ -20,12 +20,12 @@ const RELATED_SERVICE_LINKS: readonly RelatedServiceLink[] = [
   },
   {
     href: "/dividends-audit",
-    label: "5-Day Dividends Audit in Dubai & UAE",
+    label: "5-Day Dividends Audit Dubai",
     tag: "Statutory Audit",
   },
   {
     href: "/pricing",
-    label: "Fixed-Fee UAE Accounting Packages (Unlimited Transactions)",
+    label: "Fixed-Fee UAE Accounting Packages",
     tag: "From AED 4,000/yr",
   },
   {
@@ -35,7 +35,7 @@ const RELATED_SERVICE_LINKS: readonly RelatedServiceLink[] = [
   },
   {
     href: "/uae-tax-planner",
-    label: "2026–2027 UAE Corporate Tax Calculator",
+    label: "Free UAE Corporate Tax Calculator 2027",
     tag: "Interactive Tool",
   },
   {

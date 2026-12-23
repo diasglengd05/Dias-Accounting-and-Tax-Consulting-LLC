@@ -282,7 +282,7 @@ function resolveRawSsrRouteHead(
   }
 
   if (cleanPath === "/tax-planning-difc") {
-    const title = "DIFC Tax Consultants: 0% QFZP Audit & Filing | DiasUAE";
+    const title = "DIFC Accounting & Tax Consultants: 0% QFZP Audit | DiasUAE";
     const description =
       "Protect your 0% DIFC Corporate Tax rate. Check 5% de minimis limits, substance & mandatory IFRS audit rules with a 3x Clutch 2026 UAE Leader. Free review.";
     const pageUrl = toCanonicalUrl(cleanPath);

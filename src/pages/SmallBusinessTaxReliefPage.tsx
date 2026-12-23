@@ -135,6 +135,23 @@ export const SmallBusinessTaxReliefPage: React.FC<PageProps> = ({
           Generating under AED 3,000,000 does not exempt your UAE company from filing. You must register for Corporate Tax on EmaraTax, maintain IFRS accounting records, and <strong>actively elect Article 21 Small Business Relief</strong> within 9 months of your financial year-end. Missing the filing incurs AED 500–1,000/month in administrative penalties and forfeits the 0% election.
         </ExecutiveCallout>
 
+        <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] border-l-4 border-l-[#1B4332] px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="text-sm text-[#334155]">
+            <strong className="text-[#070D19]">Extended Through Dec 31, 2029:</strong>{" "}
+            Read our full technical breakdown of eligibility rules, related-entity caps, and EmaraTax elections.
+          </div>
+          <a
+            href="/blog/uae-small-business-relief-extended-2029-aed-3m-corporate-tax-guide"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("/blog/uae-small-business-relief-extended-2029-aed-3m-corporate-tax-guide");
+            }}
+            className="text-sm font-bold text-[#1B4332] hover:text-[#070D19] underline underline-offset-4 whitespace-nowrap"
+          >
+            Read the 2029 SBR Guide →
+          </a>
+        </div>
+
         <div className="space-y-2 pt-2">
           <h2 className="font-display text-2xl font-bold text-[#0D1B2A] tracking-tight">
             Understanding UAE Small Business Relief (SBR)

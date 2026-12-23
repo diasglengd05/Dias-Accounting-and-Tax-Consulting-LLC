@@ -121,6 +121,65 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({
       <section className="bg-[#FFFFFF] py-12 lg:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <article className="max-w-[68ch] mx-auto space-y-8">
+            <nav
+              aria-label="Key UAE Accounting and Tax Services"
+              className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] border-l-4 border-l-[#1B4332] px-4 py-3.5 sm:px-5"
+            >
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#856422] mb-2">
+                Explore Key DiasUAE Services &amp; Tools
+              </p>
+              <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold">
+                <li>
+                  <a
+                    href="/pricing"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate("/pricing");
+                    }}
+                    className="text-[#1B4332] hover:text-[#070D19] underline underline-offset-4 transition-colors"
+                  >
+                    Fixed-Fee UAE Accounting Packages
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/uae-tax-planner"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate("/uae-tax-planner");
+                    }}
+                    className="text-[#1B4332] hover:text-[#070D19] underline underline-offset-4 transition-colors"
+                  >
+                    Free UAE Corporate Tax Calculator 2027
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/tax-planning-difc"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate("/tax-planning-difc");
+                    }}
+                    className="text-[#1B4332] hover:text-[#070D19] underline underline-offset-4 transition-colors"
+                  >
+                    DIFC Accounting &amp; Tax Advisory
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/dividends-audit"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate("/dividends-audit");
+                    }}
+                    className="text-[#1B4332] hover:text-[#070D19] underline underline-offset-4 transition-colors"
+                  >
+                    5-Day Dividends Audit Dubai
+                  </a>
+                </li>
+              </ul>
+            </nav>
+
             {children}
 
             {/* Hub-and-Spoke Internal Links: Related UAE Tax & Accounting Services */}
