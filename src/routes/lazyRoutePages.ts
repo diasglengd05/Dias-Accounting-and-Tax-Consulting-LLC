@@ -4,6 +4,7 @@ import { lazyWithRetry, retryDynamicImport } from "../utils/lazyWithRetry";
 export interface RoutePageRegistry {
   SmallBusinessTaxReliefPage: React.ComponentType<any>;
   DifcDtecAccountingPage: React.ComponentType<any>;
+  DubaiFreeZoneTaxPage: React.ComponentType<any>;
   SharjahShamsTaxPage: React.ComponentType<any>;
   DividendsAuditPage: React.ComponentType<any>;
   ServicesPage: React.ComponentType<any>;
@@ -33,6 +34,10 @@ const loaders = {
   DifcDtecAccountingPage: () =>
     import("../pages/DifcDtecAccountingPage").then((m) => ({
       default: m.DifcDtecAccountingPage,
+    })),
+  DubaiFreeZoneTaxPage: () =>
+    import("../pages/DubaiFreeZoneTaxPage").then((m) => ({
+      default: m.DubaiFreeZoneTaxPage,
     })),
   SharjahShamsTaxPage: () =>
     import("../pages/SharjahShamsTaxPage").then((m) => ({
@@ -69,6 +74,7 @@ const loaders = {
 export const CLIENT_LAZY_PAGES: RoutePageRegistry = {
   SmallBusinessTaxReliefPage: lazyWithRetry(loaders.SmallBusinessTaxReliefPage),
   DifcDtecAccountingPage: lazyWithRetry(loaders.DifcDtecAccountingPage),
+  DubaiFreeZoneTaxPage: lazyWithRetry(loaders.DubaiFreeZoneTaxPage),
   SharjahShamsTaxPage: lazyWithRetry(loaders.SharjahShamsTaxPage),
   DividendsAuditPage: lazyWithRetry(loaders.DividendsAuditPage),
   ServicesPage: lazyWithRetry(loaders.ServicesPage),
@@ -112,6 +118,8 @@ export async function preloadInitialRouteChunk(rawPathname: string): Promise<voi
     path === "/tax-planning-difc.html"
   ) {
     loader = loaders.DifcDtecAccountingPage;
+  } else if (path === "/dubai-free-zone-accounting-corporate-tax") {
+    loader = loaders.DubaiFreeZoneTaxPage;
   } else if (path === "/corporate-tax-sharjah-shams") {
     loader = loaders.SharjahShamsTaxPage;
   } else if (

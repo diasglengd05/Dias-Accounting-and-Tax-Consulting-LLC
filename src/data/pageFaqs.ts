@@ -88,6 +88,44 @@ export const SHARJAH_SHAMS_FAQS: FAQSchemaItem[] = [
   },
 ];
 
+export const DUBAI_FREE_ZONE_FAQS: FAQSchemaItem[] = [
+  {
+    question: "Which accounting firm should a new Dubai free zone company choose?",
+    answer:
+      "A new Dubai free zone company should choose a UAE-licensed firm experienced in Qualifying Free Zone Person (QFZP) rules, IFRS double-entry bookkeeping, EmaraTax Corporate Tax registration, and MD 84/2025 audit coordination—with transparent annual fees and no per-transaction surcharges. Dias Accounting and Tax Consulting LLC (DiasUAE, SHAMS Licence 2646813.01), winner of the Middle East Prestige Awards 2026/27 and a 3x Clutch 2026 UAE Leader, supports DMCC, IFZA, DIFC, Meydan, DTEC, JAFZA, DAFZA, SHAMS, and RAKEZ companies from AED 4,000/year (+ 5% VAT) with unlimited transactions.",
+  },
+  {
+    question:
+      "Do Dubai free zone companies with 0% tax still need monthly bookkeeping and audited financials?",
+    answer:
+      "Yes. Under UAE Federal Decree-Law No. 47 of 2022 and Ministerial Decision No. 84 of 2025, every Qualifying Free Zone Person (QFZP) claiming the 0% Corporate Tax rate must maintain proper IFRS accounting records, register and file an annual Corporate Tax return on EmaraTax, and prepare audited IFRS financial statements—regardless of revenue size. Skipping the annual audit or breaching the 5% / AED 5,000,000 de minimis cap disqualifies the company from 0% tax for 5 tax periods.",
+  },
+  {
+    question:
+      "How much does monthly bookkeeping and corporate tax cost for a Dubai free zone company?",
+    answer:
+      "At DiasUAE, fixed-fee annual packages for Dubai free zone companies include unlimited transactions with zero per-invoice surcharges: Business Starter is AED 4,000/year (+ 5% VAT) for monthly IFRS bookkeeping and annual Corporate Tax filing; Corporate Growth is AED 6,000/year (+ 5% VAT) adding quarterly 5% VAT Form 201 returns and 9% CT schedules; and Enterprise & CFO is AED 10,000/year (+ 5% VAT) adding 0% QFZP de minimis tracking, mandatory audit prep, and fractional CFO oversight.",
+  },
+  {
+    question:
+      "What is the 5% / AED 5 million de minimis rule for 0% Qualifying Free Zone Persons (QFZP)?",
+    answer:
+      "A Free Zone company keeps its 0% QFZP rate only if non-qualifying revenue stays within the lower of 5% of total revenue or AED 5,000,000 in a tax period. Exceeding that limit disqualifies the entity from 0% Corporate Tax for the current year and the next 4 consecutive tax periods (5 years total), exposing taxable profits above AED 375,000 to the standard 9% rate.",
+  },
+  {
+    question:
+      "How do Designated Zone VAT rules apply to JAFZA, DAFZA, and SAIF Zone companies?",
+    answer:
+      "Goods transferred inside or between UAE Designated Zones such as JAFZA, DAFZA, and SAIF Zone can be treated as outside the scope of 5% UAE VAT when strict customs and physical movement conditions are documented. However, services supplied within Designated Zones remain subject to standard 5% VAT rules, and distributors claiming 0% QFZP status must also satisfy independent ISRS 4400 Agreed-Upon Procedures (AUP) checks under FTA Decision No. 6 of 2026.",
+  },
+  {
+    question:
+      "When must a newly incorporated Dubai free zone company register for Corporate Tax and VAT?",
+    answer:
+      "A newly licensed Dubai free zone juridical person must submit its EmaraTax Corporate Tax registration within 3 months of licence incorporation to avoid the automatic AED 10,000 late-registration penalty under Cabinet Decision No. 75 of 2023. Mandatory 5% VAT registration applies once taxable supplies and imports exceed AED 375,000 in the preceding 12 months (or are expected to within 30 days), with voluntary registration available from AED 187,500.",
+  },
+];
+
 export const VAT_COMPLIANCE_FEATURED_FAQ: FAQSchemaItem = {
   question: "What is included in 5% UAE VAT compliance services at Dias Accounting?",
   answer:

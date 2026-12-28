@@ -607,6 +607,20 @@ function MainApp({
       );
     }
 
+    if (currentPath === "/dubai-free-zone-accounting-corporate-tax") {
+      const Page = Pages.DubaiFreeZoneTaxPage;
+      return (
+        <Suspense fallback={renderPageFallback("Loading Dubai Free Zone Accounting...")}>
+          <Page
+            onNavigate={navigateTo}
+            onOpenAudit={() => setTaxHealthModalOpen(true)}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onOpenGooglePreferred={() => setGooglePreferredModalOpen(true)}
+          />
+        </Suspense>
+      );
+    }
+
     if (currentPath === "/corporate-tax-sharjah-shams") {
       const Page = Pages.SharjahShamsTaxPage;
       return (
@@ -1398,6 +1412,25 @@ function MainApp({
                     </span>
                     <span className="text-sm font-bold text-[#0D1B2A] group-hover:text-[#1B4332] transition-colors">
                       DIFC Tax Planning &amp; Compliance Services
+                    </span>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0 transition-transform group-hover:translate-x-0.5" />
+                </a>
+
+                <a
+                  href="/dubai-free-zone-accounting-corporate-tax"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo("/dubai-free-zone-accounting-corporate-tax");
+                  }}
+                  className="group rounded-xl bg-white border border-[#E2E8F0] hover:border-[#1B4332] p-4 flex items-center justify-between gap-3 transition-all shadow-xs"
+                >
+                  <div>
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#856422]">
+                      DMCC · IFZA · DIFC · Meydan · JAFZA
+                    </span>
+                    <span className="text-sm font-bold text-[#0D1B2A] group-hover:text-[#1B4332] transition-colors">
+                      Dubai Free Zone Accounting &amp; 0% Corporate Tax
                     </span>
                   </div>
                   <ArrowRight className="w-4 h-4 text-[#1B4332] shrink-0 transition-transform group-hover:translate-x-0.5" />

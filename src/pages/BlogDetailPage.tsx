@@ -443,6 +443,39 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
               </aside>
             )}
 
+            {/* Prominent Contextual Dubai Free Zone Accounting Callout on QFZP & 2027 Tax Guides */}
+            {(post.slug === "uae-free-zone-0-percent-tax-qfzp-audit-de-minimis-2026" ||
+              post.slug ===
+                "uae-tax-2027-guide-new-laws-deadlines-e-invoicing-fta-penalties") && (
+              <aside
+                aria-label="Dubai Free Zone Accounting and 0% Corporate Tax"
+                className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] border-l-4 border-l-[#1B4332] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-xs"
+              >
+                <div className="space-y-1.5 max-w-xl">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#856422]">
+                    DMCC · IFZA · DIFC · Meydan · DTEC · JAFZA
+                  </span>
+                  <h2 className="font-display text-lg font-bold text-[#070D19] tracking-tight">
+                    Need Fixed-Fee Dubai Free Zone Accounting &amp; 0% QFZP Tax?
+                  </h2>
+                  <p className="text-sm text-[#475569] leading-relaxed">
+                    Unlimited-transaction monthly IFRS bookkeeping, 5% / AED 5M de minimis tracking, mandatory MD 84/2025 audit prep, and 2027 Peppol e-invoicing readiness from AED 4,000/yr (+ 5% VAT).
+                  </p>
+                </div>
+                <a
+                  href="/dubai-free-zone-accounting-corporate-tax"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/dubai-free-zone-accounting-corporate-tax");
+                  }}
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1B4332] hover:bg-[#143326] text-white text-sm font-semibold transition-colors shrink-0"
+                >
+                  <span>Dubai Free Zone Accounting</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </aside>
+            )}
+
             {/* Automatic Contextual Sharjah & SHAMS Compliance Callout for High-Intent UAE Guides */}
             {/(?:zoho-books|deregistration|e-invoicing|vat)/i.test(post.slug) && (
               <aside

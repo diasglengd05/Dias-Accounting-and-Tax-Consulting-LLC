@@ -28,7 +28,8 @@ export function resolveRouteOgImage(routePath: string): string {
     clean === "/tax-planning-difc" ||
     clean === "/difc-dtec-accounting" ||
     clean === "/dtec-accounting" ||
-    clean === "/accounting-services-in-dtec"
+    clean === "/accounting-services-in-dtec" ||
+    clean === "/dubai-free-zone-accounting-corporate-tax"
   ) {
     return OG_IMAGES.difc;
   }

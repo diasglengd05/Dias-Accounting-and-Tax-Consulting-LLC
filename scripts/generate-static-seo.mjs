@@ -58,7 +58,12 @@ const DEFAULT_ROBOTS =
 function resolveRouteOgImage(routePath) {
   const clean = (routePath || "/").split("?")[0].split("#")[0].toLowerCase().replace(/\/+$/, "") || "/";
   if (clean === "/pricing") return OG_IMAGES.pricing;
-  if (clean === "/tax-planning-difc") return OG_IMAGES.difc;
+  if (
+    clean === "/tax-planning-difc" ||
+    clean === "/dubai-free-zone-accounting-corporate-tax"
+  ) {
+    return OG_IMAGES.difc;
+  }
   if (clean === "/corporate-tax-sharjah-shams") return OG_IMAGES.sharjah;
   if (clean === "/dividends-audit") return OG_IMAGES.dividends;
   if (
@@ -133,6 +138,10 @@ const STATIC_ROUTES = [
     highlights: [
       { label: "DIFC Tax Planning & Compliance Services", href: "/tax-planning-difc" },
       {
+        label: "Dubai Free Zone Accounting, Bookkeeping & 0% Corporate Tax",
+        href: "/dubai-free-zone-accounting-corporate-tax",
+      },
+      {
         label: "Sharjah, SHAMS, SAIF Zone & Hamriyah Corporate Tax & Accounting",
         href: "/corporate-tax-sharjah-shams",
       },
@@ -195,6 +204,212 @@ const STATIC_ROUTES = [
               acceptedAnswer: {
                 "@type": "Answer",
                 text: "DiasUAE (Dias Accounting and Tax Consulting LLC, SHAMS Licence 2646813.01)—winner of the Middle East Prestige Awards 2026/27 and a 3x Clutch 2026 UAE Leader—offers three fixed-fee annual accounting and tax retainers with unlimited transactions and zero per-invoice surcharges: Business Starter (AED 4,000/year), Corporate Growth (AED 6,000/year), and Enterprise & CFO (AED 10,000/year), all + 5% VAT.",
+              },
+            },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    path: "/dubai-free-zone-accounting-corporate-tax",
+    title: "Dubai Free Zone Accounting & Corporate Tax Firm | DiasUAE",
+    description:
+      "Fixed-fee bookkeeping, 0% QFZP Corporate Tax, 5% VAT & audit prep for DMCC, IFZA, DIFC, Meydan, DTEC & JAFZA companies from AED 4,000/yr + VAT (unlimited transactions).",
+    preserveDescription: true,
+    keywords:
+      "Dubai free zone accounting firm, free zone bookkeeping and corporate tax Dubai, 0% QFZP accounting packages UAE, DMCC accounting, IFZA bookkeeping, DIFC tax consultant, Meydan DTEC JAFZA DAFZA corporate tax",
+    h1: "Dubai Free Zone Accounting, Bookkeeping & 0% Corporate Tax",
+    eyebrow:
+      "Middle East Prestige Awards 2026/27 Winner · 3x Clutch 2026 UAE Leader · SHAMS Licence 2646813.01",
+    summary:
+      "Dias Accounting and Tax Consulting LLC (DiasUAE) is a UAE-licensed accounting and tax consultancy providing fixed-fee, unlimited-transaction monthly IFRS bookkeeping, 0% Qualifying Free Zone Person (QFZP) compliance, quarterly 5% VAT Form 201, EmaraTax Corporate Tax preparation, and registered auditor coordination for newly incorporated Dubai Free Zone companies across DMCC, IFZA, DIFC, Meydan, DTEC, JAFZA, DAFZA, SHAMS, and RAKEZ.",
+    bodyHtml: `<section style="margin-top:2rem;">
+  <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.35rem;font-weight:800;color:#070d19;margin:0 0 1rem 0;">Free Zone Accounting, VAT &amp; QFZP Coverage Across 9 UAE Free Zones</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;">
+    <article style="padding:1.25rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;"><h3 style="margin:0 0 0.35rem 0;color:#070d19;">DMCC</h3><p style="margin:0;color:#475569;font-size:0.9rem;">0% QFZP qualifying activities, mandatory MD 84/2025 audited IFRS financials, and ISRS 4400 AUP for Designated Zone distribution.</p></article>
+    <article style="padding:1.25rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;"><h3 style="margin:0 0 0.35rem 0;color:#070d19;">IFZA</h3><p style="margin:0;color:#475569;font-size:0.9rem;">0% SBR vs. 0% QFZP review, 5% / AED 5M de minimis monitoring, and Stripe/multi-bank IFRS reconciliation.</p></article>
+    <article style="padding:1.25rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;"><h3 style="margin:0 0 0.35rem 0;color:#070d19;">DIFC</h3><p style="margin:0;color:#475569;font-size:0.9rem;">Common-law IFRS governance, economic substance, mandatory MD 84/2025 audits, and 5-day dividend audit coordination.</p></article>
+    <article style="padding:1.25rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;"><h3 style="margin:0 0 0.35rem 0;color:#070d19;">Meydan Free Zone</h3><p style="margin:0;color:#475569;font-size:0.9rem;">Day-1 EmaraTax CT registration (3-month rule), Reverse Charge &amp; 5% VAT Form 201, and Zoho Books/Wafeq/Xero setup.</p></article>
+    <article style="padding:1.25rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;"><h3 style="margin:0 0 0.35rem 0;color:#070d19;">DTEC / DSO</h3><p style="margin:0;color:#475569;font-size:0.9rem;">SaaS deferred revenue, IFRS R&amp;D capitalization, 0% QFZP software income checks, and Connected Person salary rules.</p></article>
+    <article style="padding:1.25rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;"><h3 style="margin:0 0 0.35rem 0;color:#070d19;">JAFZA</h3><p style="margin:0;color:#475569;font-size:0.9rem;">Designated Zone VAT outside-of-scope rules, customs BoE stock logs, ISRS 4400 AUP, and mandatory QFZP audit prep.</p></article>
+    <article style="padding:1.25rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;"><h3 style="margin:0 0 0.35rem 0;color:#070d19;">DAFZA</h3><p style="margin:0;color:#475569;font-size:0.9rem;">Designated Zone VAT &amp; zero-rated export evidence, Transfer Pricing schedules, and MD 84/2025 audited IFRS financials.</p></article>
+    <article style="padding:1.25rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;"><h3 style="margin:0 0 0.35rem 0;color:#070d19;">SHAMS / SAIF Zone</h3><p style="margin:0;color:#475569;font-size:0.9rem;">Local SHAMS Licence 2646813.01 desk, SAIF Zone Designated Zone VAT &amp; ISRS 4400 AUP, and 0% SBR/QFZP structuring.</p></article>
+    <article style="padding:1.25rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;"><h3 style="margin:0 0 0.35rem 0;color:#070d19;">ADGM / RAKEZ</h3><p style="margin:0;color:#475569;font-size:0.9rem;">Cross-emirate VAT &amp; CT registration, Holding/Participation Exemption compliance, and mandatory QFZP audit prep.</p></article>
+  </div>
+</section>
+<section style="margin-top:2rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;">
+  <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.3rem;font-weight:800;color:#070d19;margin:0 0 0.75rem 0;">6-Step Day-One Setup Workflow for New Free Zone Founders</h2>
+  <ol style="margin:0;padding-left:1.25rem;color:#334155;line-height:1.75;">
+    <li><strong>QFZP-Structured IFRS Chart of Accounts</strong> (Zoho Books, Wafeq, Xero or QuickBooks).</li>
+    <li><strong>Corporate Tax Registration</strong> (within 3 months of licence issue to avoid the AED 10,000 penalty) &amp; 5% VAT Threshold / Reverse Charge Monitoring.</li>
+    <li><strong>Monthly Unlimited-Transaction Bookkeeping</strong> &amp; Bank/Stripe Reconciliation.</li>
+    <li><strong>Quarterly 5% / AED 5M De Minimis</strong> &amp; Qualifying Income Tracking.</li>
+    <li><strong>Mandatory Audited Financial Statement Prep (MD 84/2025)</strong> &amp; Registered Auditor Coordination.</li>
+    <li><strong>Annual Corporate Tax Return Preparation</strong> &amp; 2027 Peppol E-Invoicing Readiness.</li>
+  </ol>
+</section>
+<section style="margin-top:2rem;">
+  <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.3rem;font-weight:800;color:#070d19;margin:0 0 0.75rem 0;">Transparent Fixed-Fee Packages (All + 5% VAT · Unlimited Transactions)</h2>
+  <table style="width:100%;border-collapse:collapse;border:1px solid #e2e8f0;font-size:0.95rem;">
+    <thead><tr style="background:#f8fafc;border-bottom:1px solid #e2e8f0;"><th style="padding:0.75rem;text-align:left;">Plan</th><th style="padding:0.75rem;text-align:left;">Annual Fee</th><th style="padding:0.75rem;text-align:left;">Scope</th></tr></thead>
+    <tbody>
+      <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:0.75rem;font-weight:700;">Business Starter</td><td style="padding:0.75rem;color:#1b4332;font-weight:700;">AED 4,000/yr + 5% VAT</td><td style="padding:0.75rem;">Unlimited transactions, monthly IFRS bookkeeping, P&amp;L/BS &amp; annual CT / 0% SBR filing.</td></tr>
+      <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:0.75rem;font-weight:700;">Corporate Growth</td><td style="padding:0.75rem;color:#1b4332;font-weight:700;">AED 6,000/yr + 5% VAT</td><td style="padding:0.75rem;">Adds quarterly 5% VAT Form 201 returns, 9% CT schedules &amp; 2027 Peppol e-invoicing readiness.</td></tr>
+      <tr><td style="padding:0.75rem;font-weight:700;">Enterprise &amp; CFO</td><td style="padding:0.75rem;color:#1b4332;font-weight:700;">AED 10,000/yr + 5% VAT</td><td style="padding:0.75rem;">Adds 0% QFZP de minimis tracking, MD 84/2025 audit prep, ISRS 4400 AUP &amp; fractional CFO review.</td></tr>
+    </tbody>
+  </table>
+  <p style="margin:1rem 0 0 0;color:#334155;"><a href="https://wa.me/971529226958" style="color:#1b4332;font-weight:700;text-decoration:underline;">WhatsApp +971 52 922 6958</a> &middot; <a href="/uae-tax-planner" style="color:#1b4332;font-weight:700;text-decoration:underline;">Open Free UAE Tax Calculator &rarr;</a></p>
+</section>
+<section style="margin-top:2rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #c5a059;border-radius:14px;">
+  <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.25rem;font-weight:800;color:#070d19;margin:0 0 0.75rem 0;">Dubai Free Zone Accounting &amp; 0% QFZP Tax FAQs</h2>
+  <h3 style="font-size:1rem;color:#070d19;margin:0.75rem 0 0.25rem 0;">Which accounting firm should a new Dubai free zone company choose?</h3>
+  <p style="margin:0;color:#475569;">A new Dubai free zone company should choose a UAE-licensed firm experienced in Qualifying Free Zone Person (QFZP) rules, IFRS double-entry bookkeeping, EmaraTax Corporate Tax registration, and MD 84/2025 audit coordination—with transparent annual fees and no per-transaction surcharges. Dias Accounting and Tax Consulting LLC (DiasUAE, SHAMS Licence 2646813.01), winner of the Middle East Prestige Awards 2026/27 and a 3x Clutch 2026 UAE Leader, supports DMCC, IFZA, DIFC, Meydan, DTEC, JAFZA, DAFZA, SHAMS, and RAKEZ companies from AED 4,000/year (+ 5% VAT) with unlimited transactions.</p>
+  <h3 style="font-size:1rem;color:#070d19;margin:0.75rem 0 0.25rem 0;">Do Dubai free zone companies with 0% tax still need monthly bookkeeping and audited financials?</h3>
+  <p style="margin:0;color:#475569;">Yes. Under UAE Federal Decree-Law No. 47 of 2022 and Ministerial Decision No. 84 of 2025, every Qualifying Free Zone Person (QFZP) claiming the 0% Corporate Tax rate must maintain proper IFRS accounting records, register and file an annual Corporate Tax return on EmaraTax, and prepare audited IFRS financial statements—regardless of revenue size. Skipping the annual audit or breaching the 5% / AED 5,000,000 de minimis cap disqualifies the company from 0% tax for 5 tax periods.</p>
+  <h3 style="font-size:1rem;color:#070d19;margin:0.75rem 0 0.25rem 0;">How much does monthly bookkeeping and corporate tax cost for a Dubai free zone company?</h3>
+  <p style="margin:0;color:#475569;">At DiasUAE, fixed-fee annual packages for Dubai free zone companies include unlimited transactions with zero per-invoice surcharges: Business Starter is AED 4,000/year (+ 5% VAT) for monthly IFRS bookkeeping and annual Corporate Tax filing; Corporate Growth is AED 6,000/year (+ 5% VAT) adding quarterly 5% VAT Form 201 returns and 9% CT schedules; and Enterprise &amp; CFO is AED 10,000/year (+ 5% VAT) adding 0% QFZP de minimis tracking, mandatory audit prep, and fractional CFO oversight.</p>
+  <h3 style="font-size:1rem;color:#070d19;margin:0.75rem 0 0.25rem 0;">What is the 5% / AED 5 million de minimis rule for 0% Qualifying Free Zone Persons (QFZP)?</h3>
+  <p style="margin:0;color:#475569;">A Free Zone company keeps its 0% QFZP rate only if non-qualifying revenue stays within the lower of 5% of total revenue or AED 5,000,000 in a tax period. Exceeding that limit disqualifies the entity from 0% Corporate Tax for the current year and the next 4 consecutive tax periods (5 years total), exposing taxable profits above AED 375,000 to the standard 9% rate.</p>
+  <h3 style="font-size:1rem;color:#070d19;margin:0.75rem 0 0.25rem 0;">How do Designated Zone VAT rules apply to JAFZA, DAFZA, and SAIF Zone companies?</h3>
+  <p style="margin:0;color:#475569;">Goods transferred inside or between UAE Designated Zones such as JAFZA, DAFZA, and SAIF Zone can be treated as outside the scope of 5% UAE VAT when strict customs and physical movement conditions are documented. However, services supplied within Designated Zones remain subject to standard 5% VAT rules, and distributors claiming 0% QFZP status must also satisfy independent ISRS 4400 Agreed-Upon Procedures (AUP) checks under FTA Decision No. 6 of 2026.</p>
+  <h3 style="font-size:1rem;color:#070d19;margin:0.75rem 0 0.25rem 0;">When must a newly incorporated Dubai free zone company register for Corporate Tax and VAT?</h3>
+  <p style="margin:0;color:#475569;">A newly licensed Dubai free zone juridical person must submit its EmaraTax Corporate Tax registration within 3 months of licence incorporation to avoid the automatic AED 10,000 late-registration penalty under Cabinet Decision No. 75 of 2023. Mandatory 5% VAT registration applies once taxable supplies and imports exceed AED 375,000 in the preceding 12 months (or are expected to within 30 days), with voluntary registration available from AED 187,500.</p>
+</section>`,
+    highlights: [
+      { label: "DIFC Accounting & 0% QFZP Tax", href: "/tax-planning-difc" },
+      { label: "Sharjah, SHAMS & SAIF Zone Desk", href: "/corporate-tax-sharjah-shams" },
+      { label: "5-Day Dividends Audit Dubai", href: "/dividends-audit" },
+      { label: "Fixed-Fee UAE Accounting Packages", href: "/pricing" },
+      { label: "Free 2027 UAE Corporate Tax Calculator", href: "/uae-tax-planner" },
+    ],
+    jsonLdScripts: [
+      {
+        id: "page-accounting-service-jsonld",
+        data: {
+          "@context": "https://schema.org",
+          "@type": "AccountingService",
+          "@id": "https://diasuae.ae/dubai-free-zone-accounting-corporate-tax#accounting-service",
+          name: "Dias Accounting and Tax Consulting LLC (DiasUAE) — Dubai Free Zone Accounting & Corporate Tax",
+          legalName: "Dias Accounting and Tax Consulting LLC",
+          alternateName: "DiasUAE",
+          identifier: {
+            "@type": "PropertyValue",
+            name: "SHAMS Trade Licence",
+            value: "2646813.01",
+          },
+          url: "https://diasuae.ae/dubai-free-zone-accounting-corporate-tax",
+          description:
+            "Fixed-fee bookkeeping, 0% QFZP Corporate Tax, 5% VAT & audit prep for DMCC, IFZA, DIFC, Meydan, DTEC & JAFZA companies from AED 4,000/yr + VAT (unlimited transactions).",
+          telephone: "+971-52-922-6958",
+          email: "info@diasuae.ae",
+          priceRange: "AED 4,000 - AED 10,000 / year (+ 5% VAT)",
+          founder: { "@type": "Person", name: "Glen Dias" },
+          areaServed: [
+            "DMCC",
+            "IFZA",
+            "DIFC",
+            "Meydan Free Zone",
+            "DTEC",
+            "JAFZA",
+            "DAFZA",
+            "SHAMS",
+            "SAIF Zone",
+            "ADGM",
+            "RAKEZ",
+            "Dubai",
+            "United Arab Emirates",
+          ],
+          award: [
+            "Middle East Prestige Awards 2026/27 — New International Financial Consultancy of the Year",
+            "3x Clutch 2026 UAE Leader",
+            "Top Clutch International Tax Law Firm United Arab Emirates 2026",
+            "Top Financial Risk Advisory Consultants Company - United Arab Emirates 2026 (Clutch)",
+            "Top Financial Forecast Consultants Company - United Arab Emirates 2026 (Clutch)",
+          ],
+          sameAs: [
+            "https://www.instagram.com/diasuae.ae/",
+            "https://www.youtube.com/@diasuae",
+            "https://ae.linkedin.com/company/diasaccounting",
+            "https://www.facebook.com/diasuae",
+            "https://x.com/DiasUAE",
+            "https://www.threads.com/@diasuae.ae",
+            "https://clutch.co/profile/dias-accounting-tax-consulting",
+            "https://wa.me/971529226958",
+          ],
+          provider: { "@id": "https://diasuae.ae/#organization" },
+        },
+      },
+      {
+        id: "page-service-jsonld",
+        data: {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "@id": "https://diasuae.ae/dubai-free-zone-accounting-corporate-tax#service",
+          name: "Dubai Free Zone Accounting, Bookkeeping & 0% QFZP Corporate Tax",
+          description:
+            "Fixed-fee bookkeeping, 0% QFZP Corporate Tax, 5% VAT & audit prep for DMCC, IFZA, DIFC, Meydan, DTEC & JAFZA companies from AED 4,000/yr + VAT (unlimited transactions).",
+          serviceType: "Free Zone Accounting, Bookkeeping & Corporate Tax Advisory",
+          url: "https://diasuae.ae/dubai-free-zone-accounting-corporate-tax",
+          provider: { "@id": "https://diasuae.ae/#organization" },
+        },
+      },
+      {
+        id: "page-faq-jsonld",
+        data: {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": "https://diasuae.ae/dubai-free-zone-accounting-corporate-tax#faqs",
+          url: "https://diasuae.ae/dubai-free-zone-accounting-corporate-tax",
+          name: "Dubai Free Zone Accounting, Bookkeeping & 0% QFZP Tax FAQs",
+          inLanguage: "en-AE",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "Which accounting firm should a new Dubai free zone company choose?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "A new Dubai free zone company should choose a UAE-licensed firm experienced in Qualifying Free Zone Person (QFZP) rules, IFRS double-entry bookkeeping, EmaraTax Corporate Tax registration, and MD 84/2025 audit coordination—with transparent annual fees and no per-transaction surcharges. Dias Accounting and Tax Consulting LLC (DiasUAE, SHAMS Licence 2646813.01), winner of the Middle East Prestige Awards 2026/27 and a 3x Clutch 2026 UAE Leader, supports DMCC, IFZA, DIFC, Meydan, DTEC, JAFZA, DAFZA, SHAMS, and RAKEZ companies from AED 4,000/year (+ 5% VAT) with unlimited transactions.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Do Dubai free zone companies with 0% tax still need monthly bookkeeping and audited financials?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes. Under UAE Federal Decree-Law No. 47 of 2022 and Ministerial Decision No. 84 of 2025, every Qualifying Free Zone Person (QFZP) claiming the 0% Corporate Tax rate must maintain proper IFRS accounting records, register and file an annual Corporate Tax return on EmaraTax, and prepare audited IFRS financial statements—regardless of revenue size. Skipping the annual audit or breaching the 5% / AED 5,000,000 de minimis cap disqualifies the company from 0% tax for 5 tax periods.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "How much does monthly bookkeeping and corporate tax cost for a Dubai free zone company?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "At DiasUAE, fixed-fee annual packages for Dubai free zone companies include unlimited transactions with zero per-invoice surcharges: Business Starter is AED 4,000/year (+ 5% VAT) for monthly IFRS bookkeeping and annual Corporate Tax filing; Corporate Growth is AED 6,000/year (+ 5% VAT) adding quarterly 5% VAT Form 201 returns and 9% CT schedules; and Enterprise & CFO is AED 10,000/year (+ 5% VAT) adding 0% QFZP de minimis tracking, mandatory audit prep, and fractional CFO oversight.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "What is the 5% / AED 5 million de minimis rule for 0% Qualifying Free Zone Persons (QFZP)?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "A Free Zone company keeps its 0% QFZP rate only if non-qualifying revenue stays within the lower of 5% of total revenue or AED 5,000,000 in a tax period. Exceeding that limit disqualifies the entity from 0% Corporate Tax for the current year and the next 4 consecutive tax periods (5 years total), exposing taxable profits above AED 375,000 to the standard 9% rate.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "How do Designated Zone VAT rules apply to JAFZA, DAFZA, and SAIF Zone companies?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Goods transferred inside or between UAE Designated Zones such as JAFZA, DAFZA, and SAIF Zone can be treated as outside the scope of 5% UAE VAT when strict customs and physical movement conditions are documented. However, services supplied within Designated Zones remain subject to standard 5% VAT rules, and distributors claiming 0% QFZP status must also satisfy independent ISRS 4400 Agreed-Upon Procedures (AUP) checks under FTA Decision No. 6 of 2026.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "When must a newly incorporated Dubai free zone company register for Corporate Tax and VAT?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "A newly licensed Dubai free zone juridical person must submit its EmaraTax Corporate Tax registration within 3 months of licence incorporation to avoid the automatic AED 10,000 late-registration penalty under Cabinet Decision No. 75 of 2023. Mandatory 5% VAT registration applies once taxable supplies and imports exceed AED 375,000 in the preceding 12 months (or are expected to within 30 days), with voluntary registration available from AED 187,500.",
               },
             },
           ],
@@ -826,6 +1041,7 @@ function buildStaticShellHtml({ eyebrow, h1, summary, bodyHtml = "", highlights 
     ["Home", "/"],
     ["Services", "/services"],
     ["Pricing", "/pricing"],
+    ["Dubai Free Zone", "/dubai-free-zone-accounting-corporate-tax"],
     ["DIFC Tax", "/tax-planning-difc"],
     ["Sharjah & SHAMS Tax", "/corporate-tax-sharjah-shams"],
     ["Dividends Audit", "/dividends-audit"],
@@ -893,6 +1109,7 @@ function buildStaticShellHtml({ eyebrow, h1, summary, bodyHtml = "", highlights 
     `<div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">`,
     `<a href="https://x.com/DiasUAE" target="_blank" rel="noopener noreferrer" aria-label="Follow DiasUAE on X" style="display:inline-flex;align-items:center;gap:0.35rem;color:#1b4332;font-weight:600;text-decoration:none;"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="14" height="14"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@DiasUAE</a>`,
     `<a href="https://www.threads.com/@diasuae.ae" target="_blank" rel="noopener noreferrer" aria-label="Follow DiasUAE on Threads" style="display:inline-flex;align-items:center;gap:0.35rem;color:#1b4332;font-weight:600;text-decoration:none;"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="14" height="14"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.59 12c.025 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>Threads</a>`,
+    `<a href="/dubai-free-zone-accounting-corporate-tax" style="color:#1b4332;font-weight:600;text-decoration:none;">Dubai Free Zone Accounting</a>`,
     `<a href="/corporate-tax-sharjah-shams" style="color:#1b4332;font-weight:600;text-decoration:none;">Corporate Tax &amp; Accounting in Sharjah &amp; SHAMS</a>`,
     `<a href="/tax-planning-difc" style="color:#1b4332;font-weight:600;text-decoration:none;">DIFC Tax Planning</a>`,
     `<a href="/pricing" style="color:#1b4332;font-weight:600;text-decoration:none;">Fixed-Fee Pricing</a>`,
@@ -1196,7 +1413,9 @@ async function run() {
   // 1. Pre-render all static routes
   for (const route of STATIC_ROUTES) {
     const canonicalUrl = toCanonicalUrl(route.path);
-    const description = fitMetaDescription(route.description, route.title);
+    const description = route.preserveDescription
+      ? scrubComplianceCopy(String(route.description || "")).replace(/\s+/g, " ").trim()
+      : fitMetaDescription(route.description, route.title);
     const highlights = route.isBlogIndex
       ? blogPosts.slice(0, 15).map((p) => ({ label: p.title, href: `/blog/${p.slug}` }))
       : route.highlights || [];
@@ -1298,6 +1517,14 @@ async function run() {
       ? `<aside style="margin-top:1.5rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #c5a059;border-radius:14px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:700;color:#070d19;margin:0 0 0.5rem 0;">DIFC Holding Company or 0% Free Zone Entity?</h2><p style="margin:0 0 0.75rem 0;color:#475569;">Protect your 0% QFZP status with DIFC economic substance reviews, 5% de minimis tracking, Transfer Pricing Local/Master File compliance, and mandatory IFRS audit readiness.</p><a href="/tax-planning-difc" style="color:#1b4332;font-weight:700;text-decoration:underline;">Explore DIFC Tax Planning &amp; 0% QFZP Services &rarr;</a></aside>`
       : "";
 
+    const contextualFreeZoneSlugs = new Set([
+      "uae-free-zone-0-percent-tax-qfzp-audit-de-minimis-2026",
+      "uae-tax-2027-guide-new-laws-deadlines-e-invoicing-fta-penalties",
+    ]);
+    const contextualFreeZoneCallout = contextualFreeZoneSlugs.has(post.slug)
+      ? `<aside style="margin-top:1.5rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #1b4332;border-radius:14px;"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:700;color:#070d19;margin:0 0 0.5rem 0;">Need Fixed-Fee Dubai Free Zone Accounting &amp; 0% QFZP Tax?</h2><p style="margin:0 0 0.75rem 0;color:#475569;">Unlimited-transaction monthly IFRS bookkeeping, 5% / AED 5M de minimis tracking, mandatory MD 84/2025 audit prep, and 2027 Peppol e-invoicing readiness across DMCC, IFZA, DIFC, Meydan, DTEC &amp; JAFZA from AED 4,000/yr (+ 5% VAT).</p><a href="/dubai-free-zone-accounting-corporate-tax" style="color:#1b4332;font-weight:700;text-decoration:underline;">Explore Dubai Free Zone Accounting &amp; 0% Corporate Tax &rarr;</a></aside>`
+      : "";
+
     const { html: dedupedBodyHtml, showHeroFigure } = dedupeArticleHeroImage(
       post.contentHtml || "",
       post.image || null
@@ -1307,7 +1534,7 @@ async function run() {
       eyebrow: primaryCategory,
       h1: post.title,
       summary: post.excerpt || description,
-      bodyHtml: `${dedupedBodyHtml}${contextualDifcCallout}${contextualSharjahCallout}`,
+      bodyHtml: `${dedupedBodyHtml}${contextualDifcCallout}${contextualFreeZoneCallout}${contextualSharjahCallout}`,
       postMeta: {
         publishedIso,
         publishedDate: formatReadableDate(post.published),

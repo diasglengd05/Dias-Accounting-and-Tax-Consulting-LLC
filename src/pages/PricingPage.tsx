@@ -370,8 +370,21 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                   className="text-[#1B4332] hover:text-[#143326] underline underline-offset-2 font-semibold transition-colors"
                 >
                   DIFC Tax Planning &amp; 0% QFZP Compliance
+                </a>{" "}
+                <span className="text-[#CBD5E1] mx-1.5" aria-hidden="true">
+                  |
+                </span>{" "}
+                DMCC, IFZA, Meydan or JAFZA?{" "}
+                <a
+                  href="/dubai-free-zone-accounting-corporate-tax"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/dubai-free-zone-accounting-corporate-tax");
+                  }}
+                  className="text-[#1B4332] hover:text-[#143326] underline underline-offset-2 font-semibold transition-colors"
+                >
+                  Dubai Free Zone Accounting &amp; Corporate Tax &rarr;
                 </a>
-                .
               </p>
             </div>
           </div>

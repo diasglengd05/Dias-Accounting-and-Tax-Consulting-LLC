@@ -29,9 +29,17 @@ import { PRICING_OFFER_CATALOG_JSONLD } from "../components/PricingSection";
 import {
   ALL_DIVIDEND_SCHEMA_FAQS,
   DIFC_DTEC_FAQS,
+  DUBAI_FREE_ZONE_FAQS,
   SHARJAH_SHAMS_FAQS,
   getServiceDetailFaqs,
 } from "../data/pageFaqs";
+import {
+  DUBAI_FREE_ZONE_CANONICAL_PATH,
+  DUBAI_FREE_ZONE_PAGE_DESC,
+  DUBAI_FREE_ZONE_PAGE_TITLE,
+  buildDubaiFreeZoneAccountingServiceSchema,
+  buildDubaiFreeZoneServiceSchema,
+} from "../pages/DubaiFreeZoneTaxPage";
 import {
   SHARJAH_SHAMS_CANONICAL_PATH,
   SHARJAH_SHAMS_PAGE_DESC,
@@ -81,6 +89,7 @@ const STATIC_PRERENDER_ROUTES: string[] = [
   "/services",
   "/small-business-tax-relief",
   "/tax-planning-difc",
+  "/dubai-free-zone-accounting-corporate-tax",
   "/corporate-tax-sharjah-shams",
   "/dividends-audit",
   "/company-setup",
@@ -163,7 +172,10 @@ export function resolveSsrRouteHead(
   return {
     ...head,
     ogImage: resolvedOgImage,
-    description: fitMetaDescription(head.description),
+    description:
+      head.routePath === DUBAI_FREE_ZONE_CANONICAL_PATH
+        ? head.description
+        : fitMetaDescription(head.description),
   };
 }
 
@@ -322,6 +334,54 @@ function resolveRawSsrRouteHead(
               { name: "Home", path: "/" },
               { name: "Services", path: "/services" },
               { name: "DIFC & DTEC Tax Planning", path: cleanPath },
+            ],
+            `${pageUrl}#breadcrumb`
+          ),
+        },
+      ],
+    };
+  }
+
+  if (cleanPath === DUBAI_FREE_ZONE_CANONICAL_PATH) {
+    const title = DUBAI_FREE_ZONE_PAGE_TITLE;
+    const description = DUBAI_FREE_ZONE_PAGE_DESC;
+    const pageUrl = toCanonicalUrl(cleanPath);
+    return {
+      routePath: cleanPath,
+      title,
+      description,
+      canonicalUrl: pageUrl,
+      keywords:
+        "Dubai free zone accounting firm, free zone bookkeeping and corporate tax Dubai, 0% QFZP accounting packages UAE, DMCC accounting, IFZA bookkeeping, DIFC tax consultant, Meydan DTEC JAFZA DAFZA corporate tax",
+      robots: DEFAULT_ROBOTS,
+      ogType: "website",
+      ogImage: resolveRouteOgImage(cleanPath),
+      ogImageAlt: title,
+      keepHomepageFaq: false,
+      jsonLdScripts: [
+        {
+          id: "page-accounting-service-jsonld",
+          data: buildDubaiFreeZoneAccountingServiceSchema(),
+        },
+        {
+          id: "page-service-jsonld",
+          data: buildDubaiFreeZoneServiceSchema(),
+        },
+        {
+          id: "page-faq-jsonld",
+          data: buildFAQPageSchema(DUBAI_FREE_ZONE_FAQS, `${pageUrl}#faqs`, {
+            url: pageUrl,
+            name: "Dubai Free Zone Accounting, Bookkeeping & 0% QFZP Tax FAQs",
+            description,
+          }),
+        },
+        {
+          id: "page-breadcrumb-jsonld",
+          data: buildBreadcrumbSchema(
+            [
+              { name: "Home", path: "/" },
+              { name: "Services", path: "/services" },
+              { name: "Dubai Free Zone Accounting & Corporate Tax", path: cleanPath },
             ],
             `${pageUrl}#breadcrumb`
           ),

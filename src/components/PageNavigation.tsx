@@ -25,6 +25,11 @@ const SERVICES_MENU: DropdownLink[] = [
     path: "/services/corporate-tax-advisory",
   },
   {
+    label: "Dubai Free Zone Accounting",
+    description: "DMCC, IFZA, DIFC, Meydan & JAFZA 0% QFZP",
+    path: "/dubai-free-zone-accounting-corporate-tax",
+  },
+  {
     label: "DIFC & DTEC Tax Planning",
     description: "0% QFZP compliance & common-law IFRS",
     path: "/tax-planning-difc",
@@ -163,6 +168,7 @@ export const PageNavigation: React.FC<PageNavigationProps> = ({
 
   const isServicesActive =
     currentPath.startsWith("/service") ||
+    currentPath === "/dubai-free-zone-accounting-corporate-tax" ||
     currentPath === "/tax-planning-difc" ||
     currentPath === "/difc-dtec-accounting" ||
     currentPath === "/dividends-audit";

@@ -14,6 +14,7 @@ import {
   ALL_DIVIDEND_SCHEMA_FAQS,
   ALL_VAT_COMPLIANCE_SCHEMA_FAQS,
   DIFC_DTEC_FAQS,
+  DUBAI_FREE_ZONE_FAQS,
   SHARJAH_SHAMS_FAQS,
 } from "../src/data/pageFaqs.ts";
 
@@ -787,6 +788,91 @@ export function resolveMetaForRequest(reqUrl: string, host: string = "diasuae.ae
       isArabic,
       schemaMarkup: difcSchema,
       h1: "DIFC Corporate Tax Consultants: Protect Your 0% QFZP Status in 2026–2027",
+    };
+  }
+
+  if (pathname === "/dubai-free-zone-accounting-corporate-tax") {
+    const fzTitle = "Dubai Free Zone Accounting & Corporate Tax Firm | DiasUAE";
+    const fzDesc =
+      "Fixed-fee bookkeeping, 0% QFZP Corporate Tax, 5% VAT & audit prep for DMCC, IFZA, DIFC, Meydan, DTEC & JAFZA companies from AED 4,000/yr + VAT (unlimited transactions).";
+    const fzUrl = `${baseUrl}/dubai-free-zone-accounting-corporate-tax`;
+    const fzSchema = JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "AccountingService",
+          "@id": `${fzUrl}#accounting-service`,
+          name: "Dias Accounting and Tax Consulting LLC (DiasUAE) — Dubai Free Zone Accounting & Corporate Tax",
+          legalName: "Dias Accounting and Tax Consulting LLC",
+          identifier: "SHAMS Licence 2646813.01",
+          url: fzUrl,
+          description: fzDesc,
+          telephone: "+971529226958",
+          founder: { "@type": "Person", name: "Glen Dias" },
+          areaServed: [
+            "DMCC",
+            "IFZA",
+            "DIFC",
+            "Meydan Free Zone",
+            "DTEC",
+            "JAFZA",
+            "DAFZA",
+            "SHAMS",
+            "SAIF Zone",
+            "ADGM",
+            "RAKEZ",
+            "Dubai",
+            "United Arab Emirates",
+          ],
+          award: [
+            "Middle East Prestige Awards 2026/27 — New International Financial Consultancy of the Year",
+            "Clutch 2026 UAE Leader — Top Accounting Company",
+            "Clutch 2026 UAE Leader — Top International Tax Law Firm",
+            "Clutch 2026 UAE Leader — Top Business Consulting & Financial Advisory",
+          ],
+          provider: { "@id": `${baseUrl}/#organization` },
+        },
+        {
+          "@type": "Service",
+          "@id": `${fzUrl}#service`,
+          name: "Dubai Free Zone Accounting, Bookkeeping & 0% QFZP Corporate Tax",
+          description: fzDesc,
+          serviceType: "Free Zone Accounting, Bookkeeping & Corporate Tax Advisory",
+          url: fzUrl,
+          provider: { "@id": `${baseUrl}/#organization` },
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": `${fzUrl}#breadcrumb`,
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${baseUrl}/` },
+            { "@type": "ListItem", position: 2, name: "Services", item: `${baseUrl}/services` },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: "Dubai Free Zone Accounting & Corporate Tax",
+              item: fzUrl,
+            },
+          ],
+        },
+        buildFAQPageSchema(DUBAI_FREE_ZONE_FAQS, `${fzUrl}#faqs`, {
+          url: fzUrl,
+          name: "Dubai Free Zone Accounting, Bookkeeping & 0% QFZP Tax FAQs",
+          description: fzDesc,
+        }),
+      ],
+    });
+    return {
+      title: fzTitle,
+      description: fzDesc,
+      keywords:
+        "Dubai free zone accounting firm, free zone bookkeeping and corporate tax Dubai, 0% QFZP accounting packages UAE, DMCC accounting, IFZA bookkeeping, DIFC tax consultant, Meydan DTEC JAFZA DAFZA corporate tax",
+      url: fzUrl,
+      ogImage: OG_IMAGES.difc,
+      ogType: "website",
+      isArabic,
+      schemaMarkup: fzSchema,
+      h1: "Dubai Free Zone Accounting, Bookkeeping & 0% Corporate Tax",
     };
   }
 

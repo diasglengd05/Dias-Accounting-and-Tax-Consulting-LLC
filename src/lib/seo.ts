@@ -26,6 +26,7 @@ export interface PageSEOOptions {
   authorName?: string;
   articleSection?: string;
   robots?: string;
+  preserveDescription?: boolean;
 }
 
 export interface FAQSchemaItem {
@@ -545,13 +546,16 @@ export function applyPageSEO({
   authorName,
   articleSection,
   robots = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  preserveDescription = false,
 }: PageSEOOptions) {
   if (typeof document === "undefined") return;
 
   const cleanPath = normalizeCanonicalPath(canonicalPath);
   const canonicalUrl = `${CANONICAL_DOMAIN}${cleanPath}`;
   const cleanTitle = stripMarkup(title);
-  const cleanDescription = fitMetaDescription(description);
+  const cleanDescription = preserveDescription
+    ? stripMarkup(description)
+    : fitMetaDescription(description);
 
   // Clear route-scoped schemas so previous page schemas never leak
   clearRouteJsonLd();

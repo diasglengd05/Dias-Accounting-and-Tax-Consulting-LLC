@@ -816,6 +816,10 @@ export const DifcDtecAccountingPage: React.FC<PageProps> = ({
       }
       faqs={[]}
       relatedServices={[
+        {
+          label: "Dubai Free Zone Accounting & 0% Corporate Tax",
+          path: "/dubai-free-zone-accounting-corporate-tax",
+        },
         { label: "5-Day Statutory Dividends Audit in Dubai", path: "/dividends-audit" },
         { label: "Fixed-Fee Packages From AED 4,000/year", path: "/pricing" },
         { label: "2026 UAE Tax Calculator", path: "/uae-tax-planner" },
